@@ -214,7 +214,6 @@ function ToolkitSection() {
   const [entered, setEntered] = useState(false);
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
-  const rows = [TOOLKIT_KEYS.slice(0, 11), TOOLKIT_KEYS.slice(11, 22), TOOLKIT_KEYS.slice(22, 33)];
 
   useEffect(() => {
     const el = stageRef.current;
@@ -226,7 +225,7 @@ function ToolkitSection() {
           obs.disconnect();
         }
       },
-      { threshold: 0.14 }
+      { rootMargin: '0px 0px 100px 0px', threshold: 0.02 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -281,36 +280,33 @@ function ToolkitSection() {
             e.currentTarget.style.removeProperty('--tilt-y');
           }}
         >
-          <div className="keyboard" role="group" aria-label="Interactive tools keyboard">
-            {rows.map((row, rIdx) => (
-              <div key={rIdx} className="key-row" style={{ '--row-i': rIdx }}>
-                {row.map((tool, cIdx) => {
-                  const globalIdx = TOOLKIT_KEYS.indexOf(tool);
-                  return (
-                    <button
-                      key={tool.id}
-                      type="button"
-                      className={`tool-key ${selectedIdx === globalIdx ? 'active' : ''}`}
-                      aria-label={tool.name}
-                      aria-pressed={selectedIdx === globalIdx}
-                      style={{
-                        '--key-color': tool.color,
-                        '--key-delay': `${(rIdx * 0.08 + cIdx * 0.025).toFixed(3)}s`,
-                      }}
-                      onPointerEnter={(e) => {
-                        if (e.pointerType === 'mouse') setSelectedIdx(globalIdx);
-                      }}
-                      onFocus={() => setSelectedIdx(globalIdx)}
-                      onClick={() => setSelectedIdx(globalIdx)}
-                    >
-                      <span className="key-number">{tool.key}</span>
-                      <TechIcon id={tool.id} name={tool.name} />
-                      <span className="key-name">{tool.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+          <div className="keyboard keyboard-grid" role="group" aria-label="Interactive tools keyboard">
+            {TOOLKIT_KEYS.map((tool, globalIdx) => {
+              const rIdx = Math.floor(globalIdx / 11);
+              const cIdx = globalIdx % 11;
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  className={`tool-key ${selectedIdx === globalIdx ? 'active' : ''}`}
+                  aria-label={tool.name}
+                  aria-pressed={selectedIdx === globalIdx}
+                  style={{
+                    '--key-color': tool.color,
+                    '--key-delay': `${(rIdx * 0.06 + cIdx * 0.02).toFixed(3)}s`,
+                  }}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setSelectedIdx(globalIdx);
+                  }}
+                  onFocus={() => setSelectedIdx(globalIdx)}
+                  onClick={() => setSelectedIdx(globalIdx)}
+                >
+                  <span className="key-number">{tool.key}</span>
+                  <TechIcon id={tool.id} name={tool.name} />
+                  <span className="key-name">{tool.name}</span>
+                </button>
+              );
+            })}
             <div className="keyboard-bottom" aria-hidden="true">
               <span>⌃</span>
               <span>⌥</span>
@@ -562,11 +558,16 @@ function JourneySection() {
       pathRef.current?.setAttribute('d', d);
     };
 
+    let cordRaf = 0;
     const updateProgress = () => {
-      const rect = board.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      const p = Math.min(1, Math.max(0.12, (vh * 0.85 - rect.top) / Math.max(rect.height * 0.82, 1)));
-      threadSvgRef.current?.style.setProperty('--cord-clip', `${((1 - p) * 100).toFixed(1)}%`);
+      if (cordRaf) return;
+      cordRaf = requestAnimationFrame(() => {
+        cordRaf = 0;
+        const rect = board.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const p = Math.min(1, Math.max(0.18, (vh * 0.9 - rect.top) / Math.max(rect.height * 0.78, 1)));
+        threadSvgRef.current?.style.setProperty('--cord-clip', `${((1 - p) * 100).toFixed(1)}%`);
+      });
     };
 
     const ro = new ResizeObserver(recompute);
@@ -577,6 +578,7 @@ function JourneySection() {
     recompute();
     updateProgress();
     return () => {
+      if (cordRaf) cancelAnimationFrame(cordRaf);
       ro.disconnect();
       window.removeEventListener('resize', recompute);
       window.removeEventListener('scroll', updateProgress);
@@ -617,7 +619,7 @@ function JourneySection() {
               <li key={step.id} data-reveal>
                 <article className="journey-card">
                   <figure className="journey-print">
-                    <img src={step.image} alt={step.title} loading="lazy" />
+                    <img src={step.image} alt={step.title} />
                     <i className="journey-pin" aria-hidden="true" />
                   </figure>
                   <div className="journey-note">
@@ -652,10 +654,10 @@ export function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Global scroll-reveal observer + sticky header elevate state
+  // Global scroll-reveal observer + sticky header elevate state (native 120Hz scroll — zero wheel blocking)
   useEffect(() => {
     const hdr = document.querySelector('.site-header');
-    const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 28);
+    const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
@@ -674,63 +676,13 @@ export function App() {
           }
         }
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+      { rootMargin: '0px 0px 120px 0px', threshold: 0 }
     );
     targets.forEach((el) => obs.observe(el));
 
     return () => {
       obs.disconnect();
       window.removeEventListener('scroll', onScroll);
-    };
-  }, [motion]);
-
-  // Lenis-style damped wheel smooth scrolling on fine pointers
-  useEffect(() => {
-    if (!motion || !window.matchMedia('(pointer: fine)').matches) return;
-    let targetY = window.scrollY;
-    let currentY = window.scrollY;
-    let rafId = 0;
-    let active = false;
-
-    const tick = () => {
-      const diff = targetY - currentY;
-      if (Math.abs(diff) < 0.4) {
-        currentY = targetY;
-        window.scrollTo(0, currentY);
-        active = false;
-        return;
-      }
-      currentY += diff * 0.14;
-      window.scrollTo(0, currentY);
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const onWheel = (e) => {
-      if (document.querySelector('[aria-modal="true"], .ring-gallery-sheet')) return;
-      if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      if (!active) {
-        currentY = window.scrollY;
-        targetY = currentY;
-      }
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      targetY = Math.max(0, Math.min(maxY, targetY + e.deltaY));
-      if (!active) {
-        active = true;
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    const syncNative = () => {
-      if (!active) targetY = window.scrollY;
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('scroll', syncNative, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('scroll', syncNative);
     };
   }, [motion]);
 
@@ -742,20 +694,28 @@ export function App() {
     } catch {}
   };
 
+  const scrollToSection = (e, id) => {
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+    history.replaceState(null, '', id);
+  };
+
   return (
     <div className="studio-root">
-      <a className="skip-link" href="#gallery">
+      <a className="skip-link" href="#gallery" onClick={(e) => scrollToSection(e, '#gallery')}>
         Skip to work gallery
       </a>
 
       <header className="site-header">
-        <a href="#top" className="wordmark">
+        <a href="#top" className="wordmark" onClick={(e) => scrollToSection(e, '#top')}>
           {PROFILE.name}
         </a>
         <nav aria-label="Main navigation">
-          <a href="#gallery">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact" className="nav-contact">
+          <a href="#gallery" onClick={(e) => scrollToSection(e, '#gallery')}>Work</a>
+          <a href="#about" onClick={(e) => scrollToSection(e, '#about')}>About</a>
+          <a href="#contact" className="nav-contact" onClick={(e) => scrollToSection(e, '#contact')}>
             Let’s talk ↗
           </a>
         </nav>
@@ -826,7 +786,7 @@ export function App() {
             {FEATURED_RELEASES.map((app) => (
               <li key={app.name} data-reveal>
                 <a href={app.url} target="_blank" rel="noreferrer" className="client-logo-link">
-                  <img src={app.icon} alt={app.name} loading="lazy" />
+                  <img src={app.icon} alt={app.name} />
                   <span>{app.name}</span>
                 </a>
               </li>

@@ -20,7 +20,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -29,7 +30,7 @@ html {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
 }
@@ -140,9 +141,9 @@ button {
 }
 
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  opacity: 0.35;
+  transform: translateY(18px);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 [data-reveal='visible'],
@@ -995,11 +996,10 @@ button {
   transition: transform 0.25s ease-out;
 }
 
-.key-row {
+.keyboard-grid {
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 9px;
 }
 
 .keyboard-stage:not(.has-entered) .tool-key {
@@ -1061,6 +1061,7 @@ button {
 }
 
 .keyboard-bottom {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1714,7 +1715,6 @@ button {
   overflow: visible;
   z-index: 3;
   clip-path: inset(0 0 var(--cord-clip, 0%) 0);
-  transition: clip-path 0.08s linear;
 }
 
 .journey-thread g {
@@ -2036,7 +2036,7 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .key-row {
+  .keyboard-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
@@ -2081,8 +2081,12 @@ button {
     display: none;
   }
 
-  .key-row {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .keyboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .keyboard-bottom > span:not(.space-key) {
+    display: none;
   }
 
   .teaching-notes-grid {

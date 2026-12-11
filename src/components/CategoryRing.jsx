@@ -161,6 +161,10 @@ export function CategoryRing({ motion }) {
 
     const onPointerMove = (e) => {
       const rect = container.getBoundingClientRect();
+      if (!dragging && (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right)) {
+        if (cursorPill.visible) setCursorPill((p) => ({ ...p, visible: false }));
+        return;
+      }
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       pointer.x = nx;
@@ -283,6 +287,15 @@ export function CategoryRing({ motion }) {
   }, [motion]);
 
   useEffect(() => {
+    if (zoomItemIdx === null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [zoomItemIdx]);
+
+  useEffect(() => {
     const onKey = (e) => {
       if (zoomItemIdx !== null) {
         if (e.key === 'Escape') setZoomItemIdx(null);
@@ -371,7 +384,7 @@ export function CategoryRing({ motion }) {
               {activeCategory.items.map((item, idx) => (
                 <article key={item.id} className="ring-item-card" onClick={() => setZoomItemIdx(idx)}>
                   <div className="ring-item-thumb">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <img src={item.image} alt={item.title} />
                     <span className="ring-zoom-badge">ZOOM ↗</span>
                   </div>
                   <div className="ring-item-meta">
