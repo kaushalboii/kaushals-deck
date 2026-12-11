@@ -301,8 +301,8 @@ button {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: calc(92% - 28px);
-  aspect-ratio: 16 / 9;
+  height: calc(98% - 36px);
+  aspect-ratio: 496 / 600;
   max-width: 92vw;
   pointer-events: none;
   z-index: 3;
@@ -314,14 +314,14 @@ button {
   object-fit: contain;
   object-position: center bottom;
   display: block;
-  filter: drop-shadow(0 12px 28px rgba(28, 28, 27, 0.14));
+  filter: drop-shadow(0 12px 24px rgba(28, 28, 27, 0.1));
 }
 
 .crowd-avatar .mind-scribble {
   position: absolute;
-  top: -14%;
+  top: -10%;
   left: 50%;
-  width: 220px;
+  width: 68%;
   transform: translateX(-50%);
   opacity: 0.78;
 }
