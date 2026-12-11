@@ -28,15 +28,24 @@ const FEATURED_RELEASES = [
   { name: 'CodeShift', icon: './apps/codeshift-icon.svg', url: 'https://kaushalboii.github.io/codeshift/' },
 ];
 
-const LEVEL_COLORS = {
-  NONE: '#161b22',
-  FIRST_QUARTILE: '#0e4429',
-  SECOND_QUARTILE: '#006d32',
-  THIRD_QUARTILE: '#26a641',
-  FOURTH_QUARTILE: '#39d353',
-};
+const LEVEL_COLORS = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'];
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function buildWeeksFromFlat(flatDays) {
+  const weeks = [];
+  let cur = [];
+  for (const d of flatDays) {
+    const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay();
+    if (wd === 0 && cur.length > 0) {
+      weeks.push(cur);
+      cur = [];
+    }
+    cur.push({ date: d.date, count: Number(d.count || 0), level: Number(d.level || 0), weekday: wd });
+  }
+  if (cur.length > 0) weeks.push(cur);
+  return weeks;
+}
 
 function MindScribble() {
   return (
@@ -65,16 +74,49 @@ function MindScribble() {
 
 function GithubActivityMatrix() {
   const [hoveredDay, setHoveredDay] = useState(null);
+  const [liveState, setLiveState] = useState(() => ({
+    weeks: githubRaw.weeks || [],
+    total: githubRaw.totalContributions || 4743,
+    publicRepos: githubRaw.publicRepos || 62,
+    recentRepos: githubRaw.recentRepos || [],
+    isLive: false,
+  }));
+
+  useEffect(() => {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 4500);
+    fetch(`https://github-contributions-api.jogruber.de/v4/${githubRaw.username || 'kaushalboii'}?y=last`, {
+      signal: ac.signal,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((cal) => {
+        if (!cal || !Array.isArray(cal.contributions) || cal.contributions.length === 0) return;
+        const freshWeeks = buildWeeksFromFlat(cal.contributions);
+        setLiveState((prev) => ({
+          ...prev,
+          weeks: freshWeeks,
+          total: Number(cal?.total?.lastYear ?? prev.total),
+          isLive: true,
+        }));
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      ac.abort();
+    };
+  }, []);
 
   const calData = useMemo(() => {
-    const cc = githubRaw.data.user.contributionsCollection;
-    const weeks = cc.contributionCalendar.weeks;
-    const flat = weeks.flatMap((w) => w.contributionDays);
-    const maxDay = flat.reduce((a, b) => (b.contributionCount > a.contributionCount ? b : a), flat[0]);
+    const weeks = liveState.weeks;
+    const flat = weeks.flat();
+    const maxDay = flat.length
+      ? flat.reduce((a, b) => (b.count > a.count ? b : a), flat[0])
+      : { count: 0, date: '' };
     let curStreak = 0;
     let bestStreak = 0;
     for (const d of flat) {
-      if (d.contributionCount > 0) {
+      if (d.count > 0) {
         curStreak++;
         if (curStreak > bestStreak) bestStreak = curStreak;
       } else {
@@ -84,7 +126,7 @@ function GithubActivityMatrix() {
     const monthLabels = [];
     let lastMonth = -1;
     weeks.forEach((w, wIdx) => {
-      const first = w.contributionDays[0];
+      const first = w[0];
       if (!first) return;
       const m = Number(first.date.slice(5, 7)) - 1;
       if (m !== lastMonth) {
@@ -93,35 +135,42 @@ function GithubActivityMatrix() {
       }
     });
     return {
-      total: cc.contributionCalendar.totalContributions,
-      commits: cc.totalCommitContributions,
+      total: liveState.total,
+      publicRepos: liveState.publicRepos,
       weeks,
       maxDay,
       bestStreak,
       monthLabels,
+      recentRepos: liveState.recentRepos,
     };
-  }, []);
+  }, [liveState]);
 
   const cellSize = 14;
   const gap = 3;
   const step = cellSize + gap;
   const leftPad = 34;
   const topPad = 24;
-  const svgW = leftPad + calData.weeks.length * step + 6;
+  const svgW = leftPad + Math.max(1, calData.weeks.length) * step + 6;
   const svgH = topPad + 7 * step + 6;
 
   return (
     <div className="contributions" data-reveal>
       <div className="contribution-heading">
         <div>
-          <h3>
-            GitHub activity<span className="green">.</span>
-          </h3>
+          <div className="contribution-title-row">
+            <h3>
+              GitHub activity<span className="green">.</span>
+            </h3>
+            <span className={`gh-live-pill ${liveState.isLive ? 'is-synced' : ''}`}>
+              <i aria-hidden="true" />
+              {liveState.isLive ? 'Live synced' : 'Synced build'}
+            </span>
+          </div>
           <p className="contribution-stats-line">
             <strong>{calData.total.toLocaleString()}</strong> contributions in the last year ·{' '}
-            <span>{calData.commits.toLocaleString()} commits</span> ·{' '}
+            <span>{calData.publicRepos} public repos</span> ·{' '}
             <span>{calData.bestStreak}-day best streak</span> ·{' '}
-            <span>peak {calData.maxDay.contributionCount} on {calData.maxDay.date}</span>
+            <span>peak {calData.maxDay.count} on {calData.maxDay.date}</span>
           </p>
         </div>
         <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">
@@ -135,16 +184,14 @@ function GithubActivityMatrix() {
             viewBox={`0 0 ${svgW} ${svgH}`}
             className="github-svg"
             role="img"
-            aria-label={`GitHub contribution calendar for kaushalboii showing ${calData.total} real contributions`}
+            aria-label={`GitHub contribution calendar for kaushalboii showing ${calData.total} live contributions`}
           >
-            {/* Month labels */}
             {calData.monthLabels.map((m) => (
               <text key={`${m.wIdx}-${m.label}`} x={leftPad + m.wIdx * step} y={14} className="gh-axis-text">
                 {m.label}
               </text>
             ))}
 
-            {/* Weekday labels */}
             {[
               { row: 1, label: 'Mon' },
               { row: 3, label: 'Wed' },
@@ -155,10 +202,9 @@ function GithubActivityMatrix() {
               </text>
             ))}
 
-            {/* Real 53-week cells */}
             {calData.weeks.map((week, wIdx) =>
-              week.contributionDays.map((day) => {
-                const fill = LEVEL_COLORS[day.contributionLevel] || LEVEL_COLORS.NONE;
+              week.map((day) => {
+                const fill = LEVEL_COLORS[Math.min(4, Math.max(0, day.level || 0))];
                 const isActive = hoveredDay?.date === day.date;
                 return (
                   <rect
@@ -174,7 +220,7 @@ function GithubActivityMatrix() {
                     onMouseEnter={() => setHoveredDay(day)}
                     onMouseLeave={() => setHoveredDay(null)}
                   >
-                    <title>{`${day.contributionCount} contributions on ${day.date}`}</title>
+                    <title>{`${day.count} contributions on ${day.date}`}</title>
                   </rect>
                 );
               })
@@ -185,12 +231,12 @@ function GithubActivityMatrix() {
         <div className="github-calendar-footer">
           <span className="gh-hover-status">
             {hoveredDay
-              ? `${hoveredDay.contributionCount} contribution${hoveredDay.contributionCount === 1 ? '' : 's'} on ${hoveredDay.date}`
+              ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? '' : 's'} on ${hoveredDay.date}`
               : 'Hover any square to inspect daily commit activity'}
           </span>
           <div className="gh-legend" aria-hidden="true">
             <span>Less</span>
-            {Object.values(LEVEL_COLORS).map((c) => (
+            {LEVEL_COLORS.map((c) => (
               <i key={c} style={{ background: c }} />
             ))}
             <span>More</span>
@@ -204,6 +250,14 @@ function GithubActivityMatrix() {
             {r.label} ↗
           </a>
         ))}
+        {calData.recentRepos
+          .filter((r) => !REPO_HIGHLIGHTS.some((h) => h.url.toLowerCase().endsWith('/' + r.name.toLowerCase())))
+          .slice(0, 3)
+          .map((r) => (
+            <a key={r.name} href={r.url} target="_blank" rel="noreferrer">
+              {r.name}{r.language ? ` · ${r.language}` : ''} ↗
+            </a>
+          ))}
       </div>
     </div>
   );

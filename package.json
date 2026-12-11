@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sync:github": "node scripts/sync_github.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

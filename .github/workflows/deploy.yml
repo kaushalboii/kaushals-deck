@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - studio
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +30,7 @@ jobs:
       - name: Checkout studio branch (Studio edition)
         uses: actions/checkout@v4
         with:
+          ref: studio
           path: studio-site
 
       - name: Setup Node.js
@@ -43,10 +46,13 @@ jobs:
           mkdir -p ../_site
           cp -r dist/. ../_site/
 
-      - name: Build studio edition to /studio
+      - name: Sync live GitHub contributions & repos, then build studio edition
         working-directory: studio-site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm ci
+          npm run sync:github
           npm run build
           mkdir -p ../_site/studio
           cp -r dist/. ../_site/studio/
