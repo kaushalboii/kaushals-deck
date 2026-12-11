@@ -145,6 +145,13 @@ export default function App() {
   const cvRef = useRef(null);
 
   const [ready, setReady] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [activeProj, setActiveProj] = useState(0);
   const [soundOn, setSoundOn] = useState(() => {
     try {
@@ -163,6 +170,14 @@ export default function App() {
   const [aboutSort, setAboutSort] = useState(0);
 
   const isTouch = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    sceneRef.current?.setTheme(theme === 'light');
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {}
+  }, [theme, ready]);
 
   useEffect(() => {
     let canceled = false;
@@ -286,10 +301,10 @@ export default function App() {
           <button
             type="button"
             className="key sound"
-            onClick={() => sceneRef.current?.triggerWave()}
-            aria-label="trigger keycap wave"
+            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            aria-label="switch colour theme"
           >
-            wave
+            {theme === 'dark' ? 'light' : 'dark'}
           </button>
           <a className="key nav-link" href="#work">
             work

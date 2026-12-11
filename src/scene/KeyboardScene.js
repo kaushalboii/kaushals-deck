@@ -930,6 +930,13 @@ export class KeyboardScene {
     this.litProject = idx;
   }
 
+  setTheme(isLight) {
+    this.fog.color.set(isLight ? '#dcd6cb' : THEME.bg);
+    this.deskMat.opacity = isLight ? 0.22 : 0.55;
+    this.hemi.intensity = isLight ? 1.25 : 0.95;
+    this.hemi.groundColor.set(isLight ? 0xc9c1b3 : 0x4a443c);
+  }
+
   triggerWave() {
     this.wavePressV = -8;
     this.sound.key('big', 0.4);
