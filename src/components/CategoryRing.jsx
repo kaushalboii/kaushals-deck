@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RING_CATEGORIES } from '../data/studioData.js';
-import { renderCategoryCoverCanvas, renderProjectPosterDataUrl } from '../utils/artwork.js';
+import { renderCategoryCoverCanvas } from '../utils/artwork.js';
 
 export function CategoryRing({ motion }) {
   const mountRef = useRef(null);
@@ -12,14 +12,6 @@ export function CategoryRing({ motion }) {
   const [cursorPill, setCursorPill] = useState({ visible: false, text: 'VIEW', x: 0, y: 0 });
 
   const activeCategory = RING_CATEGORIES[activeIdx];
-  const posters = useMemo(() => {
-    const map = {};
-    for (const cat of RING_CATEGORIES) {
-      map[cat.id] = cat.items.map((item) => renderProjectPosterDataUrl(item));
-    }
-    return map;
-  }, []);
-
   const ringApiRef = useRef(null);
 
   useEffect(() => {
@@ -49,12 +41,14 @@ export function CategoryRing({ motion }) {
     const meshes = [];
     const disposables = [];
 
-    const amb = new THREE.AmbientLight(0xffffff, 1.8);
-    scene.add(amb);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.8));
 
     RING_CATEGORIES.forEach((cat, idx) => {
-      const coverCanvas = renderCategoryCoverCanvas(cat);
-      const tex = new THREE.CanvasTexture(coverCanvas);
+      let tex = null;
+      const coverCanvas = renderCategoryCoverCanvas(cat, () => {
+        if (tex) tex.needsUpdate = true;
+      });
+      tex = new THREE.CanvasTexture(coverCanvas);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 4;
       disposables.push(tex);
@@ -62,12 +56,10 @@ export function CategoryRing({ motion }) {
       const cardW = 2.45;
       const cardH = 2.95;
       const geo = new THREE.PlaneGeometry(cardW, cardH, 16, 16);
-      // Slight architectural cylindrical curve
       const pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         const px = pos.getX(i);
-        const curve = -Math.pow(px / cardW, 2) * 0.18;
-        pos.setZ(i, curve);
+        pos.setZ(i, -Math.pow(px / cardW, 2) * 0.18);
       }
       geo.computeVertexNormals();
       disposables.push(geo);
@@ -86,7 +78,6 @@ export function CategoryRing({ motion }) {
       card.rotation.y = angle;
       card.userData = { index: idx };
 
-      // Matte tinted architectural backplate so side-angled cards never show mirrored text
       const backGeo = new THREE.PlaneGeometry(cardW, cardH, 16, 16);
       const backPos = backGeo.attributes.position;
       for (let i = 0; i < backPos.count; i++) {
@@ -121,13 +112,8 @@ export function CategoryRing({ motion }) {
       focusIndex(idx) {
         const step = (Math.PI * 2) / count;
         const rawTarget = -idx * step;
-        // Pick nearest equivalent angle
         const diff = Math.atan2(Math.sin(rawTarget - targetRot), Math.cos(rawTarget - targetRot));
         targetRot += diff;
-      },
-      step(dir) {
-        const step = (Math.PI * 2) / count;
-        targetRot -= dir * step;
       },
     };
 
@@ -199,10 +185,7 @@ export function CategoryRing({ motion }) {
     const clock = new THREE.Clock();
     const tick = () => {
       const t = clock.getElapsedTime();
-      if (!dragging && motion) {
-        // Gentle idle drift when in ring view
-        targetRot += 0.00075;
-      }
+      if (!dragging && motion) targetRot += 0.00075;
       currentRot += (targetRot - currentRot) * (motion ? 0.085 : 0.35);
       ringGroup.rotation.y = currentRot;
 
@@ -215,12 +198,10 @@ export function CategoryRing({ motion }) {
         m.material.opacity = 0.55 + Math.max(0, (depth + 1) * 0.5) * 0.45;
       });
 
-      // Compute closest front card
       let frontIdx = 0;
       let maxZ = -Infinity;
       meshes.forEach((m, idx) => {
-        const angle = (idx / count) * Math.PI * 2 + currentRot;
-        const z = Math.cos(angle);
+        const z = Math.cos((idx / count) * Math.PI * 2 + currentRot);
         if (z > maxZ) {
           maxZ = z;
           frontIdx = idx;
@@ -252,11 +233,9 @@ export function CategoryRing({ motion }) {
     const onKey = (e) => {
       if (zoomItemIdx !== null) {
         if (e.key === 'Escape') setZoomItemIdx(null);
-        else if (e.key === 'ArrowRight') {
-          setZoomItemIdx((i) => (i + 1) % activeCategory.items.length);
-        } else if (e.key === 'ArrowLeft') {
+        else if (e.key === 'ArrowRight') setZoomItemIdx((i) => (i + 1) % activeCategory.items.length);
+        else if (e.key === 'ArrowLeft')
           setZoomItemIdx((i) => (i - 1 + activeCategory.items.length) % activeCategory.items.length);
-        }
       } else if (viewMode === 'gallery' && e.key === 'Escape') {
         setViewMode('ring');
       }
@@ -266,7 +245,6 @@ export function CategoryRing({ motion }) {
   }, [viewMode, zoomItemIdx, activeCategory]);
 
   const zoomedItem = zoomItemIdx !== null ? activeCategory.items[zoomItemIdx] : null;
-  const zoomedPoster = zoomItemIdx !== null ? posters[activeCategory.id]?.[zoomItemIdx] : null;
 
   return (
     <section
@@ -301,14 +279,12 @@ export function CategoryRing({ motion }) {
         </div>
       </div>
 
-      {/* 3D Ring Canvas */}
       <div
         ref={mountRef}
         className={`ring-canvas-wrap ${viewMode === 'gallery' ? 'is-dimmed' : ''}`}
         aria-hidden={viewMode === 'gallery'}
       />
 
-      {/* Category Gallery / Strips Drawer */}
       {viewMode === 'gallery' && (
         <div className="ring-gallery-sheet" role="region" aria-label={`${activeCategory.displayTitle} gallery`}>
           <div className="ring-gallery-head">
@@ -331,18 +307,19 @@ export function CategoryRing({ motion }) {
 
           <div className={`ring-items-grid ${layoutMode === 'strips' ? 'is-strips' : ''}`}>
             {activeCategory.items.map((item, idx) => (
-              <article
-                key={item.id}
-                className="ring-item-card"
-                onClick={() => setZoomItemIdx(idx)}
-              >
+              <article key={item.id} className="ring-item-card" onClick={() => setZoomItemIdx(idx)}>
                 <div className="ring-item-thumb">
-                  <img src={posters[activeCategory.id][idx]} alt={item.title} loading="lazy" />
+                  <img src={item.image} alt={item.title} loading="lazy" />
                   <span className="ring-zoom-badge">ZOOM ↗</span>
                 </div>
                 <div className="ring-item-meta">
-                  <span className="ring-item-year">{item.year}</span>
-                  <h3>{item.title}</h3>
+                  <div className="ring-item-title-row">
+                    {item.icon && <img src={item.icon} alt="" className="ring-app-icon" />}
+                    <div>
+                      <span className="ring-item-year">{item.year}</span>
+                      <h3>{item.title}</h3>
+                    </div>
+                  </div>
                   <p>{item.subtitle}</p>
                 </div>
               </article>
@@ -351,7 +328,6 @@ export function CategoryRing({ motion }) {
         </div>
       )}
 
-      {/* Zoomed Item Lightbox */}
       {zoomedItem && (
         <div
           className="ring-zoom-modal"
@@ -363,7 +339,7 @@ export function CategoryRing({ motion }) {
           }}
         >
           <div className="ring-zoom-dialog">
-            <img src={zoomedPoster} alt={zoomedItem.title} className="cat-zoom-image" />
+            <img src={zoomedItem.image} alt={zoomedItem.title} className="cat-zoom-image" />
             <div className="build-preview-caption">
               <div>
                 <span className="eyebrow">{zoomedItem.role}</span>
@@ -390,15 +366,9 @@ export function CategoryRing({ motion }) {
         </div>
       )}
 
-      {/* Floating Dock Capsule */}
       <div className={`ring-dock ${zoomItemIdx !== null ? 'is-dark' : ''}`} role="region" aria-label="Gallery navigation controls">
         {viewMode === 'gallery' && zoomItemIdx === null && (
-          <button
-            type="button"
-            className="dock-circle dock-back"
-            onClick={() => setViewMode('ring')}
-            aria-label="Back to 3D ring"
-          >
+          <button type="button" className="dock-circle dock-back" onClick={() => setViewMode('ring')} aria-label="Back to 3D ring">
             ←
           </button>
         )}
@@ -418,9 +388,7 @@ export function CategoryRing({ motion }) {
                   type="button"
                   className="dock-step-btn"
                   aria-label="Previous item"
-                  onClick={() =>
-                    setZoomItemIdx((i) => (i - 1 + activeCategory.items.length) % activeCategory.items.length)
-                  }
+                  onClick={() => setZoomItemIdx((i) => (i - 1 + activeCategory.items.length) % activeCategory.items.length)}
                 >
                   ←
                 </button>
@@ -453,12 +421,7 @@ export function CategoryRing({ motion }) {
         </div>
 
         {zoomItemIdx !== null ? (
-          <button
-            type="button"
-            className="dock-circle dock-close"
-            onClick={() => setZoomItemIdx(null)}
-            aria-label="Close zoomed preview"
-          >
+          <button type="button" className="dock-circle dock-close" onClick={() => setZoomItemIdx(null)} aria-label="Close zoomed preview">
             ✕
           </button>
         ) : viewMode === 'gallery' ? (
@@ -471,24 +434,14 @@ export function CategoryRing({ motion }) {
             {layoutMode === 'stream' ? '▤' : '⊞'}
           </button>
         ) : (
-          <button
-            type="button"
-            className="dock-circle dock-open"
-            onClick={() => setViewMode('gallery')}
-            aria-label={`View ${activeCategory.displayTitle} works`}
-          >
+          <button type="button" className="dock-circle dock-open" onClick={() => setViewMode('gallery')} aria-label={`View ${activeCategory.displayTitle} works`}>
             →
           </button>
         )}
       </div>
 
-      {/* Hover cursor pill */}
       {cursorPill.visible && viewMode === 'ring' && (
-        <div
-          className="ring-cursor-pill is-visible"
-          style={{ left: `${cursorPill.x}px`, top: `${cursorPill.y}px` }}
-          aria-hidden="true"
-        >
+        <div className="ring-cursor-pill is-visible" style={{ left: `${cursorPill.x}px`, top: `${cursorPill.y}px` }} aria-hidden="true">
           <span>{cursorPill.text}</span>
         </div>
       )}

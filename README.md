@@ -7,7 +7,7 @@
 
   <p>
     <strong>Editorial Creative-Developer Portfolio for M Kaushal Maran</strong><br />
-    <em>Founder &amp; Lead Engineer at Wildarion Technologies · Verified Google Play Developer · Apple Developer</em>
+    <em>Founder &amp; Lead Engineer at Wildarion Technologies · B.Tech IT, SIMATS Engineering (CGPA 8.1) · Verified Google Play &amp; Apple Developer</em>
   </p>
 
   <p>
@@ -16,6 +16,9 @@
     </a>
     <a href="https://kaushalboii.github.io/kaushals-deck/">
       <img src="https://img.shields.io/badge/KM--61%20Edition-main%20%2F%20km--61-1c1c1b?style=for-the-badge" alt="KM-61 Main Edition" />
+    </a>
+    <a href="https://github.com/kaushalboii">
+      <img src="https://img.shields.io/badge/GitHub-kaushalboii-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub kaushalboii" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-ea580c?style=for-the-badge" alt="MIT License" />
@@ -28,8 +31,8 @@
   <p>
     <a href="#branches--live-urls">Branches &amp; URLs</a> ·
     <a href="#preview">Preview</a> ·
-    <a href="#features">Features</a> ·
-    <a href="#shipped-ecosystems">Shipped Ecosystems</a> ·
+    <a href="#skills">Skills</a> ·
+    <a href="#shipped-ecosystems">Shipped Projects</a> ·
     <a href="#getting-started">Getting Started</a> ·
     <a href="#security">Security</a> ·
     <a href="#license">License</a>
@@ -40,7 +43,7 @@
 
 ## Branches & Live URLs
 
-This repository maintains two independent portfolio editions cleanly separated by branch while serving both simultaneously under GitHub Pages:
+This repository maintains independent portfolio editions cleanly separated by branch while serving both concurrently under GitHub Pages:
 
 | Edition | Branch | Live URL | Documentation |
 | ------- | ------ | -------- | ------------- |
@@ -58,127 +61,90 @@ This repository maintains two independent portfolio editions cleanly separated b
       <img src="docs/readme/studio-hero.png" alt="Kaushal Maran Studio Hero with Crowd Stage and Portrait" />
     </td>
     <td width="50%" align="center">
-      <strong>Three.js 3D Perspective Work Ring</strong><br />
-      <img src="docs/readme/studio-ring.png" alt="Interactive Three.js 3D Category Ring Showcase" />
+      <strong>Three.js 3D Perspective Work Ring (Real App Screens)</strong><br />
+      <img src="docs/readme/studio-ring.png" alt="Interactive Three.js 3D Category Ring with Real App Screenshots" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>Category Gallery Drawer &amp; Dock</strong><br />
-      <img src="docs/readme/studio-gallery.png" alt="iOS & macOS Category Gallery Drawer and Dock Capsule" />
+      <strong>Category Gallery Drawer &amp; Real Icons</strong><br />
+      <img src="docs/readme/studio-gallery.png" alt="Apple Native Systems Category Gallery with Real Screenshots and Icons" />
     </td>
     <td width="50%" align="center">
-      <strong>Interactive Toolkit Matrix &amp; GitHub Grid</strong><br />
-      <img src="docs/readme/studio-toolkit.png" alt="Tilted Interactive Toolkit Keyboard and GitHub Activity Matrix" />
+      <strong>33-Key Interactive Toolkit &amp; GitHub Matrix</strong><br />
+      <img src="docs/readme/studio-toolkit.png" alt="33-Key Interactive Toolkit Keyboard and GitHub Activity Matrix" />
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <strong>Braided-Cord Journey Timeline (<code>ResizeObserver</code> Bezier SVG)</strong><br />
-      <img src="docs/readme/studio-journey.png" alt="Braided Cord Engineering Journey Cards" width="88%" />
+      <strong>Braided-Cord Journey Timeline (Real App Polaroids &amp; <code>ResizeObserver</code> Bezier SVG)</strong><br />
+      <img src="docs/readme/studio-journey.png" alt="Braided Cord Engineering Journey Cards with Real App Screenshots" width="88%" />
     </td>
   </tr>
 </table>
 
 ---
 
-## Features
+## Skills
 
-- **Editorial Alabaster Canvas & Self-Hosted Typography**: Built on `#fafaf8` studio paper tones, charcoal `#1c1c1b` ink, `#674785` plum accents, and self-hosted `PP Neue Montreal`, `DM Sans`, and italic `Instrument Serif` fonts in [`public/fonts/`](public/fonts).
-- **Crowd Hero Stage (`studio-hero`)**: Combines an animated walking pedestrian silhouette strip (`src/assets/open-peeps.png`) with Kaushal's custom portrait (`public/portrait.png`) and animated overhead halo (`MindScribble`).
-- **Interactive Three.js 3D Category Ring (`src/components/CategoryRing.jsx`)**: Pointer-draggable curved 3D glassmorphic category panels (`APPLE OS`, `ANDROID`, `WEB & 3D`) with matte tinted backplates, raycast hover pill (`VIEW`), floating **`ring-dock`** capsule controls, **Gallery / Horizontal Strips** view toggle, and **Zoomed Project Lightbox**.
-- **Tilted Mechanical Toolkit Keyboard (`#stack`)**: Perspective-tilting 12-key stack matrix (`1–0, A, B`) with physical `keydown` actuation, live inspector panel, and a 36-week SVG GitHub contribution heatmap (`@kaushalboii`).
-- **Proven-in-Production Credential Switcher (`#people`)**: Interactive credential explorer across **Wildarion Technologies**, **Apple App Store (3 live iOS apps)**, **Google Play (9 live apps)**, and **Open Source (`@kaushalboii`)**.
-- **Braided Purple Cord Journey (`#about`)**: Polaroid milestone cards connected in real time by a `ResizeObserver`-calculated SVG quadratic Bezier braided cord.
-- **Orbital Contact Footer (`#contact`)**: Concentric SVG curved-text rings framing an expandable contact card drawer (`kaushalmaranm@gmail.com`) and one-click clipboard copy.
+<h3><code>kaushal@github ~ $ ./skills.sh</code></h3>
+
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=swift,apple,kotlin,androidstudio,flutter,dart,python,ts,js,html,css,c,cpp,cs,java,react,nextjs,threejs,tailwind,nodejs,express,fastapi,postgres,mysql,mongodb,redis,firebase,docker,bash,git,github,figma,blender&theme=dark&perline=11" alt="Kaushal's Tech Stack" />
+</div>
+
+All **33 technologies** above are also mounted interactively inside the `#stack` 3-row × 11-column mechanical keycap matrix with keyboard shortcuts (`1–0`, `A–Z`) and per-technology architecture notes.
 
 ---
 
 ## Shipped Ecosystems
 
-Defined in [`src/data/studioData.js`](src/data/studioData.js):
+Real store releases, open-source repositories, and screenshots bundled from [`Kaushals-Portfolio`](https://github.com/kaushalboii/Kaushals-Portfolio) and [`@kaushalboii`](https://github.com/kaushalboii):
 
-| Category | Featured Releases & Systems | Key Technologies |
-| -------- | --------------------------- | ---------------- |
-| **Apple OS** | `CleanYourMacKeyboard`, `ZenLife: Stress & Sound Relief`, `Viana 360`, `Viana Buy` | `Swift`, `AppKit`, `SwiftUI`, `CGEventTap`, `AVAudioEngine`, `Combine` |
-| **Android & Legal** | `Legal Suite (9 Live Apps)`, `Vellore Ads` | `Kotlin`, `Jetpack Compose`, `Room DB`, `SQLite FTS5` |
-| **Web, 3D & Studio** | `News Radar`, `CodeShift`, `KM—61 Mechanical Deck`, `Wildarion Technologies` | `React`, `TypeScript`, `Three.js`, `Vite`, `Web Audio` |
+| Category | Project | Stack &amp; Highlights | Live / Repository |
+| -------- | ------- | ---------------------- | ----------------- |
+| **Apple OS** | **CleanYourMac Keyboard** | `Swift` · `AppKit` · `CGEventTap` (`19★`) | [Website](https://kaushalboii.github.io/CleanYourMacKeyboard/) · [Repo](https://github.com/kaushalboii/CleanYourMacKeyboard) |
+| **Apple OS** | **ZenLife: Stress & Sound Relief** | `SwiftUI` · `AVAudioEngine` · `CoreData` · 432 Hz | [App Store](https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286) · [Repo](https://github.com/kaushalboii/Zenlife-Stress-relief-app-using-sound-and-music) |
+| **Apple OS** | **Viana 360** | `Swift` · `Combine` · `WebSockets` Telemetry | [App Store](https://apps.apple.com/in/app/viana-360/id6760163659) |
+| **Apple OS** | **Viana Buy** | `SwiftUI` · `Flutter` · `Dart` Commerce | [App Store](https://apps.apple.com/in/app/viana-buy/id6772468488) · [Repo](https://github.com/kaushalboii/Vbuy_frontend) |
+| **Android** | **Constitution of India (REF)** | `Kotlin` · `SQLite FTS5` Offline Reference | [Google Play](https://play.google.com/store/apps/details?id=com.kaushal.constitutionindia&hl=en) |
+| **Android** | **BNS, BNSS & BSA 2023 Suite** | `Kotlin` · `Room DB` · `Material 3` (3 Apps) | [Google Play](https://play.google.com/store/apps/details?id=com.bns.pocketreference&hl=en) |
+| **Android** | **CPC, POSH, Police & Election** | `Kotlin` · `FTS5 Search` (4 Live Apps) | [Developer Console](https://play.google.com/store/apps/dev?id=6402688056588359844) |
+| **Android** | **Vellore Ads Platform** | `Kotlin` · `Jetpack Compose` · `Coroutines` | [Google Play](https://play.google.com/store/apps/details?id=com.velloreads.app&hl=en) |
+| **Web & 3D** | **MyDiary — 3D Memory Shelf** | `Next.js 16` · `React 19` · `Three.js` (`7★`) | [Live](https://kaushalboii.github.io/MyDiary/) · [Repo](https://github.com/kaushalboii/MyDiary) |
+| **Web & 3D** | **CodeShift** | `Monaco` · `AES-GCM` · `Firebase` (`7★`) | [Live](https://kaushalboii.github.io/codeshift/) · [Repo](https://github.com/kaushalboii/codeshift) |
+| **Web & 3D** | **India News Radar** | Interactive SVG Map · Geotagged News (`7★`) | [Live](https://kaushalboii.github.io/Live-news-updated-India/) · [Repo](https://github.com/kaushalboii/Live-news-updated-India) |
+| **AI & Vision** | **Automatic Comic GAN & Vision Labs** | `PyTorch` · `DCGAN` · `OpenCV` · `Python` | [Repo](https://github.com/kaushalboii/COMPUTER-VISION) |
+
+---
+
+## Swapping Your Custom Hero Character (`public/portrait.png`)
+
+To replace the center hero character (`div.crowd-avatar`) with your own custom 2D cel-shaded anime character cutout:
+1. Replace `public/portrait.png` (keep a transparent PNG background, portrait crop waist-up).
+2. Run `npm run build` and push to `studio`.
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-
-- **Node.js** `20+`
-- **npm** `10+`
-
-### Local Development & Build
-
 ```bash
-# 1. Clone and check out the studio branch
+# Clone the studio branch
 git clone -b studio https://github.com/kaushalboii/kaushals-deck.git
 cd kaushals-deck
 
-# 2. Install dependencies
+# Install & run locally
 npm install
-
-# 3. Start local dev server
 npm run dev
 
-# 4. Build static bundle into ./dist & preview locally
+# Build production bundle
 npm run build
 npm run preview
 ```
 
 ---
 
-## Project Structure
+## Security & License
 
-```text
-kaushals-deck/ (branch: studio)
-├── .github/workflows/deploy.yml   # Dual-branch deploy: main -> /, studio -> /studio/
-├── docs/readme/                   # Verified live captures rendered in README.md
-├── public/
-│   ├── fonts/                     # Self-hosted DM Sans, Instrument Serif & PP Neue Montreal
-│   ├── tool-logos/                # SVG framework & tooling icons
-│   ├── favicon.svg                # Editorial serif "km" vector icon
-│   └── portrait.png               # Kaushal Maran portrait asset
-├── src/
-│   ├── assets/open-peeps.png      # Walking crowd sprite sheet
-│   ├── components/CategoryRing.jsx# Three.js 3D curved category ring, dock & gallery
-│   ├── data/studioData.js         # Profile, categories, ecosystems, toolkit & journey data
-│   ├── styles/studio.css          # Studio design tokens, crowd hero & braided cord layout
-│   ├── utils/artwork.js           # Procedural CanvasTexture covers & project UI posters
-│   ├── App.jsx                    # Hero, Toolkit, Credentials, Studio Metrics & Footer
-│   └── main.jsx                   # React root mount
-├── index.html                     # Document shell & subpath-safe styles
-├── LICENSE                        # MIT License
-├── SECURITY.md                    # Vulnerability reporting & security architecture
-└── vite.config.js                 # Vite config (base: './')
-```
-
----
-
-## Security
-
-This edition runs 100% client-side with zero backend secrets, zero telemetry, and self-hosted font and icon assets. See [`SECURITY.md`](SECURITY.md) for disclosure guidance or email [kaushalmaranm@gmail.com](mailto:kaushalmaranm@gmail.com).
-
----
-
-## License
-
-Licensed under the **MIT License** — see [`LICENSE`](LICENSE) for full copyright and permission details.
-
----
-
-<div align="center">
-  <p>
-    Built by <strong>M Kaushal Maran</strong> (<a href="https://github.com/kaushalboii">@kaushalboii</a>) ·
-    <a href="https://kaushalboii.github.io/kaushals-deck/">KM—61 Edition (Main)</a> ·
-    <a href="https://sarveshmsm15.github.io/WILDARION/">Wildarion Technologies</a> ·
-    <a href="https://www.linkedin.com/in/kaushal-maran">LinkedIn</a> ·
-    <a href="https://play.google.com/store/apps/dev?id=6402688056588359844">Google Play</a> ·
-    <a href="https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286">App Store</a>
-  </p>
-</div>
+- **Security**: Static client-side build with zero backend credentials or tracking — see [`SECURITY.md`](SECURITY.md) or email [kaushalmaranm@gmail.com](mailto:kaushalmaranm@gmail.com).
+- **License**: Licensed under the **MIT License** — see [`LICENSE`](LICENSE).

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CategoryRing } from './components/CategoryRing.jsx';
+import { TechIcon } from './components/TechIcon.jsx';
 import {
   CREDENTIAL_VOICES,
   FEATURED_ECOSYSTEMS,
@@ -11,7 +12,6 @@ import {
   STUDIO_METRICS,
   TOOLKIT_KEYS,
 } from './data/studioData.js';
-import { renderProjectPosterDataUrl } from './utils/artwork.js';
 
 const PEEP_SPRITES = [
   3, 19, 46, 12, 67, 39, 81, 54, 25, 99, 72, 8, 58, 30, 89, 63, 50, 10, 75, 35, 6, 22, 42, 60, 84,
@@ -28,32 +28,6 @@ function MindScribble() {
         strokeLinecap="round"
         strokeDasharray="5 5"
       />
-    </svg>
-  );
-}
-
-function CustomKeyGlyph({ kind }) {
-  if (kind === 'swift') {
-    return (
-      <svg className="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path
-          d="M26 20.5c-2.2 3.2-6.6 5.2-11.8 4-5.4-1.2-9.5-5.6-10.2-11.2 3.1 2.9 7.3 4.8 11.4 5.2-3.4-2.8-6.4-6.9-7.9-11.3 4 3.4 8.3 6 12.6 7.4C18.2 10.6 15.6 7.2 12.8 4c5.9 3.7 11.4 9.5 13.2 16.5Z"
-          fill="#ff5a26"
-        />
-      </svg>
-    );
-  }
-  if (kind === 'swiftui') {
-    return (
-      <svg className="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="24" height="24" rx="7" fill="#1f6feb" />
-        <path d="M9 19c4 2 9 1 13-3-3 1-7 0-10-3 3 1 6 0 9-2" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg className="tool-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <polygon points="5,5 27,5 16,16 27,27 5,27" fill="#7f52ff" />
     </svg>
   );
 }
@@ -77,7 +51,7 @@ function GithubActivityMatrix() {
           <h3>
             GitHub activity<span className="plum">.</span>
           </h3>
-          <p className="contribution-sub">55+ public &amp; private repositories across mobile, macOS &amp; WebGL</p>
+          <p className="contribution-sub">55+ repositories across iOS, Android, Docker, AI, SQL &amp; 3D WebGL</p>
         </div>
         <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">
           View @kaushalboii ↗
@@ -87,15 +61,7 @@ function GithubActivityMatrix() {
       <div className="github-graph-wrap">
         <svg viewBox={`0 0 ${weeks * 16} ${days * 16}`} className="github-svg" role="img" aria-label="GitHub contribution matrix for kaushalboii">
           {cells.map((c) => (
-            <rect
-              key={`${c.w}-${c.d}`}
-              x={c.w * 16}
-              y={c.d * 16}
-              width="12"
-              height="12"
-              rx="2.5"
-              fill={palette[c.level]}
-            />
+            <rect key={`${c.w}-${c.d}`} x={c.w * 16} y={c.d * 16} width="12" height="12" rx="2.5" fill={palette[c.level]} />
           ))}
         </svg>
       </div>
@@ -115,7 +81,6 @@ function ToolkitSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
-  const detailRef = useRef(null);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -155,8 +120,8 @@ function ToolkitSection() {
     if (e.pointerType !== 'mouse') return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
-    el.style.setProperty('--tilt-x', `${(0.5 - (e.clientY - r.top) / r.height) * 7}deg`);
-    el.style.setProperty('--tilt-y', `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
+    el.style.setProperty('--tilt-x', `${(0.5 - (e.clientY - r.top) / r.height) * 6}deg`);
+    el.style.setProperty('--tilt-y', `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
   };
 
   const active = TOOLKIT_KEYS[selectedIdx];
@@ -166,12 +131,12 @@ function ToolkitSection() {
       <div className="section stack-inner">
         <header className="section-heading">
           <div>
-            <span className="eyebrow">LANGUAGES, FRAMEWORKS &amp; WORKFLOWS</span>
+            <span className="eyebrow">KAUSHAL@GITHUB ~ $ ./SKILLS.SH — 33 TECHNOLOGIES</span>
             <h2 id="stack-title">
               Inside my <em>toolkit.</em>
             </h2>
           </div>
-          <p className="heading-hint">Press key 1–0, A, B — or hover any cap</p>
+          <p className="heading-hint">Hover, click, or press key 1–0 / A–Z to inspect stack</p>
         </header>
 
         <div
@@ -183,10 +148,10 @@ function ToolkitSection() {
             e.currentTarget.style.removeProperty('--tilt-y');
           }}
         >
-          <div className="keyboard" role="group" aria-label="Interactive tools keyboard">
+          <div className="keyboard keyboard-full" role="group" aria-label="Interactive tools keyboard">
             {TOOLKIT_KEYS.map((tool, idx) => (
               <button
-                key={tool.name}
+                key={tool.id}
                 type="button"
                 className={`tool-key ${selectedIdx === idx ? 'active' : ''}`}
                 aria-label={tool.name}
@@ -199,18 +164,14 @@ function ToolkitSection() {
                 onClick={() => setSelectedIdx(idx)}
               >
                 <span className="key-number">{tool.key}</span>
-                {tool.isCustomGlyph ? (
-                  <CustomKeyGlyph kind={tool.isCustomGlyph} />
-                ) : (
-                  <img className="tool-logo" src={tool.logo} alt="" />
-                )}
+                <TechIcon id={tool.id} name={tool.name} />
                 <span className="key-name">{tool.name}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div ref={detailRef} className="tool-detail" aria-live="polite">
+        <div className="tool-detail" aria-live="polite">
           <span className="tool-detail-index">{String(selectedIdx + 1).padStart(2, '0')} /</span>
           <div>
             <span className="eyebrow">{active.group}</span>
@@ -228,13 +189,12 @@ function ToolkitSection() {
 function CredentialsSection() {
   const [idx, setIdx] = useState(0);
   const current = CREDENTIAL_VOICES[idx];
-
   const step = (delta) => setIdx((i) => (i + delta + CREDENTIAL_VOICES.length) % CREDENTIAL_VOICES.length);
 
   return (
     <section className="practice-band practice-people" id="people" aria-labelledby="people-title">
       <div className="practice-shell">
-        <span className="eyebrow">SHIPPED ECOSYSTEMS &amp; CREDENTIALS</span>
+        <span className="eyebrow">STORES, ACADEMICS &amp; SHIPPED ECOSYSTEMS</span>
         <h2 className="voices-title" id="people-title">
           Proven in production.
         </h2>
@@ -275,12 +235,7 @@ function CredentialsSection() {
 
           <div className="voices-picker" role="group" aria-label="Select credential track">
             {CREDENTIAL_VOICES.map((v, i) => (
-              <button
-                key={v.id}
-                type="button"
-                aria-pressed={i === idx}
-                onClick={() => setIdx(i)}
-              >
+              <button key={v.id} type="button" aria-pressed={i === idx} onClick={() => setIdx(i)}>
                 {v.shortName}
               </button>
             ))}
@@ -290,8 +245,8 @@ function CredentialsSection() {
         <div className="practice-pace">
           <h3>Native first, zero bloat.</h3>
           <p>
-            Whether it is CGEventTap interception on macOS, offline SQLite FTS5 indexing on Android, or
-            AVAudioEngine soundscapes on iOS — every product is engineered around responsiveness and clarity.
+            Whether it is CGEventTap interception on macOS, offline SQLite FTS5 indexing on Android, Dockerized FastAPI
+            backends, or AVAudioEngine synthesis on iOS — every system is built end-to-end.
           </p>
         </div>
       </div>
@@ -307,10 +262,10 @@ function PracticeSection() {
       RING_CATEGORIES[0].items[1],
       RING_CATEGORIES[1].items[0],
       RING_CATEGORIES[2].items[0],
+      RING_CATEGORIES[2].items[2],
     ],
     []
   );
-  const posters = useMemo(() => featuredSlides.map((s) => renderProjectPosterDataUrl(s)), [featuredSlides]);
 
   useEffect(() => {
     const id = setInterval(() => setSlide((s) => (s + 1) % featuredSlides.length), 4600);
@@ -324,17 +279,16 @@ function PracticeSection() {
           <div className="practice-teaching-copy">
             <div className="teaching-eyebrow-badge">
               <span className="teaching-live-pulse" aria-hidden="true" />
-              <span>Founder &amp; Lead Engineer · {PROFILE.location}</span>
+              <span>{PROFILE.education}</span>
             </div>
 
             <h2 className="practice-heading teaching-brand-heading" id="studio-title">
-              Shipping at{' '}
-              <span className="teaching-brand-pill">Wildarion</span>
+              Shipping at <span className="teaching-brand-pill">Wildarion</span>
             </h2>
 
             <p className="practice-lead">
-              Leading product engineering across Apple iOS, Google Play Android, macOS desktop utilities, and
-              interactive WebGL builds — owning architecture, UI rhythm, and store delivery end-to-end.
+              Leading mobile &amp; full-stack engineering across iOS App Store, Google Play Store, macOS desktop systems,
+              Docker backends, SQL databases, and interactive Three.js builds.
             </p>
 
             <div className="teaching-metrics">
@@ -350,23 +304,23 @@ function PracticeSection() {
 
           <div className="practice-session-stage">
             <div className="session-example-badge">
-              <span className="example-badge-tag">ARCHITECTURE REEL</span>
+              <span className="example-badge-tag">LIVE RELEASES</span>
               <span className="example-badge-sub">{featuredSlides[slide].title}</span>
             </div>
 
             <figure className="practice-session">
               <div className="session-carousel-frame">
-                {posters.map((src, i) => (
+                {featuredSlides.map((item, i) => (
                   <img
-                    key={featuredSlides[i].id}
-                    src={src}
-                    alt={featuredSlides[i].title}
+                    key={item.id}
+                    src={item.image}
+                    alt={item.title}
                     className={`session-slide ${slide === i ? 'is-active' : ''}`}
                   />
                 ))}
               </div>
               <figcaption className="session-caption-minimal">
-                <div className="session-dots" role="tablist" aria-label="Architecture showcase slides">
+                <div className="session-dots" role="tablist" aria-label="Release showcase slides">
                   {featuredSlides.map((item, i) => (
                     <button
                       key={item.id}
@@ -380,7 +334,7 @@ function PracticeSection() {
                   ))}
                 </div>
                 <a className="practice-link" href={featuredSlides[slide].links[0]?.url} target="_blank" rel="noreferrer">
-                  Open release ↗
+                  Open live release ↗
                 </a>
               </figcaption>
             </figure>
@@ -423,7 +377,7 @@ function JourneySection() {
 
     const ro = new ResizeObserver(recompute);
     ro.observe(board);
-    board.querySelectorAll('li, article').forEach((el) => ro.observe(el));
+    board.querySelectorAll('li, article, img').forEach((el) => ro.observe(el));
     window.addEventListener('resize', recompute);
     recompute();
     return () => {
@@ -437,9 +391,11 @@ function JourneySection() {
       <div className="practice-shell">
         <header className="journey-header">
           <h2 className="practice-heading" id="about-title">
-            I started tinkering <em>on native systems.</em>
+            I started building <em>for real hardware.</em>
           </h2>
-          <p className="practice-location">{PROFILE.location} · {PROFILE.role}</p>
+          <p className="practice-location">
+            {PROFILE.location} · {PROFILE.education}
+          </p>
         </header>
 
         <div className="journey-board" ref={boardRef}>
@@ -460,14 +416,12 @@ function JourneySection() {
           </svg>
 
           <ol className="journey">
-            {JOURNEY_MILESTONES.map((step, idx) => (
+            {JOURNEY_MILESTONES.map((step) => (
               <li key={step.id}>
                 <article className="journey-card">
                   <figure className="journey-print" style={{ '--step-accent': step.accent }}>
-                    <div className="journey-plate">
-                      <span className="plate-idx">0{idx + 1}</span>
-                      <span className="plate-badge">{step.badge}</span>
-                    </div>
+                    <img src={step.image} alt={step.title} loading="lazy" />
+                    <span className="plate-badge">{step.badge}</span>
                     <i className="journey-pin" aria-hidden="true" />
                   </figure>
                   <div className="journey-note">
@@ -516,6 +470,7 @@ export function App() {
         Skip to work gallery
       </a>
 
+      {/* Sparse 3-item Ishant header flow */}
       <header className="site-header">
         <a href="#top" className="wordmark">
           <span className="ia-mark" aria-hidden="true">km</span>
@@ -523,12 +478,7 @@ export function App() {
         </a>
         <nav aria-label="Main navigation">
           <a href="#gallery">Work</a>
-          <a href="#stack">Toolkit</a>
-          <a href="#studio">Studio</a>
           <a href="#about">About</a>
-          <a href={PROFILE.keyboardEdition} className="nav-alt" title="Switch to the KM-61 3D Keyboard edition">
-            KM—61 ↗
-          </a>
           <a href="#contact" className="nav-contact">
             Let’s talk →
           </a>
@@ -536,26 +486,18 @@ export function App() {
       </header>
 
       <main id="top">
-        {/* Studio Hero with Open-Peeps crowd & Kaushal portrait */}
+        {/* Studio Hero -> immediate crowd horizon */}
         <section className="studio-hero" aria-labelledby="intro-title">
           <div className="studio-intro">
             <h1 id="intro-title">
-              Mobile systems.
+              A builder’s rigor.
               <br />
-              <em>Crafted interfaces.</em>
+              <em>Developer’s hands.</em>
             </h1>
             <p>
               I’m <strong>{PROFILE.name}</strong>, Founder of <strong>Wildarion Technologies</strong>.
-              <br />I build native iOS, Android &amp; macOS applications, offline legal search engines, and 3D web experiences.
+              <br />I architect native iOS, Android &amp; macOS apps, WebGL platforms, and AI systems.
             </p>
-            <div className="studio-hero-actions">
-              <a href="#gallery" className="studio-cta">
-                Explore shipped work ↓
-              </a>
-              <a href={PROFILE.keyboardEdition} className="studio-cta studio-cta-ghost">
-                Switch to KM—61 Keyboard Deck ↗
-              </a>
-            </div>
           </div>
 
           <div className="hero-crowd">
@@ -584,20 +526,18 @@ export function App() {
 
               <div className="crowd-avatar">
                 <MindScribble />
-                <img src="./portrait.png" alt="Illustration of M Kaushal Maran" />
+                <img src="./portrait.png" alt="Character illustration of M Kaushal Maran" />
               </div>
             </div>
             <span className="crowd-credit">Vellore &amp; Chennai · Founder of Wildarion Technologies</span>
           </div>
         </section>
 
-        {/* Interactive Three.js 3D Perspective Ring + Gallery Drawer */}
         <CategoryRing motion={motion} />
 
-        {/* Clients / Stores & Ecosystems Strip */}
         <section id="clients" className="client-strip" aria-label="Platforms and ecosystems">
           <header>
-            <span>Stores, platforms &amp; shipped systems</span>
+            <span>Stores, platforms &amp; shipped releases</span>
             <button
               type="button"
               className="ticker-toggle"
@@ -653,18 +593,15 @@ export function App() {
           <div className="contact-invite">
             <svg className="contact-orbits" viewBox="-520 -260 1040 520" aria-hidden="true" focusable="false">
               {[
-                'iOS & SwiftUI · macOS AppKit · Audio DSP · ',
-                'Android & Kotlin · Jetpack Compose · SQLite FTS5 · ',
-                'Three.js · React · Wildarion Technologies · ',
+                'iOS & SwiftUI · Android & Kotlin · Docker & SQL · ',
+                'React & Three.js · Python & FastAPI · Flutter & Dart · ',
+                'Wildarion Technologies · Verified Google Play Dev · ',
               ].map((ringText, i) => {
                 const r = 166 + i * 82;
                 return (
                   <g key={ringText}>
                     <defs>
-                      <path
-                        id={`contact-orbit-${i}`}
-                        d={`M 0 -${r} a ${r} ${r} 0 1 1 0 ${2 * r} a ${r} ${r} 0 1 1 0 -${2 * r}`}
-                      />
+                      <path id={`contact-orbit-${i}`} d={`M 0 -${r} a ${r} ${r} 0 1 1 0 ${2 * r} a ${r} ${r} 0 1 1 0 -${2 * r}`} />
                     </defs>
                     <text textLength={2 * Math.PI * r} lengthAdjust="spacingAndGlyphs">
                       <textPath href={`#contact-orbit-${i}`}>{ringText.repeat(i + 2)}</textPath>
@@ -684,8 +621,7 @@ export function App() {
               >
                 <img src="./portrait.png" alt="Kaushal Maran portrait" loading="lazy" />
                 <span>
-                  {cardOpen ? 'Close contact card' : 'My contact card'}{' '}
-                  <span aria-hidden="true">{cardOpen ? '−' : '+'}</span>
+                  {cardOpen ? 'Close contact card' : 'My contact card'} <span aria-hidden="true">{cardOpen ? '−' : '+'}</span>
                 </span>
               </button>
 
