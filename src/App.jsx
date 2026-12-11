@@ -145,13 +145,6 @@ export default function App() {
   const cvRef = useRef(null);
 
   const [ready, setReady] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
   const [activeProj, setActiveProj] = useState(0);
   const [soundOn, setSoundOn] = useState(() => {
     try {
@@ -172,14 +165,6 @@ export default function App() {
   const isTouch = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    sceneRef.current?.setTheme(theme === 'light');
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {}
-  }, [theme, ready]);
-
-  useEffect(() => {
     let canceled = false;
     let instance = null;
     waitForFonts().then(() => {
@@ -188,7 +173,6 @@ export default function App() {
           onProject: setActiveProj,
           onTech: setHoveredTech,
           openCv: () => cvRef.current?.click(),
-          toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')),
           openProject: (i) => projLinksRef.current[i]?.click(),
           openMail: () => mailRef.current?.click(),
           onIntroDone: () => setIntroLocked(false),
@@ -302,10 +286,10 @@ export default function App() {
           <button
             type="button"
             className="key sound"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            aria-label="switch colour theme"
+            onClick={() => sceneRef.current?.triggerWave()}
+            aria-label="trigger keycap wave"
           >
-            {theme === 'dark' ? 'light' : 'dark'}
+            wave
           </button>
           <a className="key nav-link" href="#work">
             work

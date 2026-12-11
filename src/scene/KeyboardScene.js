@@ -297,11 +297,11 @@ export class KeyboardScene {
     this.intro = 0;
     this.col = new THREE.Color();
     this.portrait = -1;
-    this.levers = [];
-    this.leverHits = [];
-    this.lever = -1;
-    this.leverNow = -1;
-    this.overLever = false;
+    this.waveButtons = [];
+    this.waveHits = [];
+    this.wavePress = 0;
+    this.wavePressV = 0;
+    this.overWaveBtn = false;
     this.introLights = 0.7;
     this.held = true;
     this.camIntro = 1;
@@ -544,9 +544,9 @@ export class KeyboardScene {
       );
     });
 
-    // Chassis plates + KM-61 badges + dark/light theme levers
+    // Chassis plates + KM-61 badges + tactile WAVE 3D push-button on top bezel
     const metalMat = new THREE.MeshStandardMaterial({ color: 0x171614, roughness: 0.45, metalness: 0.3 });
-    const leverMat = new THREE.MeshStandardMaterial({ color: THEME.keycap, roughness: 0.5 });
+    const waveBtnMat = new THREE.MeshStandardMaterial({ color: THEME.accent, roughness: 0.42, metalness: 0.1 });
 
     for (const anchor of [HERO_POS, CONTACT_POS]) {
       addPlate(anchor.x, anchor.y + 0.5, 16.9, CHASSIS_H);
@@ -554,29 +554,23 @@ export class KeyboardScene {
       const badge = makeFlatLabelMesh(PROFILE.badge, '"DM Mono", monospace', '#8f887c', 0.3);
       badge.position.set(anchor.x - BOARD_WIDTH / 2 + 0.2 + badge.userData.width / 2, topY, 0.004);
 
-      const lx = anchor.x + BOARD_WIDTH / 2 - 1.5;
-      const dLbl = makeFlatLabelMesh('dark', '"DM Mono", monospace', '#8f887c', 0.24);
-      dLbl.position.set(lx - 0.75 - dLbl.userData.width / 2, topY, 0.004);
-      const lLbl = makeFlatLabelMesh('light', '"DM Mono", monospace', '#8f887c', 0.24);
-      lLbl.position.set(lx + 0.75 + lLbl.userData.width / 2, topY, 0.004);
+      const lx = anchor.x + BOARD_WIDTH / 2 - 1.35;
+      const wLbl = makeFlatLabelMesh('wave', '"DM Mono", monospace', '#8f887c', 0.24);
+      wLbl.position.set(lx - 0.72 - wLbl.userData.width / 2, topY, 0.004);
 
-      const box = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.5, 0.16, 3, 0.06), metalMat);
-      box.position.set(lx, topY, 0.08);
-      box.castShadow = true;
+      const housing = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.54, 0.14, 3, 0.06), metalMat);
+      housing.position.set(lx, topY, 0.07);
+      housing.castShadow = true;
 
-      const pivot = new THREE.Group();
-      pivot.position.set(lx, topY, 0.12);
-      const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.42, 4, 12), leverMat);
-      handle.rotation.x = Math.PI / 2;
-      handle.position.z = 0.3;
-      handle.castShadow = true;
-      pivot.add(handle);
+      const cap = new THREE.Mesh(new RoundedBoxGeometry(0.74, 0.38, 0.2, 3, 0.06), waveBtnMat);
+      cap.position.set(lx, topY, 0.2);
+      cap.castShadow = true;
 
       const hit = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.9, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
       hit.position.set(lx, topY, 0.4);
-      this.scene.add(badge, dLbl, lLbl, box, pivot, hit);
-      this.levers.push(pivot);
-      this.leverHits.push(hit);
+      this.scene.add(badge, wLbl, housing, cap, hit);
+      this.waveButtons.push(cap);
+      this.waveHits.push(hit);
     }
 
     // Large GitHub / CV keycap near Contact keyboard
@@ -936,12 +930,20 @@ export class KeyboardScene {
     this.litProject = idx;
   }
 
-  setTheme(isLight) {
-    this.lever = isLight ? 1 : -1;
-    this.fog.color.set(isLight ? '#dcd6cb' : THEME.bg);
-    this.deskMat.opacity = isLight ? 0.22 : 0.55;
-    this.hemi.intensity = isLight ? 1.25 : 0.95;
-    this.hemi.groundColor.set(isLight ? 0xc9c1b3 : 0x4a443c);
+  triggerWave() {
+    this.wavePressV = -8;
+    this.sound.key('big', 0.4);
+    const activeKeys = this.keys.filter((k) => this.interactive(k));
+    if (!activeKeys.length) return;
+    const minX = Math.min(...activeKeys.map((k) => k.pos.x));
+    const maxX = Math.max(...activeKeys.map((k) => k.pos.x), minX + 1);
+    activeKeys.forEach((k) => {
+      const norm = (k.pos.x - minX) / (maxX - minX);
+      k.due = norm * 0.42;
+      if (k.kind === 'name' && !this.reduced) {
+        k.say = true;
+      }
+    });
   }
 
   planIntro() {
@@ -995,8 +997,8 @@ export class KeyboardScene {
   pick() {
     if (!this.ptr) return null;
     this.ray.setFromCamera(this.ptr, this.cam);
-    this.overLever = this.ray.intersectObjects(this.leverHits, false).length > 0;
-    if (this.overLever) return null;
+    this.overWaveBtn = this.ray.intersectObjects(this.waveHits, false).length > 0;
+    if (this.overWaveBtn) return null;
     const hit = this.ray.intersectObjects(this.pickables, false)[0];
     if (!hit) return null;
     this.hoverPoint.copy(hit.point);
@@ -1032,9 +1034,8 @@ export class KeyboardScene {
   onClick = (e) => {
     this.ptr = (this.ptr ?? new THREE.Vector2()).set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     const k = this.pick();
-    if (this.overLever) {
-      this.sound.key('press', this.ptr ? this.ptr.x : 0);
-      this.hooks.toggleTheme();
+    if (this.overWaveBtn) {
+      this.triggerWave();
     } else if (k) {
       if (k.kind === 'cv') this.hooks.openCv();
       else if (k.kind === 'project') {
@@ -1127,7 +1128,7 @@ export class KeyboardScene {
       this.hover = hovered;
       this.canvas.style.cursor = hovered ? 'pointer' : '';
     }
-    if (this.overLever) this.canvas.style.cursor = 'pointer';
+    if (this.overWaveBtn) this.canvas.style.cursor = 'pointer';
     else if (!hovered && this.canvas.style.cursor) this.canvas.style.cursor = '';
 
     const tech = hovered?.kind === 'stack' ? hovered.legend : this.tapTech;
@@ -1445,8 +1446,11 @@ export class KeyboardScene {
     }
 
     if (this.glows.instanceColor) this.glows.instanceColor.needsUpdate = true;
-    this.leverNow += (this.lever - this.leverNow) * (this.reduced ? 1 : 1 - Math.exp(-dt * 14));
-    for (const lv of this.levers) lv.rotation.y = this.leverNow * 0.5;
+    const wForce = -this.wavePress * 260 - this.wavePressV * 18;
+    this.wavePressV += wForce * dt;
+    this.wavePress += this.wavePressV * dt;
+    const hoverOff = this.overWaveBtn ? 0.02 : 0;
+    for (const btn of this.waveButtons) btn.position.z = 0.2 + hoverOff + this.wavePress * 0.06;
   }
 
   followTags() {
