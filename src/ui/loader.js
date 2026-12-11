@@ -1,7 +1,7 @@
 /**
- * Dot-matrix 'K' emblem loader with CRT line power-on transition.
+ * Dot-matrix 'K' emblem loader synced to real 3D room download & compile progress.
  */
-export function runLoader(loaderEl, onReady) {
+export function createLoader(loaderEl) {
   const canvas = loaderEl.querySelector('.desk-loader-p');
   const label = loaderEl.querySelector('.desk-loader-label');
   const line = loaderEl.querySelector('.desk-loader-line');
@@ -36,17 +36,27 @@ export function runLoader(loaderEl, onReady) {
     }
   }
 
-  let progress = 0;
-  const start = performance.now();
+  let targetProgress = 0.08;
+  let shownProgress = 0;
+  let readyCallback = null;
+  let sceneReady = false;
+  let finished = false;
+  let lastNow = performance.now();
+  const start = lastNow;
 
   const render = (now) => {
+    const dt = Math.min((now - lastNow) / 1000, 0.1);
+    lastNow = now;
     const elapsed = (now - start) / 1000;
-    progress = Math.min(100, Math.round((elapsed / 0.85) * 100));
-    label.textContent = `LOADING ${progress}%`;
+
+    if (sceneReady) targetProgress = 1;
+    shownProgress = Math.min(targetProgress, shownProgress + dt / 1.15);
+    const pct = Math.min(100, Math.round(shownProgress * 100));
+    label.textContent = `LOADING ${pct}%`;
 
     ctx.clearRect(0, 0, W, H);
     dots.forEach((d, idx) => {
-      const lit = (idx / dots.length) * 100 <= progress;
+      const lit = (idx / dots.length) * 100 <= pct;
       const pulse = 0.72 + 0.28 * Math.sin(elapsed * 5 + d.phase);
       ctx.fillStyle = lit ? `rgba(127, 212, 255, ${pulse})` : 'rgba(127, 212, 255, 0.14)';
       if (lit) {
@@ -61,20 +71,32 @@ export function runLoader(loaderEl, onReady) {
     });
     ctx.shadowBlur = 0;
 
-    if (progress < 100) {
-      requestAnimationFrame(render);
-    } else {
+    if (shownProgress >= 0.999 && sceneReady && !finished) {
+      finished = true;
       label.textContent = 'SYSTEM READY';
       line.classList.add('is-flashing');
       setTimeout(() => {
         loaderEl.classList.add('is-done');
-        onReady?.();
+        readyCallback?.();
         setTimeout(() => {
           loaderEl.hidden = true;
-        }, 520);
+        }, 480);
       }, 220);
+      return;
     }
+
+    requestAnimationFrame(render);
   };
 
   requestAnimationFrame(render);
+
+  return {
+    setProgress(p) {
+      targetProgress = Math.max(targetProgress, Math.min(0.96, p));
+    },
+    complete(onDone) {
+      readyCallback = onDone;
+      sceneReady = true;
+    }
+  };
 }

@@ -2,7 +2,7 @@ import './styles/desk.css';
 import { HOLO_PANELS, PROFILE } from './data/portfolio.js';
 import { soundEngine } from './audio/sound.js';
 import { createDeskScene } from './scene/deskScene.js';
-import { runLoader } from './ui/loader.js';
+import { createLoader } from './ui/loader.js';
 import { initWorksWindow } from './ui/works.js';
 import { initExplorationView } from './ui/exploration.js';
 import { initMusicPlayer } from './ui/musicPlayer.js';
@@ -257,8 +257,21 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+// Boot Loader
+const loader = createLoader(loaderEl);
+
 // Initialize 3D Desk Scene
 desk = createDeskScene(canvas, {
+  onProgress: (p) => loader.setProgress(p),
+  onReady: () => {
+    loader.complete(() => {
+      if (!sessionStorage.getItem('kaushal_welcomed')) {
+        sessionStorage.setItem('kaushal_welcomed', '1');
+        welcomeDialog.showModal();
+        requestAnimationFrame(() => welcomeDialog.classList.add('is-open'));
+      }
+    });
+  },
   onTip: (text) => {
     tipEl.textContent = text || '';
     tipEl.classList.toggle('is-visible', Boolean(text));
@@ -283,14 +296,5 @@ welcomeDialog.addEventListener('click', (e) => {
   if (e.target === welcomeDialog) {
     welcomeDialog.close();
     welcomeDialog.classList.remove('is-open');
-  }
-});
-
-// Boot Loader
-runLoader(loaderEl, () => {
-  if (!sessionStorage.getItem('kaushal_welcomed')) {
-    sessionStorage.setItem('kaushal_welcomed', '1');
-    welcomeDialog.showModal();
-    requestAnimationFrame(() => welcomeDialog.classList.add('is-open'));
   }
 });
