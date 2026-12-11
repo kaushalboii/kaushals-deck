@@ -18,7 +18,7 @@ const GATE_LINES = [
 ];
 const TYPE_SPEED = 70;
 
-function TerminalGate({ ready, entered, sound, touch, onEnter, onLive }) {
+function TerminalGate({ ready, entered, sound, touch, reduced, onEnter, onLive }) {
   const [typed, setTyped] = useState(0);
   const [bar, setBar] = useState(0);
   const totalChars = GATE_LINES.reduce((acc, [, s]) => acc + s.length, 0);
@@ -29,7 +29,7 @@ function TerminalGate({ ready, entered, sound, touch, onEnter, onLive }) {
   useEffect(() => onLive(live), [live, onLive]);
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reduced) {
       setTyped(totalChars);
       setBar(ready ? 1 : 0.9);
       return;
@@ -50,7 +50,7 @@ function TerminalGate({ ready, entered, sound, touch, onEnter, onLive }) {
     };
     rafRef.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [ready, totalChars]);
+  }, [ready, totalChars, reduced]);
 
   let rem = typed;
   const lines = GATE_LINES.map(([kind, full]) => {
@@ -160,6 +160,13 @@ export default function App() {
       return true;
     }
   });
+  const [motionOn, setMotionOn] = useState(() => {
+    try {
+      return localStorage.getItem('motion') !== 'off';
+    } catch {
+      return true;
+    }
+  });
   const [entered, setEntered] = useState(false);
   const [introLocked, setIntroLocked] = useState(true);
   const [gateLive, setGateLive] = useState(false);
@@ -180,6 +187,14 @@ export default function App() {
   }, [theme, ready]);
 
   useEffect(() => {
+    document.documentElement.dataset.motion = motionOn ? 'on' : 'off';
+    sceneRef.current?.setReducedMotion(!motionOn);
+    try {
+      localStorage.setItem('motion', motionOn ? 'on' : 'off');
+    } catch {}
+  }, [motionOn, ready]);
+
+  useEffect(() => {
     let canceled = false;
     let instance = null;
     waitForFonts().then(() => {
@@ -192,7 +207,8 @@ export default function App() {
           openMail: () => mailRef.current?.click(),
           onIntroDone: () => setIntroLocked(false),
           onBeyond: setBeyondIdx,
-          onSort: setAboutSort
+          onSort: setAboutSort,
+          reducedMotion: !motionOn
         });
         sceneRef.current = instance;
         setReady(true);
@@ -306,6 +322,16 @@ export default function App() {
           >
             {theme === 'dark' ? 'light' : 'dark'}
           </button>
+          <button
+            type="button"
+            className="key motion"
+            onClick={() => setMotionOn((m) => !m)}
+            aria-pressed={motionOn}
+            aria-label="toggle motion and animations"
+          >
+            <span className="led" aria-hidden="true" />
+            motion
+          </button>
           <a className="key nav-link" href="#work">
             work
           </a>
@@ -331,6 +357,7 @@ export default function App() {
         entered={entered}
         sound={soundOn}
         touch={isTouch}
+        reduced={!motionOn}
         onEnter={handleEnter}
         onLive={setGateLive}
       />

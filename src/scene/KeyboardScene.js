@@ -328,7 +328,7 @@ export class KeyboardScene {
     this.last = performance.now();
     this.slow = 0;
     this.lowQuality = false;
-    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reduced = Boolean(hooks?.reducedMotion);
     this.disposed = false;
 
     this.tp = new THREE.Vector3();
@@ -935,6 +935,20 @@ export class KeyboardScene {
     this.deskMat.opacity = isLight ? 0.22 : 0.55;
     this.hemi.intensity = isLight ? 1.25 : 0.95;
     this.hemi.groundColor.set(isLight ? 0xc9c1b3 : 0x4a443c);
+  }
+
+  setReducedMotion(reduced) {
+    const next = Boolean(reduced);
+    if (this.reduced === next) return;
+    this.reduced = next;
+    if (next) {
+      if (!this.held) this.skipIntro();
+      for (const k of this.keys) {
+        k.flip = -1;
+        k.vel.set(0, 0, 0);
+        k.ang.set(0, 0, 0);
+      }
+    }
   }
 
   triggerWave() {
