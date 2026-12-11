@@ -692,21 +692,23 @@ function JourneySection() {
 }
 
 export function App() {
-  const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [motion, setMotion] = useState(() => {
+    try {
+      return localStorage.getItem('studio-motion') !== 'off';
+    } catch {
+      return true;
+    }
+  });
   const [tickerPaused, setTickerPaused] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.motion = String(motion);
+    try {
+      localStorage.setItem('studio-motion', motion ? 'on' : 'off');
+    } catch {}
   }, [motion]);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => setMotion(!mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   // Global scroll-reveal observer + sticky header elevate state (native 120Hz scroll — zero wheel blocking)
   useEffect(() => {
@@ -769,6 +771,16 @@ export function App() {
         <nav aria-label="Main navigation">
           <a href="#gallery" onClick={(e) => scrollToSection(e, '#gallery')}>Work</a>
           <a href="#about" onClick={(e) => scrollToSection(e, '#about')}>About</a>
+          <button
+            type="button"
+            className={`nav-motion${motion ? ' is-on' : ''}`}
+            aria-pressed={motion}
+            aria-label={motion ? 'Turn off animations' : 'Turn on animations'}
+            onClick={() => setMotion((m) => !m)}
+          >
+            <span className="nav-motion-dot" aria-hidden="true" />
+            Motion
+          </button>
           <a href="#contact" className="nav-contact" onClick={(e) => scrollToSection(e, '#contact')}>
             Let’s talk ↗
           </a>
