@@ -34,6 +34,20 @@
   src: url('./instrument-serif-400-italic.ttf') format('truetype');
 }
 @font-face {
+  font-family: 'Yesteryear';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./Yesteryear-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Editorial Old';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./PPEditorialOld-Regular.woff2') format('woff2');
+}
+@font-face {
   font-family: 'PP Neue Montreal';
   font-style: normal;
   font-weight: 400;

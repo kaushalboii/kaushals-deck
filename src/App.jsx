@@ -3,13 +3,11 @@ import { CategoryRing } from './components/CategoryRing.jsx';
 import { TechIcon } from './components/TechIcon.jsx';
 import {
   CREDENTIAL_VOICES,
-  FEATURED_ECOSYSTEMS,
   JOURNEY_MILESTONES,
   MARQUEE_ITEMS,
   PROFILE,
   REPO_HIGHLIGHTS,
   RING_CATEGORIES,
-  STUDIO_METRICS,
   TOOLKIT_KEYS,
 } from './data/studioData.js';
 
@@ -18,22 +16,45 @@ const PEEP_SPRITES = [
   101, 14, 32, 57, 69, 88, 97,
 ];
 
+const FEATURED_RELEASES = [
+  { name: 'ZenLife', icon: './apps/zenlife-icon.webp', url: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286' },
+  { name: 'Viana 360', icon: './apps/viana360-icon.webp', url: 'https://apps.apple.com/in/app/viana-360/id6760163659' },
+  { name: 'Viana Buy', icon: './apps/vianabuy-icon.jpg', url: 'https://apps.apple.com/in/app/viana-buy/id6772468488' },
+  { name: 'CleanYourMac', icon: './apps/cleanmac-icon.webp', url: 'https://kaushalboii.github.io/CleanYourMacKeyboard/' },
+  { name: 'Constitution', icon: './apps/constitution-icon.webp', url: 'https://play.google.com/store/apps/details?id=com.kaushal.constitutionindia&hl=en' },
+  { name: 'BNS 2023', icon: './apps/bns-icon.webp', url: 'https://play.google.com/store/apps/details?id=com.bns.pocketreference&hl=en' },
+  { name: 'MyDiary', icon: './apps/mydiary-icon.png', url: 'https://kaushalboii.github.io/MyDiary/' },
+  { name: 'CodeShift', icon: './apps/codeshift-icon.svg', url: 'https://kaushalboii.github.io/codeshift/' },
+];
+
 function MindScribble() {
   return (
-    <svg className="mind-scribble" viewBox="0 0 220 92" fill="none" aria-hidden="true">
+    <svg className="mind-scribble" viewBox="0 0 220 110" fill="none" aria-hidden="true">
+      {/* Blue sketchy spiral + little stars matching Ishant hero doodle */}
       <path
-        d="M28 70 C 12 36, 48 12, 86 24 C 118 34, 106 66, 78 60 C 52 54, 68 18, 122 18 C 166 18, 198 38, 184 64 C 172 82, 132 76, 136 52 C 140 28, 192 22, 206 48"
-        stroke="#674785"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeDasharray="5 5"
+        d="M54 44 L58 34 L63 44 L73 46 L65 52 L67 62 L58 56 L49 62 L51 52 L43 46 Z"
+        stroke="#4f93b5"
+        strokeWidth="2.1"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M108 26 L110 20 L113 26 L119 27 L114 31 L115 37 L110 33 L105 37 L106 31 L101 27 Z"
+        stroke="#4f93b5"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M138 68 C134 52, 148 40, 162 46 C172 34, 192 42, 186 58 C200 62, 196 82, 178 82 C172 94, 152 92, 148 80 C134 80, 130 72, 138 68 Z"
+        stroke="#4f93b5"
+        strokeWidth="2.3"
+        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
 function GithubActivityMatrix() {
-  const weeks = 36;
+  const weeks = 42;
   const days = 7;
   const cells = [];
   for (let w = 0; w < weeks; w++) {
@@ -43,18 +64,15 @@ function GithubActivityMatrix() {
       cells.push({ w, d, level });
     }
   }
-  const palette = ['#ecebe6', '#d8cfe4', '#b79dd1', '#8862ad', '#583777'];
+  const palette = ['#1b1f24', '#0e4429', '#006d32', '#26a641', '#39d353'];
   return (
     <div className="contributions">
       <div className="contribution-heading">
-        <div>
-          <h3>
-            GitHub activity<span className="plum">.</span>
-          </h3>
-          <p className="contribution-sub">55+ repositories across iOS, Android, Docker, AI, SQL &amp; 3D WebGL</p>
-        </div>
+        <h3>
+          GitHub activity<span className="green">.</span>
+        </h3>
         <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">
-          View @kaushalboii ↗
+          View @kaushalboii on GitHub ↗
         </a>
       </div>
 
@@ -80,7 +98,7 @@ function GithubActivityMatrix() {
 function ToolkitSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const sectionRef = useRef(null);
-  const stageRef = useRef(null);
+  const rows = [TOOLKIT_KEYS.slice(0, 11), TOOLKIT_KEYS.slice(11, 22), TOOLKIT_KEYS.slice(22, 33)];
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -100,27 +118,11 @@ function ToolkitSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('has-entered');
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
   const handleMove = (e) => {
     if (e.pointerType !== 'mouse') return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
-    el.style.setProperty('--tilt-x', `${(0.5 - (e.clientY - r.top) / r.height) * 6}deg`);
+    el.style.setProperty('--tilt-x', `${18 + (0.5 - (e.clientY - r.top) / r.height) * 6}deg`);
     el.style.setProperty('--tilt-y', `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
   };
 
@@ -131,16 +133,14 @@ function ToolkitSection() {
       <div className="section stack-inner">
         <header className="section-heading">
           <div>
-            <span className="eyebrow">KAUSHAL@GITHUB ~ $ ./SKILLS.SH — 33 TECHNOLOGIES</span>
             <h2 id="stack-title">
               Inside my <em>toolkit.</em>
             </h2>
           </div>
-          <p className="heading-hint">Hover, click, or press key 1–0 / A–Z to inspect stack</p>
+          <p className="keyboard-hint">./skills.sh · 33 keys · press 1–0 or A–Z</p>
         </header>
 
         <div
-          ref={stageRef}
           className="keyboard-stage"
           onPointerMove={handleMove}
           onPointerLeave={(e) => {
@@ -148,26 +148,41 @@ function ToolkitSection() {
             e.currentTarget.style.removeProperty('--tilt-y');
           }}
         >
-          <div className="keyboard keyboard-full" role="group" aria-label="Interactive tools keyboard">
-            {TOOLKIT_KEYS.map((tool, idx) => (
-              <button
-                key={tool.id}
-                type="button"
-                className={`tool-key ${selectedIdx === idx ? 'active' : ''}`}
-                aria-label={tool.name}
-                aria-pressed={selectedIdx === idx}
-                style={{ '--key-color': tool.color }}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') setSelectedIdx(idx);
-                }}
-                onFocus={() => setSelectedIdx(idx)}
-                onClick={() => setSelectedIdx(idx)}
-              >
-                <span className="key-number">{tool.key}</span>
-                <TechIcon id={tool.id} name={tool.name} />
-                <span className="key-name">{tool.name}</span>
-              </button>
+          <div className="keyboard" role="group" aria-label="Interactive tools keyboard">
+            {rows.map((row, rIdx) => (
+              <div key={rIdx} className="key-row">
+                {row.map((tool) => {
+                  const globalIdx = TOOLKIT_KEYS.indexOf(tool);
+                  return (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      className={`tool-key ${selectedIdx === globalIdx ? 'active' : ''}`}
+                      aria-label={tool.name}
+                      aria-pressed={selectedIdx === globalIdx}
+                      style={{ '--key-color': tool.color }}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType === 'mouse') setSelectedIdx(globalIdx);
+                      }}
+                      onFocus={() => setSelectedIdx(globalIdx)}
+                      onClick={() => setSelectedIdx(globalIdx)}
+                    >
+                      <span className="key-number">{tool.key}</span>
+                      <TechIcon id={tool.id} name={tool.name} />
+                      <span className="key-name">{tool.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
             ))}
+            <div className="keyboard-bottom" aria-hidden="true">
+              <span>⌃</span>
+              <span>⌥</span>
+              <span>⌘</span>
+              <span className="space-key">KAUSHAL@GITHUB ~ $ ./SKILLS.SH</span>
+              <span>⌘</span>
+              <span>⌥</span>
+            </div>
           </div>
         </div>
 
@@ -190,20 +205,23 @@ function CredentialsSection() {
   const [idx, setIdx] = useState(0);
   const current = CREDENTIAL_VOICES[idx];
   const step = (delta) => setIdx((i) => (i + delta + CREDENTIAL_VOICES.length) % CREDENTIAL_VOICES.length);
+  const previewMap = {
+    wildarion: './apps/mydiary-preview.png',
+    apple: './apps/zenlife-screen-1.jpg',
+    playstore: './apps/constitution-screen-1.jpg',
+    academics: './apps/cleanmac-keyboard-app.jpg',
+  };
 
   return (
     <section className="practice-band practice-people" id="people" aria-labelledby="people-title">
       <div className="practice-shell">
-        <span className="eyebrow">STORES, ACADEMICS &amp; SHIPPED ECOSYSTEMS</span>
         <h2 className="voices-title" id="people-title">
-          Proven in production.
+          Proven in Production
         </h2>
 
         <div className="voices-layout">
           <div className="voices-profile">
-            <span className="voice-tag" style={{ background: current.accent }}>
-              {current.tag}
-            </span>
+            <img src={previewMap[current.id]} alt={current.name} className="voice-avatar-circle" />
             <h3>{current.name}</h3>
             <p className="voice-role">{current.role}</p>
             <ul className="voices-companies" aria-label="Highlights">
@@ -218,6 +236,9 @@ function CredentialsSection() {
 
           <div className="voices-panel">
             <blockquote aria-live="polite">“{current.quote}”</blockquote>
+            <div className="voice-media-frame">
+              <img src={previewMap[current.id]} alt={current.name} />
+            </div>
             <div className="voices-controls">
               <a className="practice-link" href={current.linkUrl} target="_blank" rel="noreferrer">
                 Verify live release ↗
@@ -239,14 +260,15 @@ function CredentialsSection() {
                 {v.shortName}
               </button>
             ))}
+            <span className="voices-more">+55 repos</span>
           </div>
         </div>
 
         <div className="practice-pace">
           <h3>Native first, zero bloat.</h3>
           <p>
-            Whether it is CGEventTap interception on macOS, offline SQLite FTS5 indexing on Android, Dockerized FastAPI
-            backends, or AVAudioEngine synthesis on iOS — every system is built end-to-end.
+            From CGEventTap hooks on macOS and offline SQLite FTS5 statute lookup on Android to Dockerized FastAPI
+            microservices and AVAudioEngine soundscapes — everything ships lean.
           </p>
         </div>
       </div>
@@ -279,32 +301,38 @@ function PracticeSection() {
           <div className="practice-teaching-copy">
             <div className="teaching-eyebrow-badge">
               <span className="teaching-live-pulse" aria-hidden="true" />
-              <span>{PROFILE.education}</span>
+              <span>B.TECH IT · SIMATS · FOUNDER AT WILDARION</span>
             </div>
 
             <h2 className="practice-heading teaching-brand-heading" id="studio-title">
-              Shipping at <span className="teaching-brand-pill">Wildarion</span>
+              Shipping Apps
+              <br />
+              <span className="heading-at-text">at</span>{' '}
+              <span className="teaching-brand-pill">Wildarion</span>
             </h2>
 
             <p className="practice-lead">
-              Leading mobile &amp; full-stack engineering across iOS App Store, Google Play Store, macOS desktop systems,
-              Docker backends, SQL databases, and interactive Three.js builds.
+              Architecting production mobile applications, full-stack Docker + SQL platforms, offline legal search tools,
+              and WebGL interfaces across iOS App Store, Google Play, macOS, and the open web.
             </p>
 
             <div className="teaching-metrics">
-              {STUDIO_METRICS.map((m) => (
-                <div key={m.title} className={`metric-card metric-card-${m.tone}`}>
-                  <span className="metric-number">{m.number}</span>
-                  <strong className="metric-label">{m.title}</strong>
-                  <small>{m.sub}</small>
-                </div>
-              ))}
+              <div className="metric-card metric-card-emerald">
+                <span className="metric-number">9+</span>
+                <strong className="metric-label">Live Android Play Apps</strong>
+                <small>Constitution, BNS/BNSS/BSA, CPC &amp; Vellore Ads</small>
+              </div>
+              <div className="metric-card metric-card-purple">
+                <span className="metric-number">4+</span>
+                <strong className="metric-label">Apple &amp; macOS Releases</strong>
+                <small>ZenLife, Viana 360, Viana Buy &amp; CleanYourMac</small>
+              </div>
             </div>
           </div>
 
           <div className="practice-session-stage">
             <div className="session-example-badge">
-              <span className="example-badge-tag">LIVE RELEASES</span>
+              <span className="example-badge-tag">EXAMPLE RELEASES</span>
               <span className="example-badge-sub">{featuredSlides[slide].title}</span>
             </div>
 
@@ -334,10 +362,30 @@ function PracticeSection() {
                   ))}
                 </div>
                 <a className="practice-link" href={featuredSlides[slide].links[0]?.url} target="_blank" rel="noreferrer">
-                  Open live release ↗
+                  Enlarge / Open ↗
                 </a>
               </figcaption>
             </figure>
+
+            <div className="teaching-notes-block">
+              <div className="teaching-notes-header">
+                <span className="notes-badge">FEATURED REPOS</span>
+                <h4>Live Open-Source &amp; Interactive Builds</h4>
+                <p>Explore production source repositories from github.com/kaushalboii:</p>
+              </div>
+              <div className="teaching-notes-grid">
+                <a href="https://github.com/kaushalboii/CleanYourMacKeyboard" target="_blank" rel="noreferrer" className="note-guide-card">
+                  <span>19★ · SWIFT / APPKIT</span>
+                  <strong>CleanYourMacKeyboard</strong>
+                  <small>Open Repo ↗</small>
+                </a>
+                <a href="https://github.com/kaushalboii/MyDiary" target="_blank" rel="noreferrer" className="note-guide-card">
+                  <span>7★ · NEXT.JS / THREE.JS</span>
+                  <strong>MyDiary 3D Walnut Shelf</strong>
+                  <small>Open Repo ↗</small>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -368,7 +416,7 @@ function JourneySection() {
         .map((p, i) => {
           if (i === 0) return `M ${p.x} ${p.y}`;
           const prev = pts[i - 1];
-          const sag = Math.min(36, Math.abs(p.x - prev.x) * 0.14);
+          const sag = Math.min(34, Math.abs(p.x - prev.x) * 0.14);
           return `Q ${(prev.x + p.x) / 2} ${(prev.y + p.y) / 2 + sag} ${p.x} ${p.y}`;
         })
         .join(' ');
@@ -419,9 +467,8 @@ function JourneySection() {
             {JOURNEY_MILESTONES.map((step) => (
               <li key={step.id}>
                 <article className="journey-card">
-                  <figure className="journey-print" style={{ '--step-accent': step.accent }}>
+                  <figure className="journey-print">
                     <img src={step.image} alt={step.title} loading="lazy" />
-                    <span className="plate-badge">{step.badge}</span>
                     <i className="journey-pin" aria-hidden="true" />
                   </figure>
                   <div className="journey-note">
@@ -470,23 +517,20 @@ export function App() {
         Skip to work gallery
       </a>
 
-      {/* Sparse 3-item Ishant header flow */}
       <header className="site-header">
         <a href="#top" className="wordmark">
-          <span className="ia-mark" aria-hidden="true">km</span>
-          <span>{PROFILE.name}</span>
+          {PROFILE.name}
         </a>
         <nav aria-label="Main navigation">
           <a href="#gallery">Work</a>
           <a href="#about">About</a>
           <a href="#contact" className="nav-contact">
-            Let’s talk →
+            Let’s talk ↗
           </a>
         </nav>
       </header>
 
       <main id="top">
-        {/* Studio Hero -> immediate crowd horizon */}
         <section className="studio-hero" aria-labelledby="intro-title">
           <div className="studio-intro">
             <h1 id="intro-title">
@@ -495,8 +539,8 @@ export function App() {
               <em>Developer’s hands.</em>
             </h1>
             <p>
-              I’m <strong>{PROFILE.name}</strong>, Founder of <strong>Wildarion Technologies</strong>.
-              <br />I architect native iOS, Android &amp; macOS apps, WebGL platforms, and AI systems.
+              I’m <strong>{PROFILE.name}</strong>, Founder at <strong>Wildarion Technologies</strong>.
+              <br />I design native iOS &amp; Android apps, Docker + SQL systems, and interactive 3D builds.
             </p>
           </div>
 
@@ -529,30 +573,31 @@ export function App() {
                 <img src="./portrait.png" alt="Character illustration of M Kaushal Maran" />
               </div>
             </div>
-            <span className="crowd-credit">Vellore &amp; Chennai · Founder of Wildarion Technologies</span>
           </div>
         </section>
 
         <CategoryRing motion={motion} />
 
-        <section id="clients" className="client-strip" aria-label="Platforms and ecosystems">
+        <section id="clients" className="client-strip" aria-label="Selected apps and platforms">
           <header>
-            <span>Stores, platforms &amp; shipped releases</span>
+            <span>Selected releases &amp; platforms</span>
             <button
               type="button"
               className="ticker-toggle"
-              aria-label={tickerPaused ? 'Resume ecosystem ticker' : 'Pause ecosystem ticker'}
+              aria-label={tickerPaused ? 'Resume logo animation' : 'Pause logo animation'}
               onClick={() => setTickerPaused((p) => !p)}
             >
-              {tickerPaused ? '▶ Resume' : '❚❚ Pause'}
+              {tickerPaused ? '▶' : '❚❚'}
             </button>
           </header>
 
           <ul className="featured-clients">
-            {FEATURED_ECOSYSTEMS.map((eco) => (
-              <li key={eco.name}>
-                <strong>{eco.name}</strong>
-                <span>{eco.sub}</span>
+            {FEATURED_RELEASES.map((app) => (
+              <li key={app.name}>
+                <a href={app.url} target="_blank" rel="noreferrer" className="client-logo-link">
+                  <img src={app.icon} alt={app.name} loading="lazy" />
+                  <span>{app.name}</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -619,9 +664,10 @@ export function App() {
                 aria-controls="contact-card-details"
                 onClick={() => setCardOpen((o) => !o)}
               >
-                <img src="./portrait.png" alt="Kaushal Maran portrait" loading="lazy" />
+                <img src="./portrait.png" alt="Kaushal Maran character" loading="lazy" />
                 <span>
-                  {cardOpen ? 'Close contact card' : 'My contact card'} <span aria-hidden="true">{cardOpen ? '−' : '+'}</span>
+                  {cardOpen ? 'Close contact card' : 'My contact card'}{' '}
+                  <span aria-hidden="true">{cardOpen ? '−' : '+'}</span>
                 </span>
               </button>
 
@@ -638,34 +684,34 @@ export function App() {
             <div className="email-copy-row">
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               <button type="button" className="copy-button" onClick={copyEmail} aria-label="Copy email address">
-                {copied ? '✓ Copied' : 'Copy'}
+                {copied ? 'Copied!' : 'Copy'}
               </button>
             </div>
 
-            <nav className="social-links" aria-label="External profiles">
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn ↗
+            <nav className="social-links" aria-label="Contact links">
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                in
               </a>
-              <a href={PROFILE.github} target="_blank" rel="noreferrer">
-                GitHub ↗
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+                gh
               </a>
-              <a href={PROFILE.playStore} target="_blank" rel="noreferrer">
-                Google Play ↗
+              <a href={PROFILE.playStore} target="_blank" rel="noreferrer" aria-label="Google Play" title="Google Play">
+                ▶
               </a>
-              <a href={PROFILE.appStore} target="_blank" rel="noreferrer">
-                App Store ↗
+              <a href={PROFILE.appStore} target="_blank" rel="noreferrer" aria-label="App Store" title="App Store">
+                
               </a>
-              <a href={PROFILE.wildarion} target="_blank" rel="noreferrer">
-                Wildarion ↗
+              <a href={PROFILE.keyboardEdition} aria-label="KM-61 Edition" title="KM-61 Keyboard Edition (Main)">
+                ⌨
               </a>
             </nav>
           </div>
 
           <div className="footer-colophon">
             <span>
-              © {new Date().getFullYear()} {PROFILE.fullName} ·{' '}
-              <a href={PROFILE.keyboardEdition}>KM—61 3D Keyboard Edition (Main)</a>
+              © {new Date().getFullYear()} {PROFILE.fullName}
             </span>
+            <a href={PROFILE.keyboardEdition}>KM—61 Keyboard Edition (Main) ↗</a>
           </div>
         </div>
       </footer>

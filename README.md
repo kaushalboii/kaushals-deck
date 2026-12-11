@@ -71,14 +71,24 @@ This repository maintains independent portfolio editions cleanly separated by br
       <img src="docs/readme/studio-gallery.png" alt="Apple Native Systems Category Gallery with Real Screenshots and Icons" />
     </td>
     <td width="50%" align="center">
-      <strong>33-Key Interactive Toolkit &amp; GitHub Matrix</strong><br />
-      <img src="docs/readme/studio-toolkit.png" alt="33-Key Interactive Toolkit Keyboard and GitHub Activity Matrix" />
+      <strong>33-Key Dark Toolkit &amp; GitHub Activity</strong><br />
+      <img src="docs/readme/studio-toolkit.png" alt="Dark Tilted 33-Key Interactive Toolkit Keyboard and GitHub Activity Matrix" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Wildarion Practice &amp; Live Carousel</strong><br />
+      <img src="docs/readme/studio-practice.png" alt="Shipping Apps at Wildarion Practice Band with Real App Carousel" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Zig-Zag Braided-Cord Polaroids</strong><br />
+      <img src="docs/readme/studio-journey.png" alt="Dotted Paper Zig-Zag Braided Cord Polaroid Engineering Journey" />
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <strong>Braided-Cord Journey Timeline (Real App Polaroids &amp; <code>ResizeObserver</code> Bezier SVG)</strong><br />
-      <img src="docs/readme/studio-journey.png" alt="Braided Cord Engineering Journey Cards with Real App Screenshots" width="88%" />
+      <strong>Plum Orbital Contact Card</strong><br />
+      <img src="docs/readme/studio-contact.png" alt="Plum Radial Orbital Typography Contact Card with Anime Character" width="88%" />
     </td>
   </tr>
 </table>
