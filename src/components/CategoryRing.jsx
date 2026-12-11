@@ -6,6 +6,7 @@ import { renderCategoryCoverCanvas } from '../utils/artwork.js';
 const PORTAL_LETTERS = ['P', 'O', 'R', 'T', 'F', 'O', 'L', 'I', 'O'];
 
 export function CategoryRing({ motion }) {
+  const sectionRef = useRef(null);
   const mountRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewMode, setViewMode] = useState('ring'); // 'ring' | 'gallery'
@@ -18,7 +19,8 @@ export function CategoryRing({ motion }) {
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!container) return;
+    const section = sectionRef.current;
+    if (!container || !section) return;
 
     let raf = 0;
     const width = Math.max(container.clientWidth, 320);
@@ -35,19 +37,20 @@ export function CategoryRing({ motion }) {
     camera.position.set(0, 0.18, 9.6);
 
     const ringGroup = new THREE.Group();
-    ringGroup.rotation.x = 0.055;
+    const basePitch = 0.055;
+    ringGroup.rotation.x = basePitch;
     ringGroup.position.y = 0.14;
     scene.add(ringGroup);
 
     const reflectGroup = new THREE.Group();
-    reflectGroup.rotation.x = -0.055;
+    reflectGroup.rotation.x = -basePitch;
     reflectGroup.scale.y = -1;
     reflectGroup.position.y = -2.38;
     scene.add(reflectGroup);
 
     const count = RING_CATEGORIES.length;
     const radius = 2.42;
-    const arcLen = 1.56; // curved segment per portal
+    const arcLen = 1.56;
     const heightCyl = 2.24;
     const meshes = [];
     const disposables = [];
@@ -94,7 +97,6 @@ export function CategoryRing({ motion }) {
       ringGroup.add(slice);
       meshes.push(outerMesh);
 
-      // Soft floor reflection
       const refSlice = new THREE.Group();
       refSlice.rotation.y = angle;
       const refMat = new THREE.MeshBasicMaterial({
@@ -112,16 +114,36 @@ export function CategoryRing({ motion }) {
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-99, -99);
 
-    let targetRot = -0.34;
-    let currentRot = -0.34;
+    let targetRot = motion ? -1.25 : -0.34;
+    let currentRot = targetRot;
+    let entranceStarted = !motion;
+    let entranceT = motion ? 0 : 1;
+    let parallaxX = 0;
+    let parallaxY = 0;
+    let targetPx = 0;
+    let targetPy = 0;
+
     let dragging = false;
     let dragStartX = 0;
     let dragDistance = 0;
     let startRot = 0;
     let lastReportIdx = 0;
 
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !entranceStarted) {
+          entranceStarted = true;
+          targetRot = -0.34;
+        }
+      },
+      { threshold: 0.18 }
+    );
+    obs.observe(section);
+
     ringApiRef.current = {
       focusIndex(idx) {
+        entranceStarted = true;
+        entranceT = 1;
         const step = (Math.PI * 2) / count;
         const rawTarget = -idx * step;
         const diff = Math.atan2(Math.sin(rawTarget - targetRot), Math.cos(rawTarget - targetRot));
@@ -139,8 +161,15 @@ export function CategoryRing({ motion }) {
 
     const onPointerMove = (e) => {
       const rect = container.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = nx;
+      pointer.y = ny;
+
+      targetPx = Math.max(-1, Math.min(1, nx));
+      targetPy = Math.max(-1, Math.min(1, ny));
+      section.style.setProperty('--px', targetPx.toFixed(3));
+      section.style.setProperty('--py', targetPy.toFixed(3));
 
       if (dragging) {
         const dx = e.clientX - dragStartX;
@@ -194,11 +223,32 @@ export function CategoryRing({ motion }) {
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('resize', onResize);
 
+    const clock = new THREE.Clock();
     const tick = () => {
-      if (!dragging && motion) targetRot += 0.00085;
+      const dt = Math.min(0.05, clock.getDelta());
+      if (entranceStarted && entranceT < 1) {
+        entranceT = Math.min(1, entranceT + dt * 0.9);
+      }
+      const easeOut = 1 - Math.pow(1 - entranceT, 3);
+      const scaleVal = motion ? 0.72 + easeOut * 0.28 : 1;
+      const entryPitch = motion ? 0.36 * (1 - easeOut) : 0;
+
+      if (!dragging && motion && entranceT > 0.65) {
+        targetRot += 0.00085;
+      }
       currentRot += (targetRot - currentRot) * (motion ? 0.085 : 0.35);
-      ringGroup.rotation.y = currentRot;
-      reflectGroup.rotation.y = currentRot;
+
+      parallaxX += (targetPx - parallaxX) * 0.06;
+      parallaxY += (targetPy - parallaxY) * 0.06;
+
+      ringGroup.scale.setScalar(scaleVal);
+      reflectGroup.scale.set(scaleVal, -scaleVal, scaleVal);
+      ringGroup.rotation.y = currentRot + parallaxX * 0.06;
+      ringGroup.rotation.x = basePitch + entryPitch - parallaxY * 0.03;
+      reflectGroup.rotation.y = currentRot + parallaxX * 0.06;
+      camera.position.x = parallaxX * 0.22;
+      camera.position.y = 0.18 + parallaxY * 0.1;
+      camera.lookAt(0, 0, 0);
 
       let frontIdx = 0;
       let maxZ = -Infinity;
@@ -221,6 +271,7 @@ export function CategoryRing({ motion }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      obs.disconnect();
       container.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
@@ -250,6 +301,7 @@ export function CategoryRing({ motion }) {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
       className="gallery-section ring-stage"
       style={{ '--ring-tint': activeCategory.tint }}
@@ -265,7 +317,6 @@ export function CategoryRing({ motion }) {
           </p>
         </div>
 
-        {/* Background Monument Wordmark */}
         <h2 className="gallery-monument" aria-hidden="true">
           {PORTAL_LETTERS.map((ch, i) => (
             <span key={`${ch}-${i}`}>{ch}</span>

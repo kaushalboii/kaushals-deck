@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CategoryRing } from './components/CategoryRing.jsx';
 import { TechIcon } from './components/TechIcon.jsx';
+import githubRaw from './data/githubActivity.json';
 import {
   CREDENTIAL_VOICES,
   JOURNEY_MILESTONES,
@@ -27,10 +28,19 @@ const FEATURED_RELEASES = [
   { name: 'CodeShift', icon: './apps/codeshift-icon.svg', url: 'https://kaushalboii.github.io/codeshift/' },
 ];
 
+const LEVEL_COLORS = {
+  NONE: '#161b22',
+  FIRST_QUARTILE: '#0e4429',
+  SECOND_QUARTILE: '#006d32',
+  THIRD_QUARTILE: '#26a641',
+  FOURTH_QUARTILE: '#39d353',
+};
+
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 function MindScribble() {
   return (
     <svg className="mind-scribble" viewBox="0 0 220 110" fill="none" aria-hidden="true">
-      {/* Blue sketchy spiral + little stars matching Ishant hero doodle */}
       <path
         d="M54 44 L58 34 L63 44 L73 46 L65 52 L67 62 L58 56 L49 62 L51 52 L43 46 Z"
         stroke="#4f93b5"
@@ -54,34 +64,138 @@ function MindScribble() {
 }
 
 function GithubActivityMatrix() {
-  const weeks = 42;
-  const days = 7;
-  const cells = [];
-  for (let w = 0; w < weeks; w++) {
-    for (let d = 0; d < days; d++) {
-      const seed = (w * 17 + d * 31 + (w % 5) * 11) % 13;
-      const level = seed > 10 ? 4 : seed > 7 ? 3 : seed > 4 ? 2 : seed > 1 ? 1 : 0;
-      cells.push({ w, d, level });
+  const [hoveredDay, setHoveredDay] = useState(null);
+
+  const calData = useMemo(() => {
+    const cc = githubRaw.data.user.contributionsCollection;
+    const weeks = cc.contributionCalendar.weeks;
+    const flat = weeks.flatMap((w) => w.contributionDays);
+    const maxDay = flat.reduce((a, b) => (b.contributionCount > a.contributionCount ? b : a), flat[0]);
+    let curStreak = 0;
+    let bestStreak = 0;
+    for (const d of flat) {
+      if (d.contributionCount > 0) {
+        curStreak++;
+        if (curStreak > bestStreak) bestStreak = curStreak;
+      } else {
+        curStreak = 0;
+      }
     }
-  }
-  const palette = ['#1b1f24', '#0e4429', '#006d32', '#26a641', '#39d353'];
+    const monthLabels = [];
+    let lastMonth = -1;
+    weeks.forEach((w, wIdx) => {
+      const first = w.contributionDays[0];
+      if (!first) return;
+      const m = Number(first.date.slice(5, 7)) - 1;
+      if (m !== lastMonth) {
+        monthLabels.push({ wIdx, label: MONTH_NAMES[m] });
+        lastMonth = m;
+      }
+    });
+    return {
+      total: cc.contributionCalendar.totalContributions,
+      commits: cc.totalCommitContributions,
+      weeks,
+      maxDay,
+      bestStreak,
+      monthLabels,
+    };
+  }, []);
+
+  const cellSize = 14;
+  const gap = 3;
+  const step = cellSize + gap;
+  const leftPad = 34;
+  const topPad = 24;
+  const svgW = leftPad + calData.weeks.length * step + 6;
+  const svgH = topPad + 7 * step + 6;
+
   return (
-    <div className="contributions">
+    <div className="contributions" data-reveal>
       <div className="contribution-heading">
-        <h3>
-          GitHub activity<span className="green">.</span>
-        </h3>
+        <div>
+          <h3>
+            GitHub activity<span className="green">.</span>
+          </h3>
+          <p className="contribution-stats-line">
+            <strong>{calData.total.toLocaleString()}</strong> contributions in the last year ·{' '}
+            <span>{calData.commits.toLocaleString()} commits</span> ·{' '}
+            <span>{calData.bestStreak}-day best streak</span> ·{' '}
+            <span>peak {calData.maxDay.contributionCount} on {calData.maxDay.date}</span>
+          </p>
+        </div>
         <a className="text-link" href={PROFILE.github} target="_blank" rel="noreferrer">
           View @kaushalboii on GitHub ↗
         </a>
       </div>
 
-      <div className="github-graph-wrap">
-        <svg viewBox={`0 0 ${weeks * 16} ${days * 16}`} className="github-svg" role="img" aria-label="GitHub contribution matrix for kaushalboii">
-          {cells.map((c) => (
-            <rect key={`${c.w}-${c.d}`} x={c.w * 16} y={c.d * 16} width="12" height="12" rx="2.5" fill={palette[c.level]} />
-          ))}
-        </svg>
+      <div className="github-calendar-card">
+        <div className="github-graph-wrap">
+          <svg
+            viewBox={`0 0 ${svgW} ${svgH}`}
+            className="github-svg"
+            role="img"
+            aria-label={`GitHub contribution calendar for kaushalboii showing ${calData.total} real contributions`}
+          >
+            {/* Month labels */}
+            {calData.monthLabels.map((m) => (
+              <text key={`${m.wIdx}-${m.label}`} x={leftPad + m.wIdx * step} y={14} className="gh-axis-text">
+                {m.label}
+              </text>
+            ))}
+
+            {/* Weekday labels */}
+            {[
+              { row: 1, label: 'Mon' },
+              { row: 3, label: 'Wed' },
+              { row: 5, label: 'Fri' },
+            ].map((d) => (
+              <text key={d.label} x={0} y={topPad + d.row * step + 10} className="gh-axis-text">
+                {d.label}
+              </text>
+            ))}
+
+            {/* Real 53-week cells */}
+            {calData.weeks.map((week, wIdx) =>
+              week.contributionDays.map((day) => {
+                const fill = LEVEL_COLORS[day.contributionLevel] || LEVEL_COLORS.NONE;
+                const isActive = hoveredDay?.date === day.date;
+                return (
+                  <rect
+                    key={day.date}
+                    x={leftPad + wIdx * step}
+                    y={topPad + day.weekday * step}
+                    width={cellSize}
+                    height={cellSize}
+                    rx="2.8"
+                    fill={fill}
+                    stroke={isActive ? '#ffffff' : 'rgba(255,255,255,0.04)'}
+                    strokeWidth={isActive ? 1.5 : 1}
+                    onMouseEnter={() => setHoveredDay(day)}
+                    onMouseLeave={() => setHoveredDay(null)}
+                  >
+                    <title>{`${day.contributionCount} contributions on ${day.date}`}</title>
+                  </rect>
+                );
+              })
+            )}
+          </svg>
+        </div>
+
+        <div className="github-calendar-footer">
+          <span className="gh-hover-status">
+            {hoveredDay
+              ? `${hoveredDay.contributionCount} contribution${hoveredDay.contributionCount === 1 ? '' : 's'} on ${hoveredDay.date}`
+              : 'Hover any square to inspect daily commit activity'}
+          </span>
+          <div className="gh-legend" aria-hidden="true">
+            <span>Less</span>
+            {Object.values(LEVEL_COLORS).map((c) => (
+              <i key={c} style={{ background: c }} />
+            ))}
+            <span>More</span>
+          </div>
+        </div>
       </div>
 
       <div className="repo-links">
@@ -97,8 +211,26 @@ function GithubActivityMatrix() {
 
 function ToolkitSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [entered, setEntered] = useState(false);
   const sectionRef = useRef(null);
+  const stageRef = useRef(null);
   const rows = [TOOLKIT_KEYS.slice(0, 11), TOOLKIT_KEYS.slice(11, 22), TOOLKIT_KEYS.slice(22, 33)];
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEntered(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.14 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -131,7 +263,7 @@ function ToolkitSection() {
   return (
     <section ref={sectionRef} className="stack-section" id="stack" aria-labelledby="stack-title">
       <div className="section stack-inner">
-        <header className="section-heading">
+        <header className="section-heading" data-reveal>
           <div>
             <h2 id="stack-title">
               Inside my <em>toolkit.</em>
@@ -141,7 +273,8 @@ function ToolkitSection() {
         </header>
 
         <div
-          className="keyboard-stage"
+          ref={stageRef}
+          className={`keyboard-stage ${entered ? 'has-entered' : ''}`}
           onPointerMove={handleMove}
           onPointerLeave={(e) => {
             e.currentTarget.style.removeProperty('--tilt-x');
@@ -150,8 +283,8 @@ function ToolkitSection() {
         >
           <div className="keyboard" role="group" aria-label="Interactive tools keyboard">
             {rows.map((row, rIdx) => (
-              <div key={rIdx} className="key-row">
-                {row.map((tool) => {
+              <div key={rIdx} className="key-row" style={{ '--row-i': rIdx }}>
+                {row.map((tool, cIdx) => {
                   const globalIdx = TOOLKIT_KEYS.indexOf(tool);
                   return (
                     <button
@@ -160,7 +293,10 @@ function ToolkitSection() {
                       className={`tool-key ${selectedIdx === globalIdx ? 'active' : ''}`}
                       aria-label={tool.name}
                       aria-pressed={selectedIdx === globalIdx}
-                      style={{ '--key-color': tool.color }}
+                      style={{
+                        '--key-color': tool.color,
+                        '--key-delay': `${(rIdx * 0.08 + cIdx * 0.025).toFixed(3)}s`,
+                      }}
                       onPointerEnter={(e) => {
                         if (e.pointerType === 'mouse') setSelectedIdx(globalIdx);
                       }}
@@ -186,7 +322,7 @@ function ToolkitSection() {
           </div>
         </div>
 
-        <div className="tool-detail" aria-live="polite">
+        <div className="tool-detail" aria-live="polite" data-reveal>
           <span className="tool-detail-index">{String(selectedIdx + 1).padStart(2, '0')} /</span>
           <div>
             <span className="eyebrow">{active.group}</span>
@@ -215,12 +351,12 @@ function CredentialsSection() {
   return (
     <section className="practice-band practice-people" id="people" aria-labelledby="people-title">
       <div className="practice-shell">
-        <h2 className="voices-title" id="people-title">
+        <h2 className="voices-title" id="people-title" data-reveal>
           Proven in Production
         </h2>
 
         <div className="voices-layout">
-          <div className="voices-profile">
+          <div className="voices-profile" data-reveal>
             <img src={previewMap[current.id]} alt={current.name} className="voice-avatar-circle" />
             <h3>{current.name}</h3>
             <p className="voice-role">{current.role}</p>
@@ -234,10 +370,12 @@ function CredentialsSection() {
             </a>
           </div>
 
-          <div className="voices-panel">
-            <blockquote aria-live="polite">“{current.quote}”</blockquote>
+          <div className="voices-panel" data-reveal>
+            <blockquote key={current.id} className="voice-quote-swap" aria-live="polite">
+              “{current.quote}”
+            </blockquote>
             <div className="voice-media-frame">
-              <img src={previewMap[current.id]} alt={current.name} />
+              <img key={previewMap[current.id]} src={previewMap[current.id]} alt={current.name} />
             </div>
             <div className="voices-controls">
               <a className="practice-link" href={current.linkUrl} target="_blank" rel="noreferrer">
@@ -254,7 +392,7 @@ function CredentialsSection() {
             </div>
           </div>
 
-          <div className="voices-picker" role="group" aria-label="Select credential track">
+          <div className="voices-picker" role="group" aria-label="Select credential track" data-reveal>
             {CREDENTIAL_VOICES.map((v, i) => (
               <button key={v.id} type="button" aria-pressed={i === idx} onClick={() => setIdx(i)}>
                 {v.shortName}
@@ -264,7 +402,7 @@ function CredentialsSection() {
           </div>
         </div>
 
-        <div className="practice-pace">
+        <div className="practice-pace" data-reveal>
           <h3>Native first, zero bloat.</h3>
           <p>
             From CGEventTap hooks on macOS and offline SQLite FTS5 statute lookup on Android to Dockerized FastAPI
@@ -299,30 +437,30 @@ function PracticeSection() {
       <div className="practice-shell">
         <div className="practice-teaching-grid">
           <div className="practice-teaching-copy">
-            <div className="teaching-eyebrow-badge">
+            <div className="teaching-eyebrow-badge" data-reveal>
               <span className="teaching-live-pulse" aria-hidden="true" />
               <span>B.TECH IT · SIMATS · FOUNDER AT WILDARION</span>
             </div>
 
-            <h2 className="practice-heading teaching-brand-heading" id="studio-title">
+            <h2 className="practice-heading teaching-brand-heading" id="studio-title" data-reveal>
               Shipping Apps
               <br />
               <span className="heading-at-text">at</span>{' '}
               <span className="teaching-brand-pill">Wildarion</span>
             </h2>
 
-            <p className="practice-lead">
+            <p className="practice-lead" data-reveal>
               Architecting production mobile applications, full-stack Docker + SQL platforms, offline legal search tools,
               and WebGL interfaces across iOS App Store, Google Play, macOS, and the open web.
             </p>
 
             <div className="teaching-metrics">
-              <div className="metric-card metric-card-emerald">
+              <div className="metric-card metric-card-emerald" data-reveal>
                 <span className="metric-number">9+</span>
                 <strong className="metric-label">Live Android Play Apps</strong>
                 <small>Constitution, BNS/BNSS/BSA, CPC &amp; Vellore Ads</small>
               </div>
-              <div className="metric-card metric-card-purple">
+              <div className="metric-card metric-card-purple" data-reveal>
                 <span className="metric-number">4+</span>
                 <strong className="metric-label">Apple &amp; macOS Releases</strong>
                 <small>ZenLife, Viana 360, Viana Buy &amp; CleanYourMac</small>
@@ -330,7 +468,7 @@ function PracticeSection() {
             </div>
           </div>
 
-          <div className="practice-session-stage">
+          <div className="practice-session-stage" data-reveal>
             <div className="session-example-badge">
               <span className="example-badge-tag">EXAMPLE RELEASES</span>
               <span className="example-badge-sub">{featuredSlides[slide].title}</span>
@@ -367,7 +505,7 @@ function PracticeSection() {
               </figcaption>
             </figure>
 
-            <div className="teaching-notes-block">
+            <div className="teaching-notes-block" data-reveal>
               <div className="teaching-notes-header">
                 <span className="notes-badge">FEATURED REPOS</span>
                 <h4>Live Open-Source &amp; Interactive Builds</h4>
@@ -396,6 +534,7 @@ function PracticeSection() {
 function JourneySection() {
   const boardRef = useRef(null);
   const pathRef = useRef(null);
+  const threadSvgRef = useRef(null);
 
   useEffect(() => {
     const board = boardRef.current;
@@ -423,21 +562,31 @@ function JourneySection() {
       pathRef.current?.setAttribute('d', d);
     };
 
+    const updateProgress = () => {
+      const rect = board.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const p = Math.min(1, Math.max(0.12, (vh * 0.85 - rect.top) / Math.max(rect.height * 0.82, 1)));
+      threadSvgRef.current?.style.setProperty('--cord-clip', `${((1 - p) * 100).toFixed(1)}%`);
+    };
+
     const ro = new ResizeObserver(recompute);
     ro.observe(board);
     board.querySelectorAll('li, article, img').forEach((el) => ro.observe(el));
     window.addEventListener('resize', recompute);
+    window.addEventListener('scroll', updateProgress, { passive: true });
     recompute();
+    updateProgress();
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', recompute);
+      window.removeEventListener('scroll', updateProgress);
     };
   }, []);
 
   return (
     <section className="practice-band practice-about" id="about" aria-labelledby="about-title">
       <div className="practice-shell">
-        <header className="journey-header">
+        <header className="journey-header" data-reveal>
           <h2 className="practice-heading" id="about-title">
             I started building <em>for real hardware.</em>
           </h2>
@@ -447,7 +596,7 @@ function JourneySection() {
         </header>
 
         <div className="journey-board" ref={boardRef}>
-          <svg className="journey-thread" aria-hidden="true">
+          <svg ref={threadSvgRef} className="journey-thread" aria-hidden="true">
             <defs>
               <path id="journey-cord" ref={pathRef} />
               <pattern id="journey-twist" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
@@ -465,7 +614,7 @@ function JourneySection() {
 
           <ol className="journey">
             {JOURNEY_MILESTONES.map((step) => (
-              <li key={step.id}>
+              <li key={step.id} data-reveal>
                 <article className="journey-card">
                   <figure className="journey-print">
                     <img src={step.image} alt={step.title} loading="lazy" />
@@ -502,6 +651,88 @@ export function App() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  // Global scroll-reveal observer + sticky header elevate state
+  useEffect(() => {
+    const hdr = document.querySelector('.site-header');
+    const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 28);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!motion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-reveal', 'visible');
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+    );
+    targets.forEach((el) => obs.observe(el));
+
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [motion]);
+
+  // Lenis-style damped wheel smooth scrolling on fine pointers
+  useEffect(() => {
+    if (!motion || !window.matchMedia('(pointer: fine)').matches) return;
+    let targetY = window.scrollY;
+    let currentY = window.scrollY;
+    let rafId = 0;
+    let active = false;
+
+    const tick = () => {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.4) {
+        currentY = targetY;
+        window.scrollTo(0, currentY);
+        active = false;
+        return;
+      }
+      currentY += diff * 0.14;
+      window.scrollTo(0, currentY);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onWheel = (e) => {
+      if (document.querySelector('[aria-modal="true"], .ring-gallery-sheet')) return;
+      if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (!active) {
+        currentY = window.scrollY;
+        targetY = currentY;
+      }
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      targetY = Math.max(0, Math.min(maxY, targetY + e.deltaY));
+      if (!active) {
+        active = true;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const syncNative = () => {
+      if (!active) targetY = window.scrollY;
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('scroll', syncNative, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('scroll', syncNative);
+    };
+  }, [motion]);
 
   const copyEmail = async () => {
     try {
@@ -593,7 +824,7 @@ export function App() {
 
           <ul className="featured-clients">
             {FEATURED_RELEASES.map((app) => (
-              <li key={app.name}>
+              <li key={app.name} data-reveal>
                 <a href={app.url} target="_blank" rel="noreferrer" className="client-logo-link">
                   <img src={app.icon} alt={app.name} loading="lazy" />
                   <span>{app.name}</span>
@@ -625,7 +856,7 @@ export function App() {
 
       <footer id="contact">
         <div className="section footer-inner">
-          <div className="contact-heading-row">
+          <div className="contact-heading-row" data-reveal>
             <h2 className="contact-headline">
               Have a project <br />
               <em>in mind?</em>
