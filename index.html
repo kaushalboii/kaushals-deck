@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="color-scheme" content="dark" />
+    <title>Kaushal Maran M — Mobile App &amp; Systems Engineer</title>
+    <meta name="description" content="M Kaushal Maran (CodeWithKaushal) — Founder of Wildarion Technologies & Verified Google Play Developer. Walk around the 3D desk to explore live iOS, Android, macOS, and web products." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kaushal Maran M" />
+    <meta property="og:title" content="Kaushal Maran M — Interactive 3D Desk Portfolio" />
+    <meta property="og:description" content="Founder of Wildarion Technologies & Verified Google Play Developer — 3 iOS apps, 9 Google Play Android apps, macOS tools & WebGL platforms." />
+    <meta property="og:image" content="./desk/portrait.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "M Kaushal Maran",
+        "alternateName": "CodeWithKaushal",
+        "jobTitle": "Mobile App & Systems Engineer",
+        "email": "mailto:kaushalmaranm@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Vellore & Chennai", "addressCountry": "IN" },
+        "sameAs": [
+          "https://github.com/kaushalboii",
+          "https://www.linkedin.com/in/kaushal-maran",
+          "https://play.google.com/store/apps/dev?id=6402688056588359844",
+          "https://sarveshmsm15.github.io/WILDARION/"
+        ]
+      }
+    </script>
+    <style>
+      html,body{background:#05070d;height:100%;margin:0;overflow:hidden}
+      .desk-loader{z-index:40;color:#7fd4ff;text-align:center;background:#05070d;flex-direction:column;justify-content:center;align-items:center;gap:14px;margin:0;font:12px "Geist Mono",ui-monospace,Menlo,monospace;display:flex;position:fixed;inset:0;transition:opacity .45s ease}
+      .desk-loader.is-done{opacity:0;pointer-events:none}
+      .desk-loader-label{letter-spacing:.2em;text-shadow:0 0 8px #7fd4ff59;margin:0}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="rotate-note" aria-hidden="true">
+      <p class="rotate-note-title">Turn your phone upright</p>
+      <p class="rotate-note-line">This desk is designed for portrait or desktop view</p>
+    </div>
+
+    <canvas id="gl" class="desk-gl" aria-label="An interactive 3D desk in a dark room. Each object opens part of Kaushal Maran's portfolio."></canvas>
+    <div class="desk-sides" aria-hidden="true"></div>
+
+    <header class="desk-top">
+      <span class="desk-name">Kaushal Maran M</span>
+      <div class="desk-actions">
+        <button type="button" id="sound" class="desk-chip desk-chip-icon" aria-pressed="false" title="Toggle Sound & Lo-Fi Synth">
+          <span id="sound-label" class="sr-only">Music off</span>
+        </button>
+        <a class="desk-chip" href="./lite.html">Lite</a>
+        <div class="desk-menu-wrap">
+          <button type="button" id="menu-toggle" class="desk-chip desk-chip-icon" aria-expanded="false" aria-controls="menu">
+            <span id="menu-label">Menu</span>
+            <svg class="desk-menu-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9" /><line x1="4" y1="15" x2="20" y2="15" /></svg>
+            <svg id="menu-icon-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="1" /><circle cx="12" cy="5" r="1" /><circle cx="12" cy="19" r="1" />
+            </svg>
+            <svg id="menu-icon-close" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <nav id="menu" class="desk-menu" aria-label="Site" hidden>
+            <ul class="desk-menu-card">
+              <li>
+                <button type="button" class="desk-menu-link" data-go="about">
+                  <span>About</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="desk-menu-link" data-go="projects">
+                  <span>Works</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="desk-menu-link" data-go="resume">
+                  <span>Resume</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="desk-menu-link" data-go="decor">
+                  <span>Exploration</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+            <button type="button" class="desk-menu-cta" data-go="message">
+              <span>Send a message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <nav id="legend" class="desk-legend" aria-label="Quick navigation">
+      <div class="desk-legend-tabs">
+        <button type="button" data-go="about"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><kbd>[1]</kbd> <span>About</span></button>
+        <button type="button" data-go="projects"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg><kbd>[2]</kbd> <span>Works</span></button>
+        <button type="button" data-go="resume"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg><kbd>[3]</kbd> <span>Resume</span></button>
+        <button type="button" data-go="decor"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg><kbd>[4]</kbd> <span>Exploration</span></button>
+      </div>
+      <button type="button" class="desk-legend-cta" data-go="message"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg><kbd>[5]</kbd> <span>Message</span></button>
+    </nav>
+
+    <button type="button" id="board-back" class="desk-chip board-back" aria-label="Back to desk" hidden>
+      <svg class="board-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
+      </svg>
+      <svg class="board-back-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+      <span class="board-back-label">Back to desk</span>
+    </button>
+
+    <div id="resume-controls" class="resume-controls" hidden>
+      <button type="button" id="resume-prev" class="desk-chip resume-turn" aria-label="Previous page">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+      </button>
+      <span id="resume-page" class="resume-dots" role="img" aria-label="Page 1 of 2"></span>
+      <button type="button" id="resume-next" class="desk-chip resume-turn" aria-label="Next page">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+      </button>
+    </div>
+
+    <p id="tip" class="desk-tip" role="status"></p>
+    <p id="hint" class="desk-hint">Explore the desk</p>
+
+    <dialog id="welcome" class="desk-welcome" aria-labelledby="welcome-title">
+      <section class="desk-welcome-panel">
+        <header class="desk-welcome-head">
+          <p class="desk-welcome-path">C:\KAUSHAL\DESK</p>
+          <h2 id="welcome-title" class="desk-welcome-title">Welcome to my desk</h2>
+          <p class="desk-welcome-sub">Founder of Wildarion Technologies · Verified Google Play Developer</p>
+        </header>
+        <ul class="desk-welcome-tips">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15" /><polyline points="9 5 12 2 15 5" /><polyline points="15 19 12 22 9 19" /><polyline points="19 9 22 12 19 15" /><line x1="2" y1="12" x2="22" y2="12" /><line x1="12" y1="2" x2="12" y2="22" /></svg>Drag to look around</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>Select any object on the desk to open</li>
+        </ul>
+        <div class="desk-welcome-actions">
+          <button type="button" class="desk-welcome-enter" autofocus>Explore the 3D Desk</button>
+          <a class="desk-welcome-lite" href="./lite.html">View Lite</a>
+        </div>
+      </section>
+    </dialog>
+
+    <button type="button" id="about-backdrop" class="about-backdrop" aria-label="Close About" tabindex="-1" hidden></button>
+    <section id="about-sheet" class="os-window about-sheet" role="dialog" aria-labelledby="about-sheet-title" hidden>
+      <button type="button" class="about-dismiss" tabindex="-1">Tap outside to close</button>
+      <header class="os-titlebar about-sheet-bar">
+        <span class="sheet-grip" aria-hidden="true"></span>
+        <span id="about-sheet-title" class="os-path">C:\ABOUT</span>
+      </header>
+      <div class="about-sheet-body"></div>
+    </section>
+
+    <div id="loader" class="desk-loader" role="status">
+      <canvas class="desk-loader-p" aria-hidden="true"></canvas>
+      <p class="desk-loader-label">LOADING 0%</p>
+      <span class="desk-loader-line" aria-hidden="true"></span>
+    </div>
+
+    <button type="button" id="music-backdrop" class="music-backdrop" aria-label="Close music player" tabindex="-1"></button>
+    <section id="music-player" class="music-player" aria-labelledby="music-title" hidden>
+      <div class="music-art" aria-hidden="true"><span class="music-disc"></span></div>
+      <div class="music-player-track">
+        <h2 id="music-title">Midnight in Vellore</h2>
+        <p id="music-artist">CodeWithKaushal · Lo-Fi Synth</p>
+      </div>
+      <header class="music-player-head">
+        <button type="button" id="music-close" class="holo-close" aria-label="Close music player">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <div class="music-timeline">
+        <canvas id="music-wave" class="music-wave" role="slider" tabindex="0" aria-label="Playback position"></canvas>
+        <div class="music-time"><span id="music-elapsed">0:00</span><span id="music-duration">2:08</span></div>
+      </div>
+      <div class="music-controls">
+        <button type="button" id="music-back" class="music-control" aria-label="Previous track" title="Previous track">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20" /><line x1="5" y1="19" x2="5" y2="5" /></svg>
+        </button>
+        <button type="button" id="music-play" class="music-control music-control-primary" aria-label="Play music">
+          <svg id="music-play-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+          <svg id="music-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+        </button>
+        <button type="button" id="music-forward" class="music-control" aria-label="Next track" title="Next track">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="5" x2="19" y2="19" /></svg>
+        </button>
+      </div>
+      <div class="music-volume">
+        <button type="button" id="music-mute" class="music-control" aria-label="Mute music" aria-pressed="false">
+          <svg id="music-sound-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>
+          <svg id="music-muted-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg>
+        </button>
+        <div class="music-levels" role="group" aria-label="Music volume">
+          <button type="button" class="music-level" data-level="1" aria-label="Volume 1 of 5"></button>
+          <button type="button" class="music-level" data-level="2" aria-label="Volume 2 of 5"></button>
+          <button type="button" class="music-level" data-level="3" aria-label="Volume 3 of 5"></button>
+          <button type="button" class="music-level" data-level="4" aria-label="Volume 4 of 5"></button>
+          <button type="button" class="music-level" data-level="5" aria-label="Volume 5 of 5"></button>
+        </div>
+      </div>
+      <p id="music-status" class="music-player-status" role="status"></p>
+    </section>
+
+    <aside id="panel" class="holo" aria-live="polite" hidden>
+      <div class="holo-frame">
+        <span class="holo-corner tl"></span><span class="holo-corner tr"></span>
+        <span class="holo-corner bl"></span><span class="holo-corner br"></span>
+        <header class="holo-head">
+          <span id="panel-index" class="holo-index"></span>
+          <button type="button" id="panel-close" class="holo-close" aria-label="Close panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </header>
+        <h2 id="panel-title" class="holo-title"></h2>
+        <div id="panel-body" class="holo-body"></div>
+      </div>
+    </aside>
+
+    <section id="letter" class="letter" aria-labelledby="letter-title" hidden>
+      <form id="letter-form" class="letter-paper" novalidate>
+        <p class="letter-to">To: Kaushal Maran (kaushalmaranm@gmail.com)</p>
+        <h2 id="letter-title">Leave a message</h2>
+        <div class="letter-fields">
+          <label><span>Your name <span class="letter-required" aria-hidden="true">*</span></span> <input name="name" autocomplete="name" required /></label>
+          <label><span>Your email <span class="letter-required" aria-hidden="true">*</span></span> <input name="email" type="email" autocomplete="email" spellcheck="false" required /></label>
+        </div>
+        <label class="letter-message"><span>Message <span class="letter-required" aria-hidden="true">*</span></span> <textarea name="message" rows="3" required></textarea></label>
+        <input type="checkbox" name="botcheck" class="letter-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="letter-actions">
+          <p id="letter-status" class="letter-status" role="status"></p>
+          <button type="button" id="letter-close" class="letter-button">Close</button>
+          <button type="submit" id="letter-send" class="letter-button letter-send">Send</button>
+        </div>
+        <div id="letter-confirm" class="letter-confirm" role="alertdialog" aria-labelledby="letter-confirm-text" hidden>
+          <p id="letter-confirm-text">Discard your message?</p>
+          <div class="letter-confirm-actions">
+            <button type="button" id="letter-keep" class="letter-button">Keep writing</button>
+            <button type="button" id="letter-discard" class="letter-button letter-send">Discard</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="projects-view" class="projects-view" aria-label="Works" tabindex="-1" hidden>
+      <div class="os-window">
+        <header class="os-titlebar">
+          <div class="os-title-left">
+            <div class="os-lights" role="group" aria-label="Window">
+              <button type="button" class="os-light os-close" aria-label="Close"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg></button>
+              <button type="button" class="os-light os-min" aria-label="Minimize" disabled></button>
+              <button type="button" class="os-light os-max" aria-label="Maximize" disabled></button>
+            </div>
+            <span class="os-path">C:\WORKS</span>
+          </div>
+          <div class="os-views" role="group" aria-label="View">
+            <button type="button" class="os-view" data-view="columns" aria-label="Columns" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18" /></svg></button>
+            <button type="button" class="os-view" data-view="icons" aria-label="Icons" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg></button>
+            <button type="button" class="os-view" data-view="list" aria-label="List" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></svg></button>
+          </div>
+        </header>
+        <div class="os-browser" data-view="columns">
+          <ul class="os-list" role="listbox" aria-label="Works"></ul>
+          <div class="os-preview" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore-view" class="explore-view" aria-label="Exploration" hidden>
+      <div class="ipad-status" aria-hidden="true">
+        <span class="ipad-clock"></span>
+        <span class="ipad-status-icons">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.86a10 10 0 0 1 14 0" /><path d="M8.5 16.43a5 5 0 0 1 7 0" /></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="2" y="7" rx="2" ry="2" /><line x1="22" x2="22" y1="11" y2="13" /></svg>
+        </span>
+      </div>
+      <nav class="ipad-sidebar" aria-label="Exploration">
+        <span class="ipad-sidebar-title">Exploration</span>
+        <div class="ipad-sidebar-list"></div>
+      </nav>
+      <div class="explore-gallery">
+        <header class="explore-head">
+          <h2 class="explore-title">Exploration</h2>
+          <span class="explore-total"></span>
+        </header>
+        <div class="explore-grid"></div>
+      </div>
+      <div class="explore-viewer" hidden>
+        <header class="explore-viewer-bar">
+          <button type="button" class="explore-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Exploration
+          </button>
+          <div class="explore-viewer-heading">
+            <h3 class="explore-viewer-title"></h3>
+            <span class="explore-viewer-count"></span>
+          </div>
+        </header>
+        <div class="explore-stage">
+          <img alt="" decoding="async" draggable="false" />
+          <button type="button" class="explore-prev" aria-label="Previous exploration"></button>
+          <button type="button" class="explore-next" aria-label="Next exploration"></button>
+        </div>
+        <div class="explore-strip"></div>
+      </div>
+      <div class="ipad-home" aria-hidden="true"></div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
