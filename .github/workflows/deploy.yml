@@ -1,9 +1,9 @@
-name: Deploy Kaushal's Desk to GitHub Pages
+name: Deploy Kaushals Deck (Main + Studio) to GitHub Pages
 
 on:
   push:
     branches:
-      - main
+      - studio
   workflow_dispatch:
 
 permissions:
@@ -19,35 +19,52 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main branch (KM-61 edition)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-site
+
+      - name: Checkout studio branch (Studio edition)
+        uses: actions/checkout@v4
+        with:
+          path: studio-site
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: '20'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build main KM-61 edition to root
+        working-directory: main-site
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../_site
+          cp -r dist/. ../_site/
 
-      - name: Build production bundle
-        run: npm run build
+      - name: Build studio edition to /studio
+        working-directory: studio-site
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../_site/studio
+          cp -r dist/. ../_site/studio/
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Ensure .nojekyll at Pages root
+        run: touch _site/.nojekyll
 
-      - name: Upload Pages artifact
+      - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
 
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
