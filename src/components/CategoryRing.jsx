@@ -8,13 +8,16 @@ const PORTAL_LETTERS = ['P', 'O', 'R', 'T', 'F', 'O', 'L', 'I', 'O'];
 export function CategoryRing({ motion }) {
   const sectionRef = useRef(null);
   const mountRef = useRef(null);
+  const streamScrollRef = useRef(null);
   const [activeIdx, setActiveIdx] = useState(0);
   const [viewMode, setViewMode] = useState('ring'); // 'ring' | 'gallery'
   const [layoutMode, setLayoutMode] = useState('stream'); // 'stream' | 'strips'
+  const [stripActiveIdx, setStripActiveIdx] = useState(0);
   const [zoomItemIdx, setZoomItemIdx] = useState(null);
   const [cursorPill, setCursorPill] = useState({ visible: false, text: 'VIEW', x: 0, y: 0 });
 
   const activeCategory = RING_CATEGORIES[activeIdx];
+  const isExpanded = viewMode === 'gallery' || zoomItemIdx !== null;
   const ringApiRef = useRef(null);
 
   useEffect(() => {
@@ -162,7 +165,7 @@ export function CategoryRing({ motion }) {
     const onPointerMove = (e) => {
       const rect = container.getBoundingClientRect();
       if (!dragging && (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right)) {
-        if (cursorPill.visible) setCursorPill((p) => ({ ...p, visible: false }));
+        setCursorPill((p) => (p.visible ? { ...p, visible: false } : p));
         return;
       }
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -207,6 +210,7 @@ export function CategoryRing({ motion }) {
           setActiveIdx(hitIdx);
           ringApiRef.current?.focusIndex(hitIdx);
           setViewMode('gallery');
+          setStripActiveIdx(0);
           setZoomItemIdx(null);
         }
       }
@@ -286,14 +290,15 @@ export function CategoryRing({ motion }) {
     };
   }, [motion]);
 
+  // Lock background document scrolling whenever fullscreen gallery or curtain zoom is expanded
   useEffect(() => {
-    if (zoomItemIdx === null) return;
+    if (!isExpanded) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [zoomItemIdx]);
+  }, [isExpanded]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -310,24 +315,58 @@ export function CategoryRing({ motion }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [viewMode, zoomItemIdx, activeCategory]);
 
+  const handleStreamScroll = () => {
+    const el = streamScrollRef.current;
+    if (!el) return;
+    const p = Math.min(1, Math.max(0, el.scrollTop / 320));
+    el.style.setProperty('--scroll-p', p.toFixed(3));
+  };
+
+  const openCategory = () => {
+    setViewMode('gallery');
+    setStripActiveIdx(0);
+    setZoomItemIdx(null);
+    setCursorPill((p) => (p.visible ? { ...p, visible: false } : p));
+  };
+
   const zoomedItem = zoomItemIdx !== null ? activeCategory.items[zoomItemIdx] : null;
+  const activeStripItem = activeCategory.items[stripActiveIdx] || activeCategory.items[0];
 
   return (
     <section
       ref={sectionRef}
       id="gallery"
-      className="gallery-section ring-stage"
+      className={`gallery-section ring-stage ${isExpanded ? 'is-expanded' : ''}`}
       style={{ '--ring-tint': activeCategory.tint }}
       aria-label="Interactive curved portfolio gallery"
     >
-      <div className="gallery-stage-frame">
-        <div className="gallery-top-caption">
-          <p className="gallery-photographer-line">
-            <a href="#about" className="gallery-bio-link">
-              Kaushal Maran
-            </a>{' '}
-            is a Mobile &amp; Systems Developer.
-          </p>
+      {/* Reserve slot height so page never jumps when stage switches to position:fixed fullscreen */}
+      {isExpanded && <div className="gallery-placeholder" aria-hidden="true" />}
+
+      <div
+        className={`gallery-stage-frame ${isExpanded ? 'is-expanded' : ''}`}
+        role={isExpanded ? 'dialog' : undefined}
+        aria-modal={isExpanded || undefined}
+        aria-label={isExpanded ? `${activeCategory.displayTitle} project gallery` : undefined}
+      >
+        <div className={`gallery-top-caption ${zoomItemIdx !== null ? 'is-dark' : ''}`}>
+          {isExpanded ? (
+            <>
+              <span className="gallery-cat-breadcrumb">{activeCategory.label} / Project gallery</span>
+              <span className="gallery-stage-hint">
+                {zoomedItem
+                  ? `${zoomedItem.year} · ${zoomedItem.title}`
+                  : `${activeCategory.label} · ${activeCategory.items.length} works`}
+              </span>
+            </>
+          ) : (
+            <p className="gallery-photographer-line">
+              <a href="#about" className="gallery-bio-link">
+                Kaushal Maran
+              </a>{' '}
+              is a Mobile &amp; Systems Developer.
+            </p>
+          )}
         </div>
 
         <h2 className="gallery-monument" aria-hidden="true">
@@ -336,114 +375,168 @@ export function CategoryRing({ motion }) {
           ))}
         </h2>
 
-        <div className="ring-pills-float" role="tablist" aria-label="Filter work ring categories">
-          {RING_CATEGORIES.map((cat, idx) => (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={idx === activeIdx}
-              className={`ring-cat-pill ${idx === activeIdx ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveIdx(idx);
-                ringApiRef.current?.focusIndex(idx);
-              }}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        {!isExpanded && (
+          <div className="ring-pills-float" role="tablist" aria-label="Filter work ring categories">
+            {RING_CATEGORIES.map((cat, idx) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIdx}
+                className={`ring-cat-pill ${idx === activeIdx ? 'is-active' : ''}`}
+                onClick={() => {
+                  setActiveIdx(idx);
+                  ringApiRef.current?.focusIndex(idx);
+                }}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div
           ref={mountRef}
-          className={`ring-canvas-wrap ${viewMode === 'gallery' ? 'is-dimmed' : ''}`}
-          aria-hidden={viewMode === 'gallery'}
+          className={`ring-canvas-wrap ${isExpanded ? 'is-dimmed' : ''}`}
+          aria-hidden={isExpanded}
         />
 
+        {/* Fullscreen Category Layer (Stream or Accordion Strips matching Ring.css) */}
         {viewMode === 'gallery' && (
-          <div className="ring-gallery-sheet" role="region" aria-label={`${activeCategory.displayTitle} gallery`}>
-            <div className="ring-gallery-head">
-              <div>
-                <span className="eyebrow">{activeCategory.label}</span>
-                <h2>{activeCategory.displayTitle}</h2>
-                <p>{activeCategory.tagline}</p>
-              </div>
-              <button
-                type="button"
-                className="studio-chip-btn"
-                onClick={() => {
-                  setViewMode('ring');
-                  setZoomItemIdx(null);
-                }}
-              >
-                ← Back to 3D ring
-              </button>
-            </div>
+          <div className={`cat-gallery-layer is-ready ${zoomItemIdx !== null ? 'is-under-zoom' : ''}`}>
+            {layoutMode === 'stream' ? (
+              <div ref={streamScrollRef} className="cat-stream-scroll" onScroll={handleStreamScroll}>
+                <header className="cat-stream-hero">
+                  <span className="eyebrow">{activeCategory.label} · 0{activeIdx + 1}</span>
+                  <h3>{activeCategory.displayTitle}</h3>
+                  <p>{activeCategory.tagline}</p>
+                </header>
 
-            <div className={`ring-items-grid ${layoutMode === 'strips' ? 'is-strips' : ''}`}>
-              {activeCategory.items.map((item, idx) => (
-                <article key={item.id} className="ring-item-card" onClick={() => setZoomItemIdx(idx)}>
-                  <div className="ring-item-thumb">
-                    <img src={item.image} alt={item.title} />
-                    <span className="ring-zoom-badge">ZOOM ↗</span>
-                  </div>
-                  <div className="ring-item-meta">
-                    <div className="ring-item-title-row">
-                      {item.icon && <img src={item.icon} alt="" className="ring-app-icon" />}
-                      <div>
-                        <span className="ring-item-year">{item.year}</span>
-                        <h3>{item.title}</h3>
+                <div className="cat-stream-list">
+                  {activeCategory.items.map((item, idx) => (
+                    <article
+                      key={item.id}
+                      className="cat-stream-card"
+                      style={{ '--card-i': idx }}
+                    >
+                      <button
+                        type="button"
+                        className="cat-stream-media"
+                        onClick={() => setZoomItemIdx(idx)}
+                        aria-label={`Inspect ${item.title}`}
+                      >
+                        <div className="cat-stream-frame">
+                          <img src={item.image} alt={item.title} />
+                        </div>
+                      </button>
+
+                      <div className="cat-stream-meta">
+                        <div className="cat-stream-meta-left">
+                          <span className="mono">{String(idx + 1).padStart(2, '0')}</span>
+                          <div>
+                            <h4>{item.title}</h4>
+                            <p>{item.subtitle}</p>
+                          </div>
+                        </div>
+
+                        <div className="cat-stream-actions">
+                          {item.links[0] && (
+                            <a href={item.links[0].url} target="_blank" rel="noreferrer" className="cat-inline-btn">
+                              {item.links[0].label} ↗
+                            </a>
+                          )}
+                          <button type="button" className="cat-inline-btn is-primary" onClick={() => setZoomItemIdx(idx)}>
+                            Inspect ↗
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                    <p>{item.subtitle}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {zoomedItem && (
-          <div
-            className="ring-zoom-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label={zoomedItem.title}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setZoomItemIdx(null);
-            }}
-          >
-            <div className="ring-zoom-dialog">
-              <img src={zoomedItem.image} alt={zoomedItem.title} className="cat-zoom-image" />
-              <div className="build-preview-caption">
-                <div>
-                  <span className="eyebrow">{zoomedItem.role}</span>
-                  <strong>{zoomedItem.title}</strong>
-                  <p>{zoomedItem.summary}</p>
-                  <div className="zoom-badges">
-                    {zoomedItem.badges.map((b) => (
-                      <span key={b}>{b}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="zoom-actions">
-                  {zoomedItem.links.map((lnk) => (
-                    <a key={lnk.label} href={lnk.url} target="_blank" rel="noreferrer">
-                      {lnk.label} ↗
-                    </a>
+                    </article>
                   ))}
-                  <button type="button" onClick={() => setZoomItemIdx(null)}>
-                    Close
-                  </button>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="cat-strips-stage" role="group" aria-label={`${activeCategory.label} strip view`}>
+                <div className="cat-strips-track">
+                  {activeCategory.items.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`cat-strip-slice ${stripActiveIdx === idx ? 'is-active' : ''}`}
+                      onMouseEnter={() => setStripActiveIdx(idx)}
+                      onFocus={() => setStripActiveIdx(idx)}
+                      onClick={() => setZoomItemIdx(idx)}
+                      aria-label={`Inspect ${item.title}`}
+                    >
+                      <img src={item.image} alt={item.title} />
+                      <span className="cat-strip-index">{String(idx + 1).padStart(2, '0')}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="cat-strips-footer" aria-live="polite">
+                  <span className="mono">
+                    {String(stripActiveIdx + 1).padStart(2, '0')} / {String(activeCategory.items.length).padStart(2, '0')}
+                  </span>
+                  <strong>{activeStripItem?.title}</strong>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
+        {/* Fullscreen Curved Dark Curtain Zoom Layer */}
+        <div
+          className={`cat-zoom-layer ${zoomItemIdx !== null && zoomedItem ? 'is-open' : ''}`}
+          aria-hidden={zoomItemIdx === null}
+        >
+          <div className="cat-zoom-curtain" onClick={() => setZoomItemIdx(null)} />
+          {zoomItemIdx !== null && zoomedItem && (
+            <>
+              <div className="cat-zoom-progress" aria-hidden="true">
+                <span style={{ transform: `scaleX(${(zoomItemIdx + 1) / activeCategory.items.length})` }} />
+              </div>
+              <div className="cat-zoom-content">
+                <div className="cat-zoom-media-wrap" onClick={() => setZoomItemIdx(null)}>
+                  <img src={zoomedItem.image} alt={zoomedItem.title} className="cat-zoom-image" />
+                </div>
+                <div className="cat-zoom-info">
+                  <div className="cat-zoom-copy">
+                    <span className="cat-zoom-eyebrow">{zoomedItem.role}</span>
+                    <strong>{zoomedItem.title}</strong>
+                    <p>{zoomedItem.summary}</p>
+                    <div className="zoom-badges">
+                      {zoomedItem.badges.map((b) => (
+                        <span key={b}>{b}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="zoom-actions">
+                    {zoomedItem.links.map((lnk) => (
+                      <a key={lnk.label} href={lnk.url} target="_blank" rel="noreferrer">
+                        {lnk.label} ↗
+                      </a>
+                    ))}
+                    <button type="button" onClick={() => setZoomItemIdx(null)}>
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Bottom Floating Dock Capsule */}
         <div className={`ring-dock ${zoomItemIdx !== null ? 'is-dark' : ''}`} role="region" aria-label="Gallery navigation controls">
           {viewMode === 'gallery' && zoomItemIdx === null && (
-            <button type="button" className="dock-circle dock-back" onClick={() => setViewMode('ring')} aria-label="Back to 3D ring">
+            <button
+              type="button"
+              className="dock-circle dock-back"
+              onClick={() => {
+                setViewMode('ring');
+                setZoomItemIdx(null);
+              }}
+              aria-label="Back to 3D ring"
+            >
               ←
             </button>
           )}
@@ -486,7 +579,7 @@ export function CategoryRing({ motion }) {
               <button
                 type="button"
                 className="dock-label-btn"
-                onClick={() => setViewMode('gallery')}
+                onClick={openCategory}
                 aria-label={`Open ${activeCategory.displayTitle} category`}
               >
                 <span className="dock-micro">Category</span>
@@ -509,13 +602,13 @@ export function CategoryRing({ motion }) {
               {layoutMode === 'stream' ? '▤' : '⊞'}
             </button>
           ) : (
-            <button type="button" className="dock-circle dock-open" onClick={() => setViewMode('gallery')} aria-label={`View ${activeCategory.displayTitle} works`}>
+            <button type="button" className="dock-circle dock-open" onClick={openCategory} aria-label={`View ${activeCategory.displayTitle} works`}>
               →
             </button>
           )}
         </div>
 
-        {cursorPill.visible && viewMode === 'ring' && (
+        {cursorPill.visible && !isExpanded && (
           <div className="ring-cursor-pill is-visible" style={{ left: `${cursorPill.x}px`, top: `${cursorPill.y}px` }} aria-hidden="true">
             <span>{cursorPill.text}</span>
           </div>
