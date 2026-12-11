@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-72.5 -70 449 449"><rect x="-72.5" y="-70" width="449" height="449" rx="98.78" fill="#141110"/><g fill="#f6f4ef"><path d="M4 244A59 59 0 1 0 122 244A59 59 0 1 0 4 244Z"/><path d="M64 6C26 6 4 32 4 70V152C4 166 16 174 30 168C64 152 104 120 124 88C130 78 128 56 122 38C114 16 92 6 64 6Z"/><path d="M142 126C142 126 146 86 164 56C184 22 222 6 266 6C288 6 300 10 300 22C300 54 294 86 272 110C248 136 208 144 158 144C146 144 142 136 142 126Z"/><path d="M142 178C142 166 148 160 162 160C214 160 256 172 280 202C298 224 300 258 300 288C300 299 292 304 278 304C228 304 190 296 164 268C146 248 142 214 142 178Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .base { fill: #12110f; stroke: #3d3a34; stroke-width: 2; }
+    .cap { fill: #26231f; }
+    .lip { stroke: rgba(255, 255, 255, 0.14); stroke-width: 1.5; fill: none; }
+    .letter { fill: #f3f0ea; }
+    .led { fill: #e2552a; }
+    @media (prefers-color-scheme: light) {
+      .base { fill: #b8b1a5; stroke: #8f887c; }
+      .cap { fill: #f3f0ea; }
+      .lip { stroke: rgba(255, 255, 255, 0.85); }
+      .letter { fill: #1b1a17; }
+      .led { fill: #e2552a; }
+    }
+  </style>
+  <rect class="base" x="4" y="5" width="56" height="54" rx="14" />
+  <rect class="cap" x="9" y="7" width="46" height="44" rx="10" />
+  <rect class="lip" x="9.75" y="7.75" width="44.5" height="42.5" rx="9.25" />
+  <path class="letter" d="M18 18h6.2v9.6L34.4 18h7.4L30.4 29.2 42.4 41h-7.6L24.2 30.8V41H18V18z" />
+  <circle class="led" cx="47.5" cy="14.5" r="3" />
+</svg>
