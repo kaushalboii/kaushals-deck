@@ -48,6 +48,9 @@ const VignetteGrainShader = {
     float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     void main() {
       vec4 c = texture2D(tDiffuse, vUv);
+      if (!(c.r >= 0.0 && c.r <= 64.0)) c.r = 0.0;
+      if (!(c.g >= 0.0 && c.g <= 64.0)) c.g = 0.0;
+      if (!(c.b >= 0.0 && c.b <= 64.0)) c.b = 0.0;
       float n = hash(vUv * 1000.0 + fract(uTime * 7.0) * 100.0) - 0.5;
       float luma = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
       float grain = mix(0.0008, 0.0035, smoothstep(0.01, 0.18, luma));
@@ -109,9 +112,9 @@ export function createDeskScene(canvas, callbacks = {}) {
   composer.addPass(new RenderPass(scene, camera));
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    isDay ? 0.34 : 0.4,
-    0.44,
-    isDay ? 0.8 : 0.78
+    isDay ? 0.26 : 0.32,
+    0.4,
+    0.85
   );
   composer.addPass(bloomPass);
   const finishPass = new ShaderPass(VignetteGrainShader);
@@ -139,6 +142,58 @@ export function createDeskScene(canvas, callbacks = {}) {
   let updateCrtSpill = () => {};
 
   const camHome = { pos: new THREE.Vector3(-0.25, 1.4, 1.65), look: new THREE.Vector3(-0.2, 1.03, -0.5), lens: 25, sensor: 36 };
+  let dollyBack = 0.65;
+  let shiftX = 0;
+
+  const computeDollyBack = () => {
+    const isNarrow = camera.aspect < 1.2;
+    const keys = isNarrow
+      ? ['pc', 'about', 'message', 'resume', 'projects', 'player', 'board', 'dontpress', 'clock', 'decor', 'plant', 'latte']
+      : ['pc', 'about', 'message', 'resume', 'projects', 'player', 'board', 'dontpress', 'clock', 'decor'];
+    const fwd = camHome.look.clone().sub(camHome.pos).normalize();
+    const up = new THREE.Vector3(0, 1, 0);
+    const right = fwd.clone().cross(up).normalize();
+    const camUp = right.clone().cross(fwd);
+    const tanHalfY = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    const limY = tanHalfY * 0.84;
+    const limX = tanHalfY * Math.min(camera.aspect, 2.4) * (isNarrow ? 0.96 : 0.92);
+    const box = new THREE.Box3();
+    const pt = new THREE.Vector3();
+
+    let back = 0;
+    let count = 0;
+    const origin = camHome.pos.clone();
+    for (const k of keys) {
+      if (!props[k]?.obj) continue;
+      count++;
+      box.setFromObject(props[k].obj);
+      for (let i = 0; i < 8; i++) {
+        pt.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(origin);
+        const m = pt.dot(fwd);
+        const h = Math.abs(pt.dot(right));
+        const v = Math.abs(pt.dot(camUp));
+        back = Math.max(back, h / limX - m, v / limY - m);
+      }
+    }
+    if (count > 0) {
+      dollyBack = back;
+    }
+    shiftX = 0;
+    if (isNarrow && count > 0) {
+      const fullBox = new THREE.Box3();
+      for (const k of keys) if (props[k]?.obj) fullBox.expandByObject(props[k].obj);
+      shiftX = fullBox.getCenter(new THREE.Vector3()).x - camHome.look.x;
+    }
+  };
+
+  const getHomePosAndLook = () => {
+    const fwd = camHome.look.clone().sub(camHome.pos).normalize();
+    const pos = camHome.pos.clone().addScaledVector(fwd, -dollyBack);
+    const look = camHome.look.clone();
+    pos.x += shiftX;
+    look.x += shiftX;
+    return { pos, look };
+  };
   const camCurrent = {
     pos: camHome.pos.clone(),
     look: camHome.look.clone(),
@@ -179,6 +234,12 @@ export function createDeskScene(canvas, callbacks = {}) {
     }
     camera.fov = THREE.MathUtils.radToDeg(fovRad);
     camera.updateProjectionMatrix();
+    computeDollyBack();
+    if (currentMode === 'home') {
+      const home = getHomePosAndLook();
+      camCurrent.pos.copy(home.pos);
+      camCurrent.look.copy(home.look);
+    }
     holoMonogram.material.uniforms.uScale.value =
       (h * renderer.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
   };
@@ -303,6 +364,11 @@ export function createDeskScene(canvas, callbacks = {}) {
 
     chairCtrl = createRetroChair(scene);
 
+    computeDollyBack();
+    const home = getHomePosAndLook();
+    camCurrent.pos.copy(home.pos);
+    camCurrent.look.copy(home.look);
+
     await renderer.compileAsync(scene, camera);
     callbacks.onReady?.();
   };
@@ -314,12 +380,12 @@ export function createDeskScene(canvas, callbacks = {}) {
 
   // Camera focus targets matching scene.json room geometry
   const views = {
-    home: () => ({ pos: camHome.pos.clone(), look: camHome.look.clone() }),
-    about: () => ({ pos: new THREE.Vector3(-0.18, 1.15, 0.42), look: new THREE.Vector3(-0.08, 1.05, -0.35) }),
-    projects: () => ({ pos: new THREE.Vector3(0.08, 1.18, 0.44), look: new THREE.Vector3(0.04, 1.14, -0.38) }),
-    resume: () => ({ pos: new THREE.Vector3(0.48, 1.14, 0.28), look: new THREE.Vector3(0.58, 0.80, -0.18) }),
-    decor: () => ({ pos: new THREE.Vector3(-0.80, 1.15, -0.18), look: new THREE.Vector3(-0.80, 1.15, -0.80) }),
-    message: () => ({ pos: new THREE.Vector3(-0.56, 1.08, 0.46), look: new THREE.Vector3(-0.68, 0.77, -0.12) })
+    home: () => getHomePosAndLook(),
+    about: () => ({ pos: new THREE.Vector3(-0.22, 1.06, 0.68), look: new THREE.Vector3(-0.14, 0.96, -0.35) }),
+    projects: () => ({ pos: new THREE.Vector3(0.06, 1.16, 0.68), look: new THREE.Vector3(0.04, 1.12, -0.40) }),
+    resume: () => ({ pos: new THREE.Vector3(0.46, 1.14, 0.42), look: new THREE.Vector3(0.58, 0.80, -0.18) }),
+    decor: () => ({ pos: new THREE.Vector3(-0.80, 1.15, 0.05), look: new THREE.Vector3(-0.80, 1.15, -0.80) }),
+    message: () => ({ pos: new THREE.Vector3(-0.56, 1.08, 0.56), look: new THREE.Vector3(-0.68, 0.77, -0.12) })
   };
 
   const focusView = (mode) => {

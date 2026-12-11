@@ -77,10 +77,14 @@ export async function addWalnutFinish(setMesh, renderer) {
             vec3 finish = texture2D(uWalnutFinish, uv).rgb;
             vec2 fibre = (finish.rg * 2.0 - 1.0) * 0.42;
             vec3 nrm = normalize(vec3(fibre.x, 1.0, -fibre.y));
-            vec3 toLamp = normalize(vec3(0.91, 1.37, -0.36) - vWalnutWorld);
-            vec3 toEye = normalize(cameraPosition - vWalnutWorld);
-            vec3 halfAngle = normalize(toLamp + toEye);
-            float sheen = pow(max(dot(nrm, halfAngle), 0.0), mix(74.0, 9.0, finish.b));
+            vec3 lampVec = vec3(0.91, 1.37, -0.36) - vWalnutWorld;
+            vec3 toLamp = lampVec * inversesqrt(max(dot(lampVec, lampVec), 0.0001));
+            vec3 eyeVec = cameraPosition - vWalnutWorld;
+            vec3 toEye = eyeVec * inversesqrt(max(dot(eyeVec, eyeVec), 0.0001));
+            vec3 hSum = toLamp + toEye;
+            vec3 halfAngle = hSum * inversesqrt(max(dot(hSum, hSum), 0.0001));
+            float ndh = clamp(dot(nrm, halfAngle), 0.0001, 1.0);
+            float sheen = pow(ndh, mix(74.0, 9.0, finish.b));
             float lampPool = 1.0 - smoothstep(0.08, 0.57, distance(vWalnutWorld.xz, vec2(0.60, -0.19)));
             outgoingLight += vec3(0.076, 0.045, 0.023) * (sheen * lampPool * uWalnutLamp);
           }
@@ -131,13 +135,16 @@ export function addCrtSpill(meshes, screenMesh, screenDir) {
           '#include <envmap_fragment>',
           `#include <envmap_fragment>
            vec3 ray = vDeskWorld - uDeskScreenSource;
-           float range2 = max(dot(ray, ray), 0.001);
+           float range2 = max(dot(ray, ray), 0.004);
            vec3 rayDir = ray * inversesqrt(range2);
+           float nLen = length(vDeskNormal);
+           vec3 nNorm = nLen > 0.0001 ? vDeskNormal / nLen : vec3(0.0, 1.0, 0.0);
            float cone = smoothstep(0.02, 0.65, dot(rayDir, uDeskScreenDirection));
-           float inc = max(dot(normalize(vDeskNormal), -rayDir), 0.0);
+           float inc = max(dot(nNorm, -rayDir), 0.0);
            float falloff = (1.0 - smoothstep(0.12, 0.96, range2)) / (1.0 + 4.0 * range2);
            vec3 resp = sqrt(clamp(diffuseColor.rgb, 0.0, 1.0)) * 0.76 + 0.10;
-           outgoingLight += vec3(0.10, 0.25, 0.64) * resp * (uDeskScreenPower * cone * inc * falloff);`
+           vec3 spill = clamp(vec3(0.10, 0.25, 0.64) * resp * (uDeskScreenPower * cone * inc * falloff), 0.0, 0.5);
+           outgoingLight += spill;`
         );
     };
     mat.customProgramCacheKey = () => `${prevKey}:crt-spill`;
@@ -998,7 +1005,7 @@ export function createHoloEmitterGlow(scene, emitterPos) {
         varying float vFacing;
         void main() {
           float height = smoothstep(1.0, 0.0, vUp) * smoothstep(0.0, 0.08, vUp);
-          float edge = pow(vFacing, 1.6);
+          float edge = pow(max(vFacing, 0.0001), 1.6);
           gl_FragColor = vec4(vec3(0.45, 0.78, 1.0), height * edge * uStrength);
         }
       `
@@ -1042,7 +1049,7 @@ export function createCityBackdrop(scene, eyePos, viewData) {
       varying vec2 vUv;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
       void main() {
-        vec3 c = texture2D(tPhoto, vUv).rgb;
+        vec3 c = pow(max(texture2D(tPhoto, vUv).rgb, vec3(0.0001)), vec3(2.2));
         float lum = dot(c, vec3(0.299, 0.587, 0.114));
         vec2 cell = floor(vUv * vec2(240.0, 160.0));
         float tw = 0.992 + 0.016 * sin(uTime * (0.05 + hash(cell) * 0.05) + hash(cell + 7.0) * 6.28);
