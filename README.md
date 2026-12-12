@@ -35,7 +35,7 @@
     <a href="#branches--live-urls">Branches &amp; URLs</a> ·
     <a href="#preview">Preview</a> ·
     <a href="#interactive-atelier-features">Interactive Features</a> ·
-    <a href="#shipped-ecosystems">Shipped Projects</a> ·
+    <a href="#individual-showcases-selected-work">Individual Showcases</a> ·
     <a href="#skills">Skills</a> ·
     <a href="#getting-started">Getting Started</a> ·
     <a href="#security">Security</a> ·
@@ -82,8 +82,18 @@ This repository maintains independent portfolio editions separated cleanly by br
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>About Scrapbook &amp; 33-Skill Toolkit</strong><br />
+      <strong>Native Mobile Portrait Card (9:19.5 Ratio)</strong><br />
+      <img src="docs/readme/atelier-mobile-card.png" alt="ZenLife Native 9:19.5 Portrait Card Showcase" />
+    </td>
+    <td width="50%" align="center">
+      <strong>About Scrapbook &amp; Interactive Stationery</strong><br />
       <img src="docs/readme/atelier-about.png" alt="Kaushal Maran About Scrapbook Collage and Experience" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Native-Ratio App Diary &amp; 33-Skill Toolkit</strong><br />
+      <img src="docs/readme/atelier-about-diary.png" alt="Shipped App & Web Diary Filmstrip with True Aspect Ratios" />
     </td>
     <td width="50%" align="center">
       <strong>Paper Resume Modal &amp; Interactive Train Footer</strong><br />
@@ -107,19 +117,27 @@ This repository maintains independent portfolio editions separated cleanly by br
    - **Standing Portrait Frame**: Features Kaushal's anime portrait (`public/portrait.png`) with mouse-tracking motion and click-through to `#about`.
 3. **WebAudio Soundscapes & Tactile SFX (`public/sounds/snd.js`, `public/sounds/amb.js`)**:
    - Top-right `Off / On` ambience pill toggle activates contextual ambient nature, train rumble, rain audio, and subtle tactile UI chimes (`u_shutter`, `u_drop`, `ft_train`, `ft_rain`).
-4. **Sticky TOC Case Studies, Playground, About & Resume**:
-   - Full case study architecture (`Overview`, `Problem`, `Architecture`, `Key decisions`, `Reflection`) with reading progress bar, custom paper-pill cursor (`#pcur`), 4-project Playground grid, Scrapbook About page with 432 Hz Solfeggio synthesizer, and print-ready Resume modal.
+4. **Sticky TOC Case Studies, Playground, About Scrapbook & Resume**:
+   - Full case study architecture (`Overview`, `Problem`, `Architecture`, `Key decisions`, `Reflection`) with reading progress bar, inline `IM Fell DW Pica` italic headers, animated KPI counters, custom paper-pill cursor (`#pcur`), 4-project frameless Playground grid, tactile About scrapbook with monochrome-to-color hover props, horizontal App & Web Diary preserving true `9:19.5` mobile and desktop aspect ratios, 432 Hz Solfeggio synthesizer, and dark rounded cursive `KM` monogram branding (`public/favicon.svg`).
 5. **Animated Paper-Cut Viaduct Footer (`src/components/AtelierFooter.jsx`)**:
    - Chugging steam locomotive crossing masonry arches (click train to speed up and puff denser steam; click clouds to trigger rain; hover sun for warm rays; one-click clipboard copy for `kaushalmaranm@gmail.com`).
 
 ---
 
-## Shipped Ecosystems
+## Individual Showcases (`Selected work`)
 
-- **macOS Open Source (`19★`)**: [`CleanYourMacKeyboard`](https://github.com/kaushalboii/CleanYourMacKeyboard) ([Website](https://kaushalboii.github.io/CleanYourMacKeyboard/)) — Native Swift & `CGEventTap` keyboard lock utility.
-- **Apple App Store (3 Live iOS Apps)**: [`ZenLife`](https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286) (432 Hz acoustics), [`Viana 360`](https://apps.apple.com/in/app/viana-360/id6760163659) (Combine IoT telemetry), [`Viana Buy`](https://apps.apple.com/in/app/viana-buy/id6772468488) (commerce).
-- **Google Play Store (9 Live Android Apps)**: [`Developer Console`](https://play.google.com/store/apps/dev?id=6402688056588359844) — `Constitution of India` (offline SQLite FTS5), `BNS / BNSS / BSA 2023`, `CPC 1908`, `POSH`, `Police Act`, `Election 2026`, `Vellore Ads`.
-- **Web, 3D & Generative AI**: [`MyDiary`](https://kaushalboii.github.io/MyDiary/) (`Next.js 16` + `Three.js` FlipBook + AES-256-GCM vault), [`CodeShift`](https://kaushalboii.github.io/codeshift/) (Encrypted Monaco rooms), [`India News Radar`](https://kaushalboii.github.io/Live-news-updated-India/), [`COMPUTER-VISION`](https://github.com/kaushalboii/COMPUTER-VISION).
+Every flagship project ships with its own separate case study and native-proportioned screenshot stage:
+
+1. [**`CleanYourMac Keyboard`**](https://kaushalboii.github.io/CleanYourMacKeyboard/) — Native macOS Swift & `CGEventTap` keyboard/Touch Bar lock utility (`19★` GitHub).
+2. [**`ZenLife`**](https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286) — Live iOS wellness app synthesizing gapless 432 Hz soundscapes with offline journaling.
+3. [**`MyDiary`**](https://kaushalboii.github.io/MyDiary/) — Next.js 16 + Three.js FlipBook archive sealed with AES-256-GCM encryption.
+4. [**`Constitution of India`**](https://play.google.com/store/apps/dev?id=6402688056588359844) — Offline SQLite FTS5 Android statute reader.
+5. [**`BNS, BNSS & BSA 2023`**](https://play.google.com/store/apps/dev?id=6402688056588359844) — Cross-referenced Android criminal code trio (`IPC`/`CrPC`/`IEA` comparison).
+6. [**`Viana 360`**](https://apps.apple.com/in/app/viana-360/id6760163659) — Live iOS Combine telemetry and fleet dashboard app.
+7. [**`Viana Buy`**](https://apps.apple.com/in/app/viana-buy/id6772468488) — Live iOS mobile storefront built with UIKit/SwiftUI.
+8. [**`CodeShift`**](https://kaushalboii.github.io/codeshift/) — Zero-login encrypted Monaco collaborative IDE.
+9. [**`India News Radar`**](https://kaushalboii.github.io/Live-news-updated-India/) — Live ECharts geo-telemetry news map across India.
+10. [**`Wildarion Neural Labs`**](https://github.com/kaushalboii/COMPUTER-VISION) — R&D portfolio spanning ComicGAN style transfer, Vellore Ads, CPC 1908, POSH, Police Act, and Election 2026.
 
 ---
 

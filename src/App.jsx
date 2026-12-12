@@ -217,10 +217,10 @@ export function App() {
           }
         } else if (view === 'playground') {
           inZone = !t.closest('nav');
-          const pgCard = inZone ? t.closest('.pg-card') : null;
+          const pgCard = inZone ? t.closest('.pg-card-clean') : null;
           if (pgCard) bigLabel = pgCard.dataset.curLabel || 'See it live ↗';
         } else if (view === 'about') {
-          const abEl = t.closest('.ab-card[data-cur-label]');
+          const abEl = t.closest('.ab-col [data-cur-label]');
           inZone = Boolean(abEl);
           if (abEl) bigLabel = abEl.dataset.curLabel || '';
         }

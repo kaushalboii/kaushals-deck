@@ -12,6 +12,7 @@ const SECTIONS = [
 export function CaseStudyView({ project, onBack }) {
   const [activeSec, setActiveSec] = useState('overview');
   const [progress, setProgress] = useState(0);
+  const [kpiCounts, setKpiCounts] = useState([]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -33,7 +34,21 @@ export function CaseStudyView({ project, onBack }) {
     );
     els.forEach((el) => io.observe(el));
 
+    // Animate KPI counters cleanly when mounted
+    const targetKpis = project.caseStudy?.kpis || [];
+    setKpiCounts(targetKpis.map(() => 0));
+    const t0 = performance.now();
+    let rafId = 0;
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / 850);
+      const ease = 1 - Math.pow(1 - u, 3);
+      setKpiCounts(targetKpis.map((k) => Math.round(Number(k.value) * ease)));
+      if (u < 1) rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       io.disconnect();
     };
@@ -86,9 +101,8 @@ export function CaseStudyView({ project, onBack }) {
             <WorkCardPreview project={project} />
           </div>
 
-          <h1 className="title rise">
-            <b>{project.title}</b>
-            <span>{project.subtitle}</span>
+          <h1 className="title inline-serif rise">
+            <i>{project.title}</i> <span>{project.subtitle}</span>
           </h1>
 
           <div className="tags rise">
@@ -135,11 +149,11 @@ export function CaseStudyView({ project, onBack }) {
                 </p>
                 <div className="impact">
                   <div className="kpis">
-                    {cs.kpis.map((k) => (
+                    {cs.kpis.map((k, idx) => (
                       <div key={k.label} className="kpi">
                         <div className="kv">
                           <b>
-                            {k.value}
+                            {kpiCounts[idx] ?? k.value}
                             {k.suffix}
                           </b>
                         </div>
@@ -160,9 +174,11 @@ export function CaseStudyView({ project, onBack }) {
                 <span className="pill">Architecture</span>
                 <p className="bd">{cs.architectureNote}</p>
                 {project.secondaryImages?.length > 0 && (
-                  <div className="cs-shot-strip">
+                  <div className="cs-phone-strip">
                     {project.secondaryImages.map((src, i) => (
-                      <img key={src} src={src} alt={`${project.title} preview ${i + 1}`} loading="lazy" />
+                      <div key={src} className="cs-phone-frame">
+                        <img src={src} alt={`${project.title} preview ${i + 1}`} loading="lazy" />
+                      </div>
                     ))}
                   </div>
                 )}

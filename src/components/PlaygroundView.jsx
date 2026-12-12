@@ -8,27 +8,22 @@ export function PlaygroundView() {
 
   return (
     <main className="pg">
-      <header className="pg-hd">
-        <h1>Playground</h1>
-        <p>Live 3D engines, collaborative tools, and geospatial experiments shipped alongside mobile products.</p>
-      </header>
-      <div className="pg-grid-four">
+      <div className="pg-grid-clean">
         {PLAYGROUND_ITEMS.map((item, idx) => (
           <a
             key={item.id}
-            className={`pg-card ${item.dark ? 'is-dark' : ''}`}
+            className={`pg-card-clean kind-${item.kind}`}
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ '--pg-bg': item.bg, '--pg-delay': `${idx * 90}ms` }}
+            style={{ '--pg-bg': item.bg, '--pg-delay': `${idx * 100}ms` }}
             data-cur-label="See it live ↗"
           >
-            <img src={item.image} alt={item.title} loading="lazy" />
-            <div className="pg-meta">
-              <span className="pg-tag">{item.tag}</span>
-              <h2>{item.title}</h2>
-              <p>{item.description}</p>
+            <span className="pg-kicker">{item.title}</span>
+            <div className={`pg-frame kind-${item.kind}`}>
+              <img src={item.image} alt={item.title} loading="lazy" />
             </div>
+            <span className="sr">{item.sr}</span>
           </a>
         ))}
       </div>
