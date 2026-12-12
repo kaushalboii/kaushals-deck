@@ -1,22 +1,23 @@
-# Security Policy (Studio Edition — `studio` branch)
+# Security Policy (Atelier Edition — `atelier` branch)
 
 ## Supported Branches & Live URLs
 
 | Branch | Live Deployment URL | Status |
 | ------ | ------------------- | ------ |
-| `studio` (this branch) | [kaushalboii.github.io/kaushals-deck/studio/](https://kaushalboii.github.io/kaushals-deck/studio/) | Supported |
+| `atelier` (this branch) | [kaushalboii.github.io/kaushals-deck/atelier/](https://kaushalboii.github.io/kaushals-deck/atelier/) | Supported |
+| `studio` | [kaushalboii.github.io/kaushals-deck/studio/](https://kaushalboii.github.io/kaushals-deck/studio/) | Supported |
 | `main` / `km-61` | [kaushalboii.github.io/kaushals-deck/](https://kaushalboii.github.io/kaushals-deck/) | Supported |
 
 ---
 
 ## Architecture & Threat Surface
 
-The `studio` branch builds a **100% static client-side bundle** (Vite + React + Three.js):
+The `atelier` branch builds a **100% static client-side bundle** (Vite + React):
 
-- **Zero backend runtime or credentials**: No API secrets, database connections, or server-side tokens are bundled.
-- **No external tracking or telemetry**: No third-party analytics scripts or remote tracking beacons.
-- **Self-hosted typography & icons**: All fonts (`public/fonts/`), character sprites (`src/assets/open-peeps.png`), and stack SVG icons (`public/tool-logos/`) are bundled or served locally with relative paths (`base: './'`).
-- **Safe external navigation**: External store and profile links (`Apple App Store`, `Google Play`, `GitHub`, `LinkedIn`, `Wildarion`) open with `target="_blank"` and `rel="noreferrer"`.
+- **Zero backend runtime or credentials**: No API secrets, database connections, or server-side tokens are bundled. Visitor map pins persist strictly in browser `localStorage` (`kaushalAtelierMapPin`).
+- **No external tracking or telemetry**: All third-party analytics and tracking snippets were removed; no remote beacons run.
+- **Self-hosted typography, textures & audio**: All WOFF2 fonts (`public/atelier/fonts/`), paper & watercolor textures (`public/atelier/tex/`), icons (`public/atelier/icons/`, `public/tool-logos/`), app screenshots (`public/apps/`), and WebAudio sound samples (`public/sounds/`) are self-hosted with relative paths (`base: './'`).
+- **Safe external navigation**: External links open with `target="_blank"` and `rel="noopener noreferrer"`.
 - **Minimal CI/CD workflow scope**: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) restricts GitHub Actions permissions to `contents: read`, `pages: write`, and `id-token: write`.
 
 ---
