@@ -3,7 +3,7 @@ export function mountVoyageEngine({ onOpenAbout } = {}) {
   const cvs = document.getElementById("c");
   const stageEl = document.getElementById("stage");
   const wordsEl = document.getElementById("words");
-  const aboutEl = document.getElementById("about");
+  const aboutEl = document.getElementById("sidePills");
   const cueEl = document.getElementById("cue");
   if (!cvs || !stageEl || !wordsEl || !aboutEl || !cueEl) {
     return { setPaused() {}, refreshLayout() {}, destroy() {} };

@@ -447,7 +447,7 @@ body.intro .tag .t2 {
   margin: 14px 0 0;
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
-#about {
+#sidePills {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -455,12 +455,12 @@ body.intro .tag .t2 {
   max-width: max(360px, 25vw) !important;
   container-type: inline-size;
 }
-#about .tr {
+#sidePills .tr {
   display: flex;
   flex-wrap: nowrap;
   gap: inherit;
 }
-#about .tg {
+#sidePills .tg {
   display: inline-flex;
   align-items: center;
   padding: 0.42em 0.85em;

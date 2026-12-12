@@ -31,6 +31,10 @@ const TRAIN_CARS = [
   { x: 1204, clipId: 'cb7', windows: [[1223, 44], [1285, 20], [1323, 20]], door: null },
 ];
 
+const iconMaskStyle = (file) => ({
+  '--m': `url("${new URL(`./voyage/icons/${file}`, typeof document !== 'undefined' ? document.baseURI : 'https://kaushalboii.github.io/kaushals-deck/voyage/').href}")`,
+});
+
 export function VoyageFooter({ id = 'contact' }) {
   const footerRef = useRef(null);
   const [copiedKey, setCopiedKey] = useState('');
@@ -187,7 +191,7 @@ export function VoyageFooter({ id = 'contact' }) {
             aria-label="Copy email"
             onClick={(e) => handleCopy(e, 'email', PROFILE.email)}
           >
-            <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-mail.png)' }} />
+            <i className="ft-ic" style={iconMaskStyle('ic-mail.png')} />
             {PROFILE.email}
           </a>
           <a
@@ -209,7 +213,7 @@ export function VoyageFooter({ id = 'contact' }) {
             </svg>
           </a>
           <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-            <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-linkedin.png)' }} />
+            <i className="ft-ic" style={iconMaskStyle('ic-linkedin.png')} />
             LinkedIn
             <svg className="ft-ar" viewBox="0 0 12 12" aria-hidden="true">
               <path
@@ -223,7 +227,7 @@ export function VoyageFooter({ id = 'contact' }) {
             </svg>
           </a>
           <a href={PROFILE.playStore} target="_blank" rel="noopener noreferrer">
-            <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-phone.png)' }} />
+            <i className="ft-ic" style={iconMaskStyle('ic-phone.png')} />
             Google Play (9+ Apps)
             <svg className="ft-ar" viewBox="0 0 12 12" aria-hidden="true">
               <path
