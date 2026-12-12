@@ -1657,10 +1657,12 @@ mark.hl {
 
 .ab-portrait-sticker {
   position: absolute;
-  left: 52%;
-  bottom: 10%;
-  width: 55%;
-  transform: translateX(-50%) rotate(1.4deg);
+  left: 25%;
+  top: 17%;
+  width: 50%;
+  z-index: 4;
+  --r: 1.2deg;
+  transform: rotate(1.2deg);
   cursor: pointer;
   filter:
     drop-shadow(3px 0 0 #faf8f4)
@@ -1673,10 +1675,10 @@ mark.hl {
   animation: abIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
 }
 .ab-portrait-sticker:hover {
-  transform: translateX(-50%) rotate(2.6deg) scale(1.03);
+  transform: rotate(2.6deg) scale(1.03);
 }
 .ab-portrait-sticker.is-pop {
-  transform: translateX(-50%) rotate(-1.6deg) scale(1.045);
+  transform: rotate(-1.6deg) scale(1.045);
 }
 .ab-portrait-sticker img {
   display: block;
@@ -1906,6 +1908,20 @@ mark.hl {
   font-size: 14px;
   color: #6a6a6a;
 }
+.ab-skillicons-banner {
+  display: flex;
+  justify-content: center;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: rgba(244, 240, 232, 0.72);
+  border: 1px solid rgba(40, 36, 30, 0.08);
+}
+.ab-skillicons-banner img {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+}
 .ab-stack-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1923,6 +1939,15 @@ mark.hl {
   color: #3a3a3a;
   cursor: pointer;
   transition: transform 0.2s, background-color 0.2s;
+}
+.ab-skill-chip img,
+.ab-skill-chip svg,
+.ab-skill-chip .tool-logo {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+  display: block;
 }
 .ab-skill-chip:hover,
 .ab-skill-chip.is-active {

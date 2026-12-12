@@ -382,7 +382,7 @@ export function App() {
         <main className="page">
           <aside className="side">
             <div className="stage" id="stage">
-              <img decoding="async" className="wl" alt="" aria-hidden="true" src="./atelier/tex/frame-line.webp" />
+              <img decoding="async" className="wl" alt="" aria-hidden="true" src="./voyage/tex/frame-line.webp" />
             </div>
 
             <div className="words" id="words">

@@ -45,10 +45,16 @@ export function ResumeModal({ open, onClose }) {
           <a href={PROFILE.playStore} target="_blank" rel="noopener noreferrer">
             Google Play (9 Apps) ↗
           </a>
+          <a href={PROFILE.wildarion} target="_blank" rel="noopener noreferrer">
+            Wildarion ↗
+          </a>
+          <a href={PROFILE.wildarionV2} target="_blank" rel="noopener noreferrer">
+            Wildarion v2 ↗
+          </a>
         </div>
 
         <div className="res-sec">
-          <h3>Experience & Education</h3>
+          <h3>Experience &amp; Education</h3>
           {EXPERIENCE_ROWS.map((row) => (
             <div key={row.company} className="res-row">
               <div>

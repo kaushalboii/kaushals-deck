@@ -78,12 +78,12 @@ export function AboutView() {
     <main className="pg ab">
       <div className="ab-wrap">
         <div className="ab-col" id="abCol" aria-label="Kaushal workspace scrapbook">
-          <img decoding="async" className="it bgp" src="./atelier/ab/bg_stripe.webp" alt="" style={{ left: '4%', top: '5%', width: '42%', '--r': '-2deg', '--i': 0 }} />
-          <img decoding="async" className="it bgp" src="./atelier/ab/bg_white.webp" alt="" style={{ left: '10%', top: '25%', width: '33%', '--r': '1deg', '--i': 1 }} />
-          <img decoding="async" className="it bgp" src="./atelier/ab/bg_photo.webp" alt="" style={{ left: '27%', top: '11%', width: '63%', '--r': '2deg', '--i': 1 }} />
-          <img decoding="async" className="it bgp" src="./atelier/ab/bg_yellow.webp" alt="" style={{ left: '67%', top: '2%', width: '30%', '--r': '6deg', '--i': 2 }} />
-          <img decoding="async" className="it bgp" src="./atelier/ab/bg_green.webp" alt="" style={{ left: '0%', top: '58%', width: '36%', '--r': '-4deg', '--i': 2 }} />
-          <img decoding="async" className="it bgp" src="./atelier/ab/bg_wood.webp" alt="" style={{ left: '13%', top: '87%', width: '74%', '--r': '-1deg', '--i': 3 }} />
+          <img decoding="async" className="it bgp" src="./voyage/ab/bg_stripe.webp" alt="" style={{ left: '4%', top: '5%', width: '42%', '--r': '-2deg', '--i': 0 }} />
+          <img decoding="async" className="it bgp" src="./voyage/ab/bg_white.webp" alt="" style={{ left: '10%', top: '25%', width: '33%', '--r': '1deg', '--i': 1 }} />
+          <img decoding="async" className="it bgp" src="./voyage/ab/bg_photo.webp" alt="" style={{ left: '27%', top: '11%', width: '63%', '--r': '2deg', '--i': 1 }} />
+          <img decoding="async" className="it bgp" src="./voyage/ab/bg_yellow.webp" alt="" style={{ left: '67%', top: '2%', width: '30%', '--r': '6deg', '--i': 2 }} />
+          <img decoding="async" className="it bgp" src="./voyage/ab/bg_green.webp" alt="" style={{ left: '0%', top: '58%', width: '36%', '--r': '-4deg', '--i': 2 }} />
+          <img decoding="async" className="it bgp" src="./voyage/ab/bg_wood.webp" alt="" style={{ left: '13%', top: '87%', width: '74%', '--r': '-1deg', '--i': 3 }} />
 
           <svg className="ab-svg back" viewBox="0 0 600 700" aria-hidden="true">
             <defs>
@@ -108,8 +108,8 @@ export function AboutView() {
             style={{ left: '1%', top: '6%', width: '28%', '--r': '-8deg', '--i': 2 }}
             onClick={() => scrollToSection('abDiary')}
           >
-            <img decoding="async" className="bw" src="./atelier/ab/o_roses.webp" alt="" draggable="false" />
-            <img decoding="async" className="cl" src="./atelier/ab/o_roses_c.webp" alt="" draggable="false" />
+            <img decoding="async" className="bw" src="./voyage/ab/o_roses.webp" alt="" draggable="false" />
+            <img decoding="async" className="cl" src="./voyage/ab/o_roses_c.webp" alt="" draggable="false" />
           </span>
 
           <span
@@ -118,8 +118,8 @@ export function AboutView() {
             style={{ left: '71%', top: '15%', width: '24%', '--r': '12deg', '--i': 3 }}
             onClick={toggleAmbient432}
           >
-            <img decoding="async" className="bw" src="./atelier/ab/o_phones.webp" alt="" draggable="false" />
-            <img decoding="async" className="cl" src="./atelier/ab/o_phones_c.webp" alt="" draggable="false" />
+            <img decoding="async" className="bw" src="./voyage/ab/o_phones.webp" alt="" draggable="false" />
+            <img decoding="async" className="cl" src="./voyage/ab/o_phones_c.webp" alt="" draggable="false" />
           </span>
 
           <span
@@ -128,8 +128,8 @@ export function AboutView() {
             style={{ left: '5%', top: '25%', width: '23%', '--r': '-7deg', '--i': 4 }}
             onClick={() => scrollToSection('abDiary')}
           >
-            <img decoding="async" className="bw" src="./atelier/ab/o_camera.webp" alt="" draggable="false" />
-            <img decoding="async" className="cl" src="./atelier/ab/o_camera_c.webp" alt="" draggable="false" />
+            <img decoding="async" className="bw" src="./voyage/ab/o_camera.webp" alt="" draggable="false" />
+            <img decoding="async" className="cl" src="./voyage/ab/o_camera_c.webp" alt="" draggable="false" />
           </span>
 
           <span
@@ -138,8 +138,8 @@ export function AboutView() {
             style={{ left: '4%', top: '64%', width: '22%', '--r': '-10deg', '--i': 5 }}
             onClick={() => scrollToSection('abSkills')}
           >
-            <img decoding="async" className="bw" src="./atelier/ab/o_crayon.webp" alt="" draggable="false" />
-            <img decoding="async" className="cl" src="./atelier/ab/o_crayon_c.webp" alt="" draggable="false" />
+            <img decoding="async" className="bw" src="./voyage/ab/o_crayon.webp" alt="" draggable="false" />
+            <img decoding="async" className="cl" src="./voyage/ab/o_crayon_c.webp" alt="" draggable="false" />
           </span>
 
           <span
@@ -148,8 +148,8 @@ export function AboutView() {
             style={{ left: '1%', top: '73%', width: '30%', '--r': '-12deg', '--i': 6 }}
             onClick={() => scrollToSection('abSkills')}
           >
-            <img decoding="async" className="bw" src="./atelier/ab/o_wc.webp" alt="" draggable="false" />
-            <img decoding="async" className="cl" src="./atelier/ab/o_wc_c.webp" alt="" draggable="false" />
+            <img decoding="async" className="bw" src="./voyage/ab/o_wc.webp" alt="" draggable="false" />
+            <img decoding="async" className="cl" src="./voyage/ab/o_wc_c.webp" alt="" draggable="false" />
           </span>
 
           <span
@@ -158,12 +158,12 @@ export function AboutView() {
             style={{ left: '75%', top: '45%', width: '22%', '--r': '7deg', '--i': 5 }}
             onClick={() => window.azObj && window.azObj('mug')}
           >
-            <img decoding="async" className="bw" src="./atelier/ab/o_tea.webp" alt="" draggable="false" />
-            <img decoding="async" className="cl" src="./atelier/ab/o_tea_c.webp" alt="" draggable="false" />
+            <img decoding="async" className="bw" src="./voyage/ab/o_tea.webp" alt="" draggable="false" />
+            <img decoding="async" className="cl" src="./voyage/ab/o_tea_c.webp" alt="" draggable="false" />
           </span>
 
-          <img decoding="async" className="it tape" src="./atelier/ab/tape_c.webp" alt="" style={{ left: '10%', top: '3.5%', width: '13%', '--r': '-22deg', '--i': 7 }} />
-          <img decoding="async" className="it tape" src="./atelier/ab/tape_d.webp" alt="" style={{ left: '84%', top: '0.5%', width: '10%', '--r': '28deg', '--i': 7 }} />
+          <img decoding="async" className="it tape" src="./voyage/ab/tape_c.webp" alt="" style={{ left: '10%', top: '3.5%', width: '13%', '--r': '-22deg', '--i': 7 }} />
+          <img decoding="async" className="it tape" src="./voyage/ab/tape_d.webp" alt="" style={{ left: '84%', top: '0.5%', width: '10%', '--r': '28deg', '--i': 7 }} />
 
           <div
             className={`ab-portrait-sticker ${stickerPop ? 'is-pop' : ''}`}
@@ -180,7 +180,7 @@ export function AboutView() {
         <div className="ab-tx">
           <div className="ab-txi">
             <h1 className="ab-tape">
-              <img src="./atelier/ab/tape_long.webp" alt="" />
+              <img src="./voyage/ab/tape_long.webp" alt="" />
               <span>Hi, I’m Kaushal</span>
             </h1>
 
@@ -189,8 +189,8 @@ export function AboutView() {
               <b>SIMATS Engineering College</b> (8.1 CGPA) and leading engineering at{' '}
               <a href={PROFILE.wildarion} target="_blank" rel="noopener noreferrer">
                 Wildarion Technologies
-              </a>
-              .
+              </a>{' '}
+              (<a href={PROFILE.wildarionV2} target="_blank" rel="noopener noreferrer">Studio v2</a>).
             </p>
             <p>
               Across the Apple App Store, Google Play Store, and GitHub, I focus on tactile native interfaces and
@@ -266,6 +266,13 @@ export function AboutView() {
           <p>
             Active focus: <b>{activeSkill.name}</b> — {activeSkill.group}
           </p>
+        </div>
+        <div className="ab-skillicons-banner">
+          <img
+            src="https://skillicons.dev/icons?i=swift,apple,kotlin,androidstudio,flutter,dart,python,ts,js,html,css,c,cpp,cs,java,react,nextjs,threejs,tailwind,nodejs,express,fastapi,postgres,mysql,mongodb,redis,firebase,docker,bash,git,github,figma,blender&theme=dark&perline=11"
+            alt="Kaushal's 33 Tech Stack Icons — Swift, Apple, Kotlin, Android Studio, Flutter, Dart, Python, TypeScript, JavaScript, HTML, CSS, C, C++, C#, Java, React, Next.js, Three.js, Tailwind, Node.js, Express, FastAPI, PostgreSQL, MySQL, MongoDB, Redis, Firebase, Docker, Bash, Git, GitHub, Figma, Blender"
+            loading="eager"
+          />
         </div>
         <div className="ab-stack-grid">
           {TOOLKIT_KEYS.map((tool) => (

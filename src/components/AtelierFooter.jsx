@@ -187,7 +187,7 @@ export function AtelierFooter({ id = 'contact' }) {
             aria-label="Copy email"
             onClick={(e) => handleCopy(e, 'email', PROFILE.email)}
           >
-            <i className="ft-ic" style={{ '--m': 'url(./atelier/icons/ic-mail.png)' }} />
+            <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-mail.png)' }} />
             {PROFILE.email}
           </a>
           <a
@@ -209,7 +209,7 @@ export function AtelierFooter({ id = 'contact' }) {
             </svg>
           </a>
           <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-            <i className="ft-ic" style={{ '--m': 'url(./atelier/icons/ic-linkedin.png)' }} />
+            <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-linkedin.png)' }} />
             LinkedIn
             <svg className="ft-ar" viewBox="0 0 12 12" aria-hidden="true">
               <path
@@ -223,7 +223,7 @@ export function AtelierFooter({ id = 'contact' }) {
             </svg>
           </a>
           <a href={PROFILE.playStore} target="_blank" rel="noopener noreferrer">
-            <i className="ft-ic" style={{ '--m': 'url(./atelier/icons/ic-phone.png)' }} />
+            <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-phone.png)' }} />
             Google Play (9 Apps)
             <svg className="ft-ar" viewBox="0 0 12 12" aria-hidden="true">
               <path

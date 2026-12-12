@@ -14,7 +14,8 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/kaushal-maran',
   playStore: 'https://play.google.com/store/apps/dev?id=6402688056588359844',
   appStore: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286',
-  wildarion: 'https://sarveshmsm15.github.io/WILDARION/',
+  wildarion: 'https://wildarion-technologies.github.io/wildarion/',
+  wildarionV2: 'https://wildarion-technologies.github.io/wildarion/v2/',
   editions: {
     desk: '../',
     studio: '../studio/',
@@ -559,7 +560,8 @@ export const SELECTED_WORKS = [
       toolkit: 'PyTorch, OpenCV, FastAPI, Swift',
     },
     links: [
-      { label: 'Visit Wildarion Technologies', url: 'https://sarveshmsm15.github.io/WILDARION/' },
+      { label: 'Wildarion Technologies', url: 'https://wildarion-technologies.github.io/wildarion/' },
+      { label: 'Wildarion v2 Studio', url: 'https://wildarion-technologies.github.io/wildarion/v2/' },
       { label: 'Computer Vision Repo', url: 'https://github.com/kaushalboii/COMPUTER-VISION' },
     ],
   },
@@ -616,7 +618,7 @@ export const PHOTO_DIARY_ITEMS = [
 ];
 
 export const EXPERIENCE_ROWS = [
-  { company: 'Wildarion Technologies', role: 'Founder & Lead Engineer', period: '2025 — 2026', url: 'https://sarveshmsm15.github.io/WILDARION/' },
+  { company: 'Wildarion Technologies', role: 'Founder & Lead Engineer · wildarion/v2', period: '2025 — 2026', url: 'https://wildarion-technologies.github.io/wildarion/' },
   { company: 'Redback IT Solutions', role: 'Mobile App Development Intern', period: '2025', url: 'https://github.com/kaushalboii' },
   { company: 'Apple App Store', role: '3 Live iOS Apps (ZenLife, Viana 360, Viana Buy)', period: '2024 — 2025', url: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286' },
   { company: 'Google Play Console', role: '9 Live Android Legal & Regional Apps', period: '2024 — 2026', url: 'https://play.google.com/store/apps/dev?id=6402688056588359844' },

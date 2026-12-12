@@ -1,9 +1,9 @@
-name: Deploy Kaushals Deck (Main + Studio + Atelier) to GitHub Pages
+name: Deploy Kaushals Deck (Main + Studio + Voyage) to GitHub Pages
 
 on:
   push:
     branches:
-      - atelier
+      - voyage
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -33,11 +33,11 @@ jobs:
           ref: studio
           path: studio-site
 
-      - name: Checkout atelier branch (Atelier edition)
+      - name: Checkout voyage branch (Voyage edition)
         uses: actions/checkout@v4
         with:
-          ref: atelier
-          path: atelier-site
+          ref: voyage
+          path: voyage-site
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -63,16 +63,16 @@ jobs:
           mkdir -p ../_site/studio
           cp -r dist/. ../_site/studio/
 
-      - name: Sync live GitHub stats & build atelier edition
-        working-directory: atelier-site
+      - name: Sync live GitHub stats & build voyage edition
+        working-directory: voyage-site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm ci
           npm run sync:github
           npm run build
-          mkdir -p ../_site/atelier
-          cp -r dist/. ../_site/atelier/
+          mkdir -p ../_site/voyage
+          cp -r dist/. ../_site/voyage/
 
       - name: Ensure .nojekyll at Pages root
         run: touch _site/.nojekyll

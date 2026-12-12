@@ -1,18 +1,18 @@
 <div align="center">
-  <a href="https://kaushalboii.github.io/kaushals-deck/atelier/">
-    <img src="public/favicon.svg" alt="Kaushal Maran Atelier Edition Favicon" width="82" height="82" />
+  <a href="https://kaushalboii.github.io/kaushals-deck/voyage/">
+    <img src="public/favicon.svg" alt="Kaushal Maran Voyage Edition Favicon" width="82" height="82" />
   </a>
 
-  <h1>Kaushal Maran — Atelier Edition (<code>atelier</code> branch)</h1>
+  <h1>Kaushal Maran — Voyage Edition (<code>voyage</code> branch)</h1>
 
   <p>
     <strong>Watercolor Train-Window &amp; Editorial Case-Study Portfolio for M Kaushal Maran</strong><br />
-    <em>Founder &amp; Lead Engineer at Wildarion Technologies · B.Tech IT, SIMATS Engineering (CGPA 8.1) · Verified Google Play &amp; Apple Developer</em>
+    <em>Founder &amp; Lead Engineer at <a href="https://wildarion-technologies.github.io/wildarion/">Wildarion Technologies</a> (<a href="https://wildarion-technologies.github.io/wildarion/v2/">Studio v2</a>) · B.Tech IT, SIMATS Engineering (CGPA 8.1)</em>
   </p>
 
   <p>
-    <a href="https://kaushalboii.github.io/kaushals-deck/atelier/">
-      <img src="https://img.shields.io/badge/Live%20Atelier-kaushalboii.github.io%2Fatelier-d07a62?style=for-the-badge&logo=githubpages&logoColor=white" alt="Atelier Live Site" />
+    <a href="https://kaushalboii.github.io/kaushals-deck/voyage/">
+      <img src="https://img.shields.io/badge/Live%20Voyage-kaushalboii.github.io%2Fvoyage-d07a62?style=for-the-badge&logo=githubpages&logoColor=white" alt="Voyage Live Site" />
     </a>
     <a href="https://kaushalboii.github.io/kaushals-deck/studio/">
       <img src="https://img.shields.io/badge/Studio%20Edition-studio-674785?style=for-the-badge" alt="Studio Edition" />
@@ -34,7 +34,7 @@
   <p>
     <a href="#branches--live-urls">Branches &amp; URLs</a> ·
     <a href="#preview">Preview</a> ·
-    <a href="#interactive-atelier-features">Interactive Features</a> ·
+    <a href="#interactive-voyage-features">Interactive Features</a> ·
     <a href="#individual-showcases-selected-work">Individual Showcases</a> ·
     <a href="#skills">Skills</a> ·
     <a href="#getting-started">Getting Started</a> ·
@@ -51,7 +51,7 @@ This repository maintains independent portfolio editions separated cleanly by br
 
 | Edition | Branch | Live URL | Documentation |
 | ------- | ------ | -------- | ------------- |
-| **Atelier Edition** *(current branch)* | [`atelier`](https://github.com/kaushalboii/kaushals-deck/tree/atelier) | [**kaushalboii.github.io/kaushals-deck/atelier/**](https://kaushalboii.github.io/kaushals-deck/atelier/) | This `README.md` |
+| **Voyage Edition** *(current branch)* | [`voyage`](https://github.com/kaushalboii/kaushals-deck/tree/voyage) | [**kaushalboii.github.io/kaushals-deck/voyage/**](https://kaushalboii.github.io/kaushals-deck/voyage/) | This `README.md` |
 | **Studio Edition** | [`studio`](https://github.com/kaushalboii/kaushals-deck/tree/studio) | [**kaushalboii.github.io/kaushals-deck/studio/**](https://kaushalboii.github.io/kaushals-deck/studio/) | [`README.md` (`studio`)](https://github.com/kaushalboii/kaushals-deck/blob/studio/README.md) |
 | **KM—61 3D Keyboard Deck** | [`main`](https://github.com/kaushalboii/kaushals-deck/tree/main) · [`km-61`](https://github.com/kaushalboii/kaushals-deck/tree/km-61) | [**kaushalboii.github.io/kaushals-deck/**](https://kaushalboii.github.io/kaushals-deck/) | [`README.md` (`km-61`)](https://github.com/kaushalboii/kaushals-deck/blob/km-61/README.md) |
 
@@ -104,7 +104,7 @@ This repository maintains independent portfolio editions separated cleanly by br
 
 ---
 
-## Interactive Atelier Features
+## Interactive Voyage Features
 
 1. **Animated Watercolor Train Window (`src/utils/atelierEngine.js`)**:
    - Multi-layer procedural sky, passing stations, lanterns, ocean shimmer, rain, snow, and birds (`flock()` on click inside the window).
@@ -114,11 +114,11 @@ This repository maintains independent portfolio editions separated cleanly by br
    - **Vintage Camera**: Live LCD mirroring the train scenery; click to flash and develop an instant aged Polaroid/film photo modal (`#photoModal`) where you can draw/sign with 5 colored-pencil inks, undo, tilt for lighting sheen, and save PNG (`kaushal-journey-<place>.png`).
    - **Folded Explorer Map (`Vellore → Chennai → Bengaluru → Cupertino → Mountain View`)**: Click to open the antique watercolor world map modal (`#mapModal`) with animated route drawing and visitor pin placement persisted locally.
    - **Steaming Coffee Mug**: Rising procedural steam plumes with click-to-sip fluid levels and refill reset.
-   - **Standing Portrait Frame**: Features Kaushal's anime portrait (`public/portrait.png`) with mouse-tracking motion and click-through to `#about`.
+   - **Standing Portrait Frame**: Features Kaushal's hand-painted *"OWN YOUR VIBE."* DSLR canvas (`public/portrait-vibe.jpg`) with mouse-tracking tilt and click-through to `#about`.
 3. **WebAudio Soundscapes & Tactile SFX (`public/sounds/snd.js`, `public/sounds/amb.js`)**:
    - Top-right `Off / On` ambience pill toggle activates contextual ambient nature, train rumble, rain audio, and subtle tactile UI chimes (`u_shutter`, `u_drop`, `ft_train`, `ft_rain`).
 4. **Sticky TOC Case Studies, Playground, About Scrapbook & Resume**:
-   - Full case study architecture (`Overview`, `Problem`, `Architecture`, `Key decisions`, `Reflection`) with reading progress bar, inline `IM Fell DW Pica` italic headers, animated KPI counters, custom paper-pill cursor (`#pcur`), 4-project frameless Playground grid, tactile About scrapbook with monochrome-to-color hover props, horizontal App & Web Diary preserving true `9:19.5` mobile and desktop aspect ratios, 432 Hz Solfeggio synthesizer, and dark rounded cursive `KM` monogram branding (`public/favicon.svg`).
+   - Full case study architecture (`Overview`, `Problem`, `Architecture`, `Key decisions`, `Reflection`) with reading progress bar, inline `IM Fell DW Pica` italic headers, animated KPI counters, custom paper-pill cursor (`#pcur`), 4-project frameless Playground grid, tactile About scrapbook with centered cutout (`public/portrait.png`) & monochrome-to-color hover props, `skillicons.dev` 33-icon grid, horizontal App & Web Diary preserving true `9:19.5` mobile and desktop aspect ratios, 432 Hz Solfeggio synthesizer, and warm parchment watercolor cursive `KM` monogram branding (`public/favicon.svg`).
 5. **Animated Paper-Cut Viaduct Footer (`src/components/AtelierFooter.jsx`)**:
    - Chugging steam locomotive crossing masonry arches (click train to speed up and puff denser steam; click clouds to trigger rain; hover sun for warm rays; one-click clipboard copy for `kaushalmaranm@gmail.com`).
 
@@ -137,7 +137,7 @@ Every flagship project ships with its own separate case study and native-proport
 7. [**`Viana Buy`**](https://apps.apple.com/in/app/viana-buy/id6772468488) — Live iOS mobile storefront built with UIKit/SwiftUI.
 8. [**`CodeShift`**](https://kaushalboii.github.io/codeshift/) — Zero-login encrypted Monaco collaborative IDE.
 9. [**`India News Radar`**](https://kaushalboii.github.io/Live-news-updated-India/) — Live ECharts geo-telemetry news map across India.
-10. [**`Wildarion Neural Labs`**](https://github.com/kaushalboii/COMPUTER-VISION) — R&D portfolio spanning ComicGAN style transfer, Vellore Ads, CPC 1908, POSH, Police Act, and Election 2026.
+10. [**`Wildarion Neural Labs`**](https://wildarion-technologies.github.io/wildarion/) ([Studio v2](https://wildarion-technologies.github.io/wildarion/v2/) · [CV Repo](https://github.com/kaushalboii/COMPUTER-VISION)) — R&D portfolio spanning ComicGAN style transfer, Vellore Ads, CPC 1908, POSH, Police Act, and Election 2026.
 
 ---
 
@@ -154,8 +154,8 @@ Every flagship project ships with its own separate case study and native-proport
 ## Getting Started
 
 ```bash
-# 1. Switch to or clone the atelier branch
-git clone -b atelier https://github.com/kaushalboii/kaushals-deck.git
+# 1. Switch to or clone the voyage branch
+git clone -b voyage https://github.com/kaushalboii/kaushals-deck.git
 cd kaushals-deck
 
 # 2. Install dependencies
@@ -174,7 +174,7 @@ npm run preview
 
 ## Security
 
-Please review [`SECURITY.md`](SECURITY.md) for coordinated vulnerability disclosure guidelines, supported release branches (`main`, `studio`, `atelier`), and static Pages security controls. Never open public issues for security vulnerabilities—contact **kaushalmaranm@gmail.com** directly.
+Please review [`SECURITY.md`](SECURITY.md) for coordinated vulnerability disclosure guidelines, supported release branches (`main`, `studio`, `voyage`), and static Pages security controls. Never open public issues for security vulnerabilities—contact **kaushalmaranm@gmail.com** directly.
 
 ---
 
