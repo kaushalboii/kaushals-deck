@@ -1,5 +1,5 @@
 /* eslint-disable */
-export function mountAtelierEngine({ onOpenAbout } = {}) {
+export function mountVoyageEngine({ onOpenAbout } = {}) {
   const cvs = document.getElementById("c");
   const stageEl = document.getElementById("stage");
   const wordsEl = document.getElementById("words");
@@ -2264,10 +2264,10 @@ let mapRedraw=null;
 (async()=>{ try{ throw 0; const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]); if(!db) throw 0; VIS.db=db; VIS.uid=user?await user.id():null;
     const can=user?await user.can('data.write'):null; VIS.shared=!!VIS.uid&&can!==false;
     db.collection('visitors').onSnapshot(snap=>{ VIS.list=snap.docs.map(d=>({id:d.id,...d.data()})).filter(v=>typeof v.lon==='number'&&typeof v.lat==='number'); const m=VIS.list.find(v=>v.id===VIS.uid); if(m) VIS.mine=m; mapRedraw&&mapRedraw(); mapVisUI(); },()=>{});
-  }catch(e){} try{ const m=JSON.parse(localStorage.getItem('kaushalAtelierMapPin')||'null'); if(m&&!VIS.mine) VIS.mine=m; }catch(e){} })();
-async function saveVisitor(v){ VIS.mine={...v,id:VIS.uid||'me'}; try{ localStorage.setItem('kaushalAtelierMapPin',JSON.stringify(VIS.mine)); }catch(e){}
+  }catch(e){} try{ const m=JSON.parse(localStorage.getItem('kaushalVoyageMapPin')||'null'); if(m&&!VIS.mine) VIS.mine=m; }catch(e){} })();
+async function saveVisitor(v){ VIS.mine={...v,id:VIS.uid||'me'}; try{ localStorage.setItem('kaushalVoyageMapPin',JSON.stringify(VIS.mine)); }catch(e){}
   if(VIS.db&&VIS.shared){ try{ await VIS.db.doc('visitors/'+VIS.uid).set({lon:v.lon,lat:v.lat,place:v.place||'',t:Date.now()}); }catch(e){ VIS.shared=false; } } mapRedraw&&mapRedraw(); mapVisUI(); }
-async function removeVisitor(){ VIS.mine=null; try{ localStorage.removeItem('kaushalAtelierMapPin'); }catch(e){}
+async function removeVisitor(){ VIS.mine=null; try{ localStorage.removeItem('kaushalVoyageMapPin'); }catch(e){}
   if(VIS.db&&VIS.shared&&VIS.uid){ VIS.list=VIS.list.filter(v=>v.id!==VIS.uid); try{ await VIS.db.doc('visitors/'+VIS.uid).delete(); }catch(e){} } mapRedraw&&mapRedraw(); mapVisUI(); }
 function drawVisPin(g,x,y,u,col,big){ const r=(big?5:4)*u; g.save(); g.fillStyle='rgba(90,60,30,.18)'; g.beginPath(); g.ellipse(x+1*u,y+.5*u,r*.7,r*.25,0,0,7); g.fill();
   g.fillStyle=col; g.beginPath(); g.moveTo(x,y); g.bezierCurveTo(x-r*.9,y-r*1.1,x-r*1.15,y-r*2.6,x,y-r*2.7); g.bezierCurveTo(x+r*1.15,y-r*2.6,x+r*.9,y-r*1.1,x,y); g.fill();
@@ -2660,7 +2660,7 @@ async function downloadPhoto(){ if(!PHOTO_PARTS) return; const btn=document.quer
 // ============================================================ input
 let drag=null,lastP=null;
 const toLocal=e=>[(e.clientX-view.tx)/view.s,(e.clientY-view.ty)/view.s];
-const blocked=e=>_paused||(e.target.closest&&e.target.closest('a,nav,button,.card,.proj,.atelier-modal,.res-modal'));
+const blocked=e=>_paused||(e.target.closest&&e.target.closest('a,nav,button,.card,.proj,.voyage-modal,.res-modal'));
 const inWin=(x,y)=>x>win.x&&x<win.x+win.w&&y>win.y&&y<win.y+win.h;
 _on(window, 'pointerdown',e=>{ if(blocked(e)) return;
   if(hitMap(e)){ window.azObj&&azObj('map'); openMap(); return; }

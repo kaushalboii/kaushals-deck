@@ -6,10 +6,10 @@ export function WorkCardPreview({ project }) {
       <div className={`card has-img wc-stage ${toneClass}`}>
         <div className="wc-mac-duo">
           <div className="wc-win-browser">
-            <img decoding="async" loading="lazy" src={project.secondaryImage} alt={`${project.title} desktop web showcase`} />
+            <img decoding="async" src={project.secondaryImage} alt={`${project.title} desktop web showcase`} />
           </div>
           <div className="wc-win-app">
-            <img decoding="async" loading="lazy" src={project.heroImage} alt={`${project.title} macOS menu-bar utility`} />
+            <img decoding="async" src={project.heroImage} alt={`${project.title} macOS menu-bar utility`} />
           </div>
         </div>
       </div>
@@ -20,7 +20,7 @@ export function WorkCardPreview({ project }) {
     return (
       <div className={`card has-img wc-stage ${toneClass}`}>
         <div className={`wc-desktop-frame ${project.cardVariant === 'desktop-wide' ? 'is-wide' : ''}`}>
-          <img decoding="async" loading="lazy" src={project.heroImage} alt={`${project.title} desktop interface`} />
+          <img decoding="async" src={project.heroImage} alt={`${project.title} desktop interface`} />
         </div>
       </div>
     );
@@ -33,7 +33,7 @@ export function WorkCardPreview({ project }) {
         <div className="wc-mobile-row">
           {screens.map((src, i) => (
             <div key={src} className={`wc-device m-duo-${i}`}>
-              <img decoding="async" loading="lazy" src={src} alt={`${project.title} mobile screen ${i + 1}`} />
+              <img decoding="async" src={src} alt={`${project.title} mobile screen ${i + 1}`} />
             </div>
           ))}
         </div>
@@ -46,7 +46,7 @@ export function WorkCardPreview({ project }) {
     <div className={`card has-img wc-stage ${toneClass}`}>
       <div className="wc-mobile-solo">
         <div className="wc-device is-solo">
-          <img decoding="async" loading="lazy" src={project.heroImage} alt={`${project.title} mobile app screen`} />
+          <img decoding="async" src={project.heroImage} alt={`${project.title} mobile app screen`} />
         </div>
         {project.soon && (
           <div className="wc-soon-pill" aria-hidden="true">

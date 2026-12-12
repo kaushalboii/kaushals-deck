@@ -4,18 +4,22 @@ export { githubActivity };
 
 export const PROFILE = {
   name: 'Kaushal Maran',
-  fullName: 'M Kaushal Maran',
+  fullName: 'Kaushal Maran M',
   handle: '@kaushalboii',
-  role: 'Founder & Lead Engineer · Wildarion Technologies',
-  education: 'B.Tech IT · SIMATS Engineering College (CGPA 8.1)',
+  role: 'Mobile App Developer · Founder & Lead Engineer, Wildarion Technologies',
+  education: 'B.Tech Information Technology · SIMATS Engineering College (CGPA 8.0 · 2022–2026)',
+  school: 'Lakshmi Garden Matric Hr. Sec. School (2021–2022)',
+  certification: 'EC-Council Certified Network Defender (CND)',
   location: 'Chennai & Vellore, India',
+  phone: '+91-8610851456',
   email: 'kaushalmaranm@gmail.com',
   github: 'https://github.com/kaushalboii',
-  linkedin: 'https://www.linkedin.com/in/kaushal-maran',
+  linkedin: 'https://www.linkedin.com/in/kaushal-maran-m',
   playStore: 'https://play.google.com/store/apps/dev?id=6402688056588359844',
   appStore: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286',
   wildarion: 'https://wildarion-technologies.github.io/wildarion/',
   wildarionV2: 'https://wildarion-technologies.github.io/wildarion/v2/',
+  cvPdf: './Kaushal-Maran-M-CV.pdf',
   editions: {
     desk: '../',
     studio: '../studio/',
@@ -29,10 +33,10 @@ export const ROTATING_PHRASES = [
 ];
 
 export const ABOUT_PILLS = [
+  '10+ Store Apps',
+  'iOS & Android Native',
+  'EC-Council CND',
   'Founder · Wildarion',
-  'iOS & macOS · Swift',
-  '9 Play Store Apps',
-  'WebGL & AI',
   'Chennai · Vellore',
 ];
 
@@ -541,29 +545,56 @@ export const SELECTED_WORKS = [
   {
     id: 'wildarion-labs',
     title: 'Wildarion Neural Labs',
-    subtitle: 'PyTorch DCGAN comic panel synthesis & EDITH Swift voice pipelines',
-    oneliner: 'Ongoing R&D at Wildarion Technologies combining computer vision and spatial software.',
+    subtitle: 'PyTorch DCGAN comic panel synthesis & Wildarion Technologies AI systems',
+    oneliner: 'Applied AI, computer vision (CEPTRON, ComicGAN), and full-stack product engineering at Wildarion Technologies.',
     year: '2026',
-    yearExtra: ' · Upcoming',
+    yearExtra: ' · Studio & AI',
     tags: ['PyTorch DCGAN', 'OpenCV', 'Wildarion'],
     icon: './apps/codeshift-icon.svg',
     iconClass: 'lg-clapp',
     heroImage: './apps/comicgan-screen-1.jpg',
     cardVariant: 'mobile-single',
     bgTone: 'mos',
-    summary: 'Next-wave generative vision and native voice workflows at Wildarion Technologies',
-    soon: true,
+    summary: 'Computer vision, generative comics, and full-stack product studio at Wildarion Technologies (wildarion/v2)',
+    soon: false,
     meta: {
       role: 'Founder & Lead Engineer',
-      team: 'Wildarion Technologies',
-      duration: 'In Progress',
-      toolkit: 'PyTorch, OpenCV, FastAPI, Swift',
+      team: 'Wildarion Technologies · Qyntex',
+      duration: '2025 — 2026',
+      toolkit: 'PyTorch, OpenCV, FastAPI, Swift, Next.js',
     },
     links: [
       { label: 'Wildarion Technologies', url: 'https://wildarion-technologies.github.io/wildarion/' },
       { label: 'Wildarion v2 Studio', url: 'https://wildarion-technologies.github.io/wildarion/v2/' },
       { label: 'Computer Vision Repo', url: 'https://github.com/kaushalboii/COMPUTER-VISION' },
     ],
+    caseStudy: {
+      kpis: [
+        { value: '4', suffix: '+', label: 'Flagship AI & product systems shipped' },
+        { value: '9', suffix: '', label: 'Android legal apps in regional suite' },
+        { value: '3', suffix: '', label: 'Live iOS releases under publisher umbrella' },
+      ],
+      overview:
+        'Wildarion Technologies (B2B studio brand of Qyntex Technologies, MSME UDYAM-TN-30-0118079) anchors my independent AI R&D and commercial software work—spanning computer vision pipelines, ComicGAN style transfer, and client web/mobile platforms.',
+      problem:
+        'Creative stylization pipelines and edge vision tools often lock users into slow cloud GPUs with zero offline predictability.',
+      architecture:
+        'PyTorch DCGAN and ComicGAN style-transfer models paired with OpenCV panel segmentation and lightweight FastAPI/mobile inference wrappers alongside the Wildarion v2 web studio.',
+      decisions: [
+        {
+          tag: 'Decision 01',
+          heading: 'Deterministic pre/post panel normalization',
+          body: 'OpenCV edge detection and contrast normalization run prior to neural inference to keep comic linework crisp across mobile cameras.',
+        },
+        {
+          tag: 'Decision 02',
+          heading: 'Dual studio showcase (v1 & v2)',
+          body: 'Separate production landing at wildarion-technologies.github.io/wildarion/ and editorial interactive v2 at wildarion/v2/ highlight CEPTRON, FONSI, PlatzZonr, and FamSafe.',
+        },
+      ],
+      reflection:
+        'Combining research prototypes with real App Store and enterprise delivery keeps our engineering grounded in measurable reliability.',
+    },
   },
 ];
 
@@ -618,29 +649,78 @@ export const PHOTO_DIARY_ITEMS = [
 ];
 
 export const EXPERIENCE_ROWS = [
-  { company: 'Wildarion Technologies', role: 'Founder & Lead Engineer · wildarion/v2', period: '2025 — 2026', url: 'https://wildarion-technologies.github.io/wildarion/' },
-  { company: 'Redback IT Solutions', role: 'Mobile App Development Intern', period: '2025', url: 'https://github.com/kaushalboii' },
-  { company: 'Apple App Store', role: '3 Live iOS Apps (ZenLife, Viana 360, Viana Buy)', period: '2024 — 2025', url: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286' },
-  { company: 'Google Play Console', role: '9 Live Android Legal & Regional Apps', period: '2024 — 2026', url: 'https://play.google.com/store/apps/dev?id=6402688056588359844' },
-  { company: 'SIMATS Engineering College', role: 'B.Tech Information Technology (8.1 CGPA)', period: '2022 — 2026', url: null },
+  {
+    company: 'SIMATS (Saveetha Institute)',
+    role: 'App Developer · iOS (SwiftUI) & Android (Kotlin/Compose)',
+    period: 'Feb 2026 — Present',
+    url: null,
+  },
+  {
+    company: 'Wildarion Technologies',
+    role: 'Founder & Lead Engineer · wildarion/v2',
+    period: '2025 — 2026',
+    url: 'https://wildarion-technologies.github.io/wildarion/',
+  },
+  {
+    company: 'Redback IT Solutions Pvt Ltd',
+    role: 'Mobile App Development Intern · Android & iOS (APK/IPA)',
+    period: 'Nov — Dec 2025',
+    url: 'https://github.com/kaushalboii',
+  },
+  {
+    company: 'Apple App Store',
+    role: 'ZenLife, Viana 360, Viana Buy & Viana Health',
+    period: '2025 — 2026',
+    url: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286',
+  },
+  {
+    company: 'Google Play Console',
+    role: 'Indian Law Suite (11 Languages) & Multi-City Ads Apps',
+    period: '2024 — 2026',
+    url: 'https://play.google.com/store/apps/dev?id=6402688056588359844',
+  },
+  {
+    company: 'EC-Council Certification',
+    role: 'Certified Network Defender (CND) · IDS/IPS & Threat Defense',
+    period: 'Certified',
+    url: './Kaushal-Maran-M-CV.pdf',
+  },
 ];
 
 export const RESUME_HIGHLIGHTS = [
   {
-    heading: 'Core Focus',
+    heading: 'Executive Summary',
     items: [
-      'Native Apple Development: Swift, SwiftUI, AppKit, CGEventTap, AVAudioEngine, Combine, CoreData',
-      'Native Android Development: Kotlin, Jetpack Compose, Material 3, Room DB, SQLite FTS5',
-      'Web, 3D & Backend: React 19, Next.js 16, Three.js, TypeScript, FastAPI, Node.js, PostgreSQL, Docker',
+      'Mobile Application Developer graduating in Information Technology (CGPA 8.0) with 10+ published apps across the Apple App Store and Google Play Store.',
+      'Deeply hands-on with native iOS (Swift, SwiftUI, Combine) and native Android (Kotlin, Jetpack Compose, Room DB), backed by PHP & MySQL REST APIs.',
+      'EC-Council Certified Network Defender (CND) writing clean, AES-256 encrypted, and offline-first production code; available immediately for full-time roles.',
     ],
   },
   {
-    heading: 'Published Software',
+    heading: 'Core Technical Toolkit',
     items: [
-      'CleanYourMacKeyboard (19★ GitHub): Native macOS Swift menu-bar keyboard lock utility',
-      'Apple App Store (3 Live): ZenLife (432 Hz acoustics), Viana 360 (IoT telemetry), Viana Buy (commerce)',
-      'Google Play Store (9 Live): Constitution of India, BNS, BNSS, BSA, CPC, POSH, Police Act, Election 2026, Vellore Ads',
-      'Flagship Web Platforms: MyDiary (3D FlipBook + AES-256), CodeShift (Encrypted Monaco), India News Radar',
+      'Mobile & Systems: Swift, SwiftUI, Combine, AppKit, CGEventTap, Kotlin, Jetpack Compose, Room DB, CoreData, WKWebView, Android WebView',
+      'Web, 3D & Backend: PHP, MySQL, React 19, Next.js 16, Three.js, TypeScript, WebGL2, Monaco Editor, FastAPI, Firebase Realtime DB, REST APIs',
+      'Architecture & Security: MVVM, Clean Architecture, Offline-First, JWT Auth, AES-256-GCM Encryption, OWASP Mobile Security, EC-Council CND',
+      'Design & Tooling: Figma, Canva, Blender, Xcode, Android Studio, Git, GitHub, TestFlight, App Store Connect, Google Play Console, Postman, Instruments',
+    ],
+  },
+  {
+    heading: 'Shipped Store & Web Projects',
+    items: [
+      'Viana 360, Viana Buy & Viana Health (2025–2026): Live iOS/Android suites for campus services, e-commerce, EHR, doctor scheduling & analytics (SwiftUI, Kotlin, PHP/MySQL)',
+      'ZenLife (Apr 2025): Live iOS sound-relief & mood tracker backed by proprietary in-app sound library, CoreData, and PHP/MySQL analytics',
+      'Indian Law Pocket Reference Suite (Dec 2025): Constitution, BNS, BNSS, BSA, CPC, POSH & Police Act with offline search & notes across 11 Indian languages',
+      'MyDiary, CodeShift, Nothing To Listen To & India News Radar (2026): 3D Three.js FlipBook vault (AES-256-GCM), encrypted Monaco IDE, 10k-track WebGL2 vinyl galaxy & live geo-radar',
+      'CleanYourMac Keyboard (Jun 2026) & Multi-City Ads Platforms (Nov 2025): macOS Swift CGEventTap Universal Binary + Kotlin/Swift regional business listings',
+    ],
+  },
+  {
+    heading: 'Education & Languages',
+    items: [
+      'B.Tech Information Technology — SIMATS Engineering College (2022–2026) · CGPA: 8.0',
+      'Higher Secondary — Lakshmi Garden Matric Hr. Sec. School (2021–2022)',
+      'Languages: English (Fluent), Tamil',
     ],
   },
 ];

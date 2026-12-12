@@ -63,41 +63,41 @@ This repository maintains independent portfolio editions separated cleanly by br
   <tr>
     <td width="50%" align="center">
       <strong>Interactive Train Window Hero &amp; Desk Objects</strong><br />
-      <img src="docs/readme/atelier-hero.png" alt="Kaushal Maran Atelier Train Window Hero with Map, Camera, Mug, and Portrait" />
+      <img src="docs/readme/voyage-hero.png" alt="Kaushal Maran Voyage Train Window Hero with Map, Camera, Mug, and Portrait" />
     </td>
     <td width="50%" align="center">
       <strong>Docked Sidebar &amp; Selected Work Showcase</strong><br />
-      <img src="docs/readme/atelier-work.png" alt="Docked Sketch Window Sidebar and CleanYourMac Keyboard Card" />
+      <img src="docs/readme/voyage-work.png" alt="Docked Sketch Window Sidebar and CleanYourMac Keyboard Card" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Deep-Dive Sticky TOC Case Study</strong><br />
-      <img src="docs/readme/atelier-casestudy.png" alt="CleanYourMac Keyboard Case Study with Sticky Table of Contents" />
+      <img src="docs/readme/voyage-casestudy.png" alt="CleanYourMac Keyboard Case Study with Sticky Table of Contents" />
     </td>
     <td width="50%" align="center">
       <strong>Playground Interactive Experiments</strong><br />
-      <img src="docs/readme/atelier-playground.png" alt="CodeShift, India News Radar, KM-61 and Studio Playground Grid" />
+      <img src="docs/readme/voyage-playground.png" alt="CodeShift, India News Radar, KM-61 and Studio Playground Grid" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Native Mobile Portrait Card (9:19.5 Ratio)</strong><br />
-      <img src="docs/readme/atelier-mobile-card.png" alt="ZenLife Native 9:19.5 Portrait Card Showcase" />
+      <img src="docs/readme/voyage-mobile-card.png" alt="ZenLife Native 9:19.5 Portrait Card Showcase" />
     </td>
     <td width="50%" align="center">
       <strong>About Scrapbook &amp; Interactive Stationery</strong><br />
-      <img src="docs/readme/atelier-about.png" alt="Kaushal Maran About Scrapbook Collage and Experience" />
+      <img src="docs/readme/voyage-about.png" alt="Kaushal Maran About Scrapbook Collage and Experience" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Native-Ratio App Diary &amp; 33-Skill Toolkit</strong><br />
-      <img src="docs/readme/atelier-about-diary.png" alt="Shipped App & Web Diary Filmstrip with True Aspect Ratios" />
+      <img src="docs/readme/voyage-about-diary.png" alt="Shipped App & Web Diary Filmstrip with True Aspect Ratios" />
     </td>
     <td width="50%" align="center">
       <strong>Paper Resume Modal &amp; Interactive Train Footer</strong><br />
-      <img src="docs/readme/atelier-footer.png" alt="Animated Viaduct Steam Train Footer with Interactive Clouds and Sun" />
+      <img src="docs/readme/voyage-footer.png" alt="Animated Viaduct Steam Train Footer with Interactive Clouds and Sun" />
     </td>
   </tr>
 </table>
@@ -106,7 +106,7 @@ This repository maintains independent portfolio editions separated cleanly by br
 
 ## Interactive Voyage Features
 
-1. **Animated Watercolor Train Window (`src/utils/atelierEngine.js`)**:
+1. **Animated Watercolor Train Window (`src/utils/voyageEngine.js`)**:
    - Multi-layer procedural sky, passing stations, lanterns, ocean shimmer, rain, snow, and birds (`flock()` on click inside the window).
    - Scroll-driven seamless transition (`updateScroll`) that scales the giant hero window directly into the left sticky sketch sidebar while revealing Selected Work cards.
    - Grab-and-pull physics curtains reacting smoothly to pointer velocity and gusts.
@@ -115,11 +115,11 @@ This repository maintains independent portfolio editions separated cleanly by br
    - **Folded Explorer Map (`Vellore → Chennai → Bengaluru → Cupertino → Mountain View`)**: Click to open the antique watercolor world map modal (`#mapModal`) with animated route drawing and visitor pin placement persisted locally.
    - **Steaming Coffee Mug**: Rising procedural steam plumes with click-to-sip fluid levels and refill reset.
    - **Standing Portrait Frame**: Features Kaushal's hand-painted *"OWN YOUR VIBE."* DSLR canvas (`public/portrait-vibe.jpg`) with mouse-tracking tilt and click-through to `#about`.
-3. **WebAudio Soundscapes & Tactile SFX (`public/sounds/snd.js`, `public/sounds/amb.js`)**:
-   - Top-right `Off / On` ambience pill toggle activates contextual ambient nature, train rumble, rain audio, and subtle tactile UI chimes (`u_shutter`, `u_drop`, `ft_train`, `ft_rain`).
-4. **Sticky TOC Case Studies, Playground, About Scrapbook & Resume**:
-   - Full case study architecture (`Overview`, `Problem`, `Architecture`, `Key decisions`, `Reflection`) with reading progress bar, inline `IM Fell DW Pica` italic headers, animated KPI counters, custom paper-pill cursor (`#pcur`), 4-project frameless Playground grid, tactile About scrapbook with centered cutout (`public/portrait.png`) & monochrome-to-color hover props, `skillicons.dev` 33-icon grid, horizontal App & Web Diary preserving true `9:19.5` mobile and desktop aspect ratios, 432 Hz Solfeggio synthesizer, and warm parchment watercolor cursive `KM` monogram branding (`public/favicon.svg`).
-5. **Animated Paper-Cut Viaduct Footer (`src/components/AtelierFooter.jsx`)**:
+3. **Royalty-Free WebAudio Melodies & Tactile SFX (`src/utils/melodyPlayer.js`, `public/sounds/snd.js`)**:
+   - Top-right `Off / On` toggle and About headphones activate original 100% copyright-free WebAudio felt-piano compositions (*Windowpane Rain*, *Coastline Drift*) alongside contextual train/nature ambience and tactile chimes.
+4. **Sticky TOC Case Studies, Playground, About Scrapbook & Real CV PDF (`public/Kaushal-Maran-M-CV.pdf`)**:
+   - Full case study architecture (`Overview`, `Problem`, `Architecture`, `Key decisions`, `Reflection`) with reading progress bar, inline `IM Fell DW Pica` italic headers, animated KPI counters, custom paper-pill cursor (`#pcur`), 4-project frameless Playground grid, tactile About scrapbook with centered cutout (`public/portrait.png`) & monochrome-to-color hover props, `skillicons.dev` 33-icon grid, horizontal App & Web Diary preserving true `9:19.5` mobile and desktop aspect ratios, direct CV PDF download & print modal (`ResumeModal.jsx`), and warm parchment watercolor cursive `KM` monogram branding (`public/favicon.svg`).
+5. **Animated Paper-Cut Viaduct Footer (`src/components/VoyageFooter.jsx`)**:
    - Chugging steam locomotive crossing masonry arches (click train to speed up and puff denser steam; click clouds to trigger rain; hover sun for warm rays; one-click clipboard copy for `kaushalmaranm@gmail.com`).
 
 ---

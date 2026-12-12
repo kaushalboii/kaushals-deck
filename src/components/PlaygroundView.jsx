@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PLAYGROUND_ITEMS } from '../data/atelierData.js';
+import { PLAYGROUND_ITEMS } from '../data/voyageData.js';
 
 export function PlaygroundView() {
   useEffect(() => {
@@ -21,7 +21,7 @@ export function PlaygroundView() {
           >
             <span className="pg-kicker">{item.title}</span>
             <div className={`pg-frame kind-${item.kind}`}>
-              <img src={item.image} alt={item.title} loading="lazy" />
+              <img src={item.image} alt={item.title} decoding="async" />
             </div>
             <span className="sr">{item.sr}</span>
           </a>

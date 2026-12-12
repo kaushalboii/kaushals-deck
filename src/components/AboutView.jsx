@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ABOUT_PILLS,
   EXPERIENCE_ROWS,
@@ -6,67 +6,33 @@ import {
   PROFILE,
   TOOLKIT_KEYS,
   githubActivity,
-} from '../data/atelierData.js';
+} from '../data/voyageData.js';
 import { TechIcon } from './TechIcon.jsx';
+import {
+  cycleMelodyTrack,
+  getMelodyState,
+  subscribeMelody,
+  toggleMelody,
+} from '../utils/melodyPlayer.js';
 
 export function AboutView() {
-  const [playing432, setPlaying432] = useState(false);
+  const [melody, setMelody] = useState(() => getMelodyState());
   const [activeSkill, setActiveSkill] = useState(TOOLKIT_KEYS[0]);
   const [stickerPop, setStickerPop] = useState(false);
-  const audioRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    return () => {
-      if (audioRef.current) {
-        try {
-          audioRef.current.stop();
-        } catch (_) {}
-      }
-    };
+    return subscribeMelody(setMelody);
   }, []);
 
-  const toggleAmbient432 = () => {
+  const toggleAmbientMelody = () => {
     window.azObj && window.azObj('click');
-    if (playing432 && audioRef.current) {
-      audioRef.current.stop();
-      audioRef.current = null;
-      setPlaying432(false);
-      return;
-    }
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      const ac = new AC();
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.001, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.06, ac.currentTime + 0.7);
-      const o1 = ac.createOscillator();
-      const o2 = ac.createOscillator();
-      o1.type = 'sine';
-      o2.type = 'triangle';
-      o1.frequency.value = 432;
-      o2.frequency.value = 216;
-      const g2 = ac.createGain();
-      g2.gain.value = 0.25;
-      o1.connect(g);
-      o2.connect(g2);
-      g2.connect(g);
-      g.connect(ac.destination);
-      o1.start();
-      o2.start();
-      audioRef.current = {
-        stop() {
-          try {
-            o1.stop();
-            o2.stop();
-            ac.close();
-          } catch (_) {}
-        },
-      };
-      setPlaying432(true);
-    } catch (_) {
-      setPlaying432(false);
-    }
+    toggleMelody();
+  };
+
+  const nextAmbientMelody = () => {
+    window.azObj && window.azObj('click');
+    cycleMelodyTrack();
   };
 
   const scrollToSection = (id) => {
@@ -114,9 +80,9 @@ export function AboutView() {
 
           <span
             className="it ob"
-            data-cur-label={playing432 ? 'Pause 432 Hz ♫' : 'Play 432 Hz ♫'}
+            data-cur-label={melody.playing ? `Pause · ${melody.trackTitle}` : 'Play Melody ♫'}
             style={{ left: '71%', top: '15%', width: '24%', '--r': '12deg', '--i': 3 }}
-            onClick={toggleAmbient432}
+            onClick={toggleAmbientMelody}
           >
             <img decoding="async" className="bw" src="./voyage/ab/o_phones.webp" alt="" draggable="false" />
             <img decoding="async" className="cl" src="./voyage/ab/o_phones_c.webp" alt="" draggable="false" />
@@ -185,17 +151,18 @@ export function AboutView() {
             </h1>
 
             <p>
-              I’m a mobile and full-stack software architect completing my B.Tech in Information Technology at{' '}
-              <b>SIMATS Engineering College</b> (8.1 CGPA) and leading engineering at{' '}
+              I’m a mobile application developer graduating in B.Tech Information Technology at{' '}
+              <b>SIMATS Engineering College</b> (8.0 CGPA · App Developer since Feb 2026) and leading
+              engineering at{' '}
               <a href={PROFILE.wildarion} target="_blank" rel="noopener noreferrer">
                 Wildarion Technologies
               </a>{' '}
               (<a href={PROFILE.wildarionV2} target="_blank" rel="noopener noreferrer">Studio v2</a>).
             </p>
             <p>
-              Across the Apple App Store, Google Play Store, and GitHub, I focus on tactile native interfaces and
-              deterministic local software—from Swift <code>CGEventTap</code> system utilities and{' '}
-              <code>432 Hz</code> audio synthesis to offline SQLite FTS5 indexing and Three.js environments.
+              With <b>10+ published apps</b> across the Apple App Store &amp; Google Play Store and{' '}
+              <b>EC-Council CND</b> certification, I ship native SwiftUI/Kotlin products, offline SQLite
+              legal suites in 11 Indian languages, PHP/MySQL REST APIs, and Three.js platforms.
             </p>
 
             <div className="ab-pills">
@@ -227,16 +194,29 @@ export function AboutView() {
               <div className="ab-gh-meta">
                 <span className="ab-live-dot" aria-hidden="true" />
                 <strong>{githubActivity?.totalContributions?.toLocaleString() || '4,700+'}</strong> contributions ·{' '}
-                <strong>{githubActivity?.publicRepos || 62}</strong> public repos ·{' '}
-                <strong>{githubActivity?.longestStreak || 42}d</strong> best streak
+                <strong>{githubActivity?.publicRepos || 62}</strong> repos ·{' '}
+                <a href={PROFILE.cvPdf} download="Kaushal-Maran-M-CV.pdf" target="_blank" rel="noopener noreferrer">
+                  CV PDF ↓
+                </a>
               </div>
-              <button
-                type="button"
-                className={`ab-synth-btn ${playing432 ? 'on' : ''}`}
-                onClick={toggleAmbient432}
-              >
-                {playing432 ? '❚❚ Pause 432 Hz' : '▶ Play 432 Hz Focus'}
-              </button>
+              <div className="ab-melody-controls">
+                <button
+                  type="button"
+                  className={`ab-synth-btn ${melody.playing ? 'on' : ''}`}
+                  onClick={toggleAmbientMelody}
+                >
+                  {melody.playing ? `❚❚ ${melody.trackTitle}` : `♫ Play ${melody.trackTitle}`}
+                </button>
+                <button
+                  type="button"
+                  className="ab-synth-btn"
+                  title="Switch royalty-free melody track"
+                  aria-label="Next melody track"
+                  onClick={nextAmbientMelody}
+                >
+                  ↻
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -251,7 +231,7 @@ export function AboutView() {
         <div className="ab-diary-rail">
           {PHOTO_DIARY_ITEMS.map((item) => (
             <figure key={item.src} className={`ab-diary-frame kind-${item.kind}`}>
-              <img src={item.src} alt={item.label} loading="lazy" />
+              <img src={item.src} alt={item.label} decoding="async" />
               <figcaption>{item.label}</figcaption>
             </figure>
           ))}

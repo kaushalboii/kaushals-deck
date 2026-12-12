@@ -4,14 +4,21 @@ import {
   PROFILE,
   ROTATING_PHRASES,
   SELECTED_WORKS,
-} from './data/atelierData.js';
-import { mountAtelierEngine } from './utils/atelierEngine.js';
-import { AtelierFooter } from './components/AtelierFooter.jsx';
+} from './data/voyageData.js';
+import { mountVoyageEngine } from './utils/voyageEngine.js';
+import { VoyageFooter } from './components/VoyageFooter.jsx';
 import { WorkCardPreview } from './components/WorkCardPreview.jsx';
 import { CaseStudyView } from './components/CaseStudyView.jsx';
 import { PlaygroundView } from './components/PlaygroundView.jsx';
 import { AboutView } from './components/AboutView.jsx';
 import { ResumeModal } from './components/ResumeModal.jsx';
+import {
+  cycleMelodyTrack,
+  getMelodyState,
+  startMelody,
+  stopMelody,
+  subscribeMelody,
+} from './utils/melodyPlayer.js';
 
 function parseHashRoute() {
   const raw = window.location.hash.replace(/^#/, '');
@@ -32,6 +39,7 @@ export function App() {
   const [caseId, setCaseId] = useState(initialRoute.slug);
   const [menuOpen, setMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [melodyState, setMelodyState] = useState(() => getMelodyState());
 
   const engineRef = useRef(null);
   const navRef = useRef(null);
@@ -71,14 +79,17 @@ export function App() {
     }
 
     if (nextView === 'playground') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
       try {
         window.history.replaceState(null, '', '#playground');
       } catch (_) {}
     } else if (nextView === 'about') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
       try {
         window.history.replaceState(null, '', '#about');
       } catch (_) {}
     } else if (nextView === 'case' && slug) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
       try {
         window.history.replaceState(null, '', `#case/${slug}`);
       } catch (_) {}
@@ -87,10 +98,11 @@ export function App() {
 
   // Mount canvas watercolor engine once
   useEffect(() => {
-    const handle = mountAtelierEngine({
+    const handle = mountVoyageEngine({
       onOpenAbout: () => {
         setView('about');
         setCaseId(null);
+        window.scrollTo({ top: 0, behavior: 'instant' });
         try {
           window.history.replaceState(null, '', '#about');
         } catch (_) {}
@@ -98,12 +110,30 @@ export function App() {
     });
     engineRef.current = handle;
 
-    if (!document.getElementById('atelier-snd-script')) {
+    if (!document.getElementById('voyage-snd-script')) {
       const sc = document.createElement('script');
-      sc.id = 'atelier-snd-script';
+      sc.id = 'voyage-snd-script';
       sc.src = './sounds/snd.js';
       document.body.appendChild(sc);
     }
+
+    const unsubMelody = subscribeMelody(setMelodyState);
+    let tgObserver = null;
+    const hookSoundToggle = () => {
+      const tg = document.querySelector('nav .snd-tg');
+      if (!tg) return false;
+      const syncFromDom = () => {
+        if (tg.classList.contains('on')) startMelody();
+        else stopMelody();
+      };
+      tgObserver = new MutationObserver(syncFromDom);
+      tgObserver.observe(tg, { attributes: true, attributeFilter: ['class'] });
+      if (tg.classList.contains('on')) startMelody();
+      return true;
+    };
+    const tgPoll = setInterval(() => {
+      if (hookSoundToggle()) clearInterval(tgPoll);
+    }, 120);
 
     const onHash = () => {
       const next = parseHashRoute();
@@ -113,6 +143,9 @@ export function App() {
     window.addEventListener('hashchange', onHash);
 
     return () => {
+      clearInterval(tgPoll);
+      tgObserver?.disconnect();
+      unsubMelody();
       window.removeEventListener('hashchange', onHash);
       handle.destroy();
       engineRef.current = null;
@@ -352,6 +385,16 @@ export function App() {
           <i />
           <i />
         </button>
+        {melodyState.playing && (
+          <button
+            type="button"
+            className="snd-song"
+            title={`Playing ${melodyState.trackTitle} — click to switch royalty-free melody`}
+            onClick={() => cycleMelodyTrack()}
+          >
+            ♫ {melodyState.trackTitle} ↻
+          </button>
+        )}
       </nav>
 
       <div className="nav-scrim" onClick={() => setMenuOpen(false)} />
@@ -438,7 +481,7 @@ export function App() {
               </p>
             </div>
 
-            <div className="about hide" id="about" aria-label={ABOUT_PILLS.join(', ')}>
+            <div className="about hide" id="sidePills" aria-label={ABOUT_PILLS.join(', ')}>
               <span className="tr">
                 <span className="tg">{ABOUT_PILLS[0]}</span>
                 <span className="tg">{ABOUT_PILLS[1]}</span>
@@ -469,7 +512,6 @@ export function App() {
                     <div className="row">
                       <img
                         decoding="async"
-                        loading="lazy"
                         className={`lg lg-img ${proj.iconClass}`}
                         alt={proj.title}
                         src={proj.icon}
@@ -504,7 +546,7 @@ export function App() {
         />
       )}
 
-      <AtelierFooter id="contact" />
+      <VoyageFooter id="contact" />
 
       <div id="pcur" ref={pcurRef} aria-hidden="true">
         <span>View Project</span>

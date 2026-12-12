@@ -1484,12 +1484,8 @@ mark.hl {
 /* ============================================================ Playground View (Clean True Proportions) */
 .pg {
   max-width: 1240px;
-  min-height: 82vh;
   margin: 0 auto;
-  padding: 110px var(--edge, 44px) 84px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 84px var(--edge, 44px) 60px;
 }
 .pg-grid-clean {
   display: grid;
@@ -1581,19 +1577,20 @@ mark.hl {
 /* ============================================================ About Scrapbook View */
 .pg.ab {
   max-width: 1280px;
-  padding-top: 120px;
-  padding-bottom: 90px;
+  padding-top: 84px;
+  padding-bottom: 64px;
 }
 .ab-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(36px, 6vw, 96px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: start;
 }
 .ab-col {
-  position: relative;
+  position: sticky;
+  top: 88px;
   width: 100%;
-  max-width: 520px;
+  max-width: 490px;
   justify-self: center;
   aspect-ratio: 600 / 700;
   user-select: none;
@@ -1781,14 +1778,63 @@ mark.hl {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   margin-top: 18px;
-  padding: 13px 16px;
+  padding: 12px 14px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.68);
   border: 1px solid rgba(40, 36, 30, 0.08);
-  font-size: 13.5px;
+  font-size: 13px;
   color: #5a5a5a;
+}
+.ab-gh-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.ab-gh-meta a {
+  color: #2f2c27;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ab-melody-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.snd-song {
+  appearance: none;
+  border: 1px solid rgba(40, 36, 30, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #2b2926;
+  font: 500 12px/1 'Outfit', sans-serif;
+  padding: 6px 10px;
+  margin-left: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.snd-song:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.res-download {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #1c1c1b;
+  color: #faf8f4;
+  text-decoration: none;
+  font: 500 13px/1 'Outfit', sans-serif;
+  transition: opacity 0.2s;
+}
+.res-download:hover {
+  opacity: 0.88;
 }
 .ab-live-dot {
   display: inline-block;
@@ -1818,6 +1864,7 @@ mark.hl {
   margin-top: 64px;
   padding-top: 34px;
   border-top: 1px solid var(--rule);
+  scroll-margin-top: 76px;
 }
 .ab-diary-head {
   display: flex;
@@ -1889,6 +1936,7 @@ mark.hl {
   margin-top: 52px;
   padding-top: 34px;
   border-top: 1px solid var(--rule);
+  scroll-margin-top: 76px;
 }
 .ab-stack-head {
   display: flex;
@@ -2171,7 +2219,7 @@ mark.hl {
     margin: 0 auto 34px !important;
   }
   .side .words,
-  #about {
+  #sidePills {
     width: 89% !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -2190,7 +2238,7 @@ mark.hl {
     opacity: 1 !important;
     transform: none !important;
   }
-  #about {
+  #sidePills {
     max-width: none !important;
     margin-top: 17px !important;
     gap: 7px 6px !important;
@@ -2225,6 +2273,18 @@ mark.hl {
   }
   .wrap .side {
     position: static;
+  }
+  .ab-col {
+    position: relative;
+    top: auto;
+    max-width: 420px;
+  }
+  .pg,
+  .pg.ab {
+    padding: 78px 20px 56px;
+  }
+  .snd-song {
+    display: none;
   }
 }
 

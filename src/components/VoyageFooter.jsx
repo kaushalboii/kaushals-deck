@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROFILE } from '../data/atelierData.js';
+import { PROFILE } from '../data/voyageData.js';
 
 const CLOUDS = [
   { key: 'c1', cx: 760, cy: 102, scale: 0.88, strokeW: 2.95, dropW: 2.73 },
@@ -31,7 +31,7 @@ const TRAIN_CARS = [
   { x: 1204, clipId: 'cb7', windows: [[1223, 44], [1285, 20], [1323, 20]], door: null },
 ];
 
-export function AtelierFooter({ id = 'contact' }) {
+export function VoyageFooter({ id = 'contact' }) {
   const footerRef = useRef(null);
   const [copiedKey, setCopiedKey] = useState('');
 
@@ -224,7 +224,7 @@ export function AtelierFooter({ id = 'contact' }) {
           </a>
           <a href={PROFILE.playStore} target="_blank" rel="noopener noreferrer">
             <i className="ft-ic" style={{ '--m': 'url(./voyage/icons/ic-phone.png)' }} />
-            Google Play (9 Apps)
+            Google Play (9+ Apps)
             <svg className="ft-ar" viewBox="0 0 12 12" aria-hidden="true">
               <path
                 d="M3.5 8.5l5-5M4.5 3.5h4v4"
@@ -235,6 +235,9 @@ export function AtelierFooter({ id = 'contact' }) {
                 strokeLinejoin="round"
               />
             </svg>
+          </a>
+          <a href={PROFILE.cvPdf} download="Kaushal-Maran-M-CV.pdf" target="_blank" rel="noopener noreferrer">
+            CV / Resume (PDF) ↓
           </a>
         </div>
       </div>

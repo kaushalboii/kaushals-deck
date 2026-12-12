@@ -14,7 +14,7 @@
 
 The `voyage` branch builds a **100% static client-side bundle** (Vite + React):
 
-- **Zero backend runtime or credentials**: No API secrets, database connections, or server-side tokens are bundled. Visitor map pins persist strictly in browser `localStorage` (`kaushalAtelierMapPin`).
+- **Zero backend runtime or credentials**: No API secrets, database connections, or server-side tokens are bundled. Visitor map pins persist strictly in browser `localStorage` (`kaushalVoyageMapPin`).
 - **No external tracking or telemetry**: All third-party analytics and tracking snippets were removed; no remote beacons run.
 - **Self-hosted typography, textures & audio**: All WOFF2 fonts (`public/voyage/fonts/`), paper & watercolor textures (`public/voyage/tex/`), icons (`public/voyage/icons/`, `public/tool-logos/`), app screenshots (`public/apps/`), and WebAudio sound samples (`public/sounds/`) are self-hosted with relative paths (`base: './'`).
 - **Safe external navigation**: External links open with `target="_blank"` and `rel="noopener noreferrer"`.
