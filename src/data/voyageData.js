@@ -14,7 +14,7 @@ export const PROFILE = {
   phone: '+91-8610851456',
   email: 'kaushalmaranm@gmail.com',
   github: 'https://github.com/kaushalboii',
-  linkedin: 'https://www.linkedin.com/in/kaushal-maran-m',
+  linkedin: 'https://www.linkedin.com/in/kaushal-maran-m-9572622b1/',
   playStore: 'https://play.google.com/store/apps/dev?id=6402688056588359844',
   appStore: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286',
   wildarion: 'https://wildarion-technologies.github.io/wildarion/',
@@ -418,6 +418,7 @@ export const SELECTED_WORKS = [
     },
     links: [
       { label: 'View Viana Buy on App Store', url: 'https://apps.apple.com/in/app/viana-buy/id6772468488' },
+      { label: 'Viana Health on App Store', url: 'https://apps.apple.com/in/app/viana-health/id6772487215' },
       { label: 'Flutter Repository', url: 'https://github.com/kaushalboii/Vbuy_frontend' },
     ],
     caseStudy: {
@@ -566,6 +567,8 @@ export const SELECTED_WORKS = [
     links: [
       { label: 'Wildarion Technologies', url: 'https://wildarion-technologies.github.io/wildarion/' },
       { label: 'Wildarion v2 Studio', url: 'https://wildarion-technologies.github.io/wildarion/v2/' },
+      { label: 'Vellore Ads Platform', url: 'https://velloreads.com/' },
+      { label: 'Nothing To Listen To', url: 'https://kaushalboii.github.io/Nothing-to-listen-to/' },
       { label: 'Computer Vision Repo', url: 'https://github.com/kaushalboii/COMPUTER-VISION' },
     ],
     caseStudy: {
@@ -653,7 +656,7 @@ export const EXPERIENCE_ROWS = [
     company: 'SIMATS (Saveetha Institute)',
     role: 'App Developer · iOS (SwiftUI) & Android (Kotlin/Compose)',
     period: 'Feb 2026 — Present',
-    url: null,
+    url: 'https://simatsengineering.com/',
   },
   {
     company: 'Wildarion Technologies',
@@ -665,7 +668,7 @@ export const EXPERIENCE_ROWS = [
     company: 'Redback IT Solutions Pvt Ltd',
     role: 'Mobile App Development Intern · Android & iOS (APK/IPA)',
     period: 'Nov — Dec 2025',
-    url: 'https://github.com/kaushalboii',
+    url: 'https://redback.in/',
   },
   {
     company: 'Apple App Store',
@@ -683,7 +686,7 @@ export const EXPERIENCE_ROWS = [
     company: 'EC-Council Certification',
     role: 'Certified Network Defender (CND) · IDS/IPS & Threat Defense',
     period: 'Certified',
-    url: './Kaushal-Maran-M-CV.pdf',
+    url: 'https://drive.google.com/file/d/13Pfe9t_zY0Z0F98wzjEhJ68t_QCSPl3k/view?usp=sharing',
   },
 ];
 

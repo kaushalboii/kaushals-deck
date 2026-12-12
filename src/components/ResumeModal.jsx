@@ -68,7 +68,14 @@ export function ResumeModal({ open, onClose }) {
           {EXPERIENCE_ROWS.map((row) => (
             <div key={row.company} className="res-row">
               <div>
-                <b>{row.company}</b> — <span>{row.role}</span>
+                {row.url ? (
+                  <a href={row.url} target="_blank" rel="noopener noreferrer">
+                    <b>{row.company}</b>
+                  </a>
+                ) : (
+                  <b>{row.company}</b>
+                )}{' '}
+                — <span>{row.role}</span>
               </div>
               <time>{row.period}</time>
             </div>

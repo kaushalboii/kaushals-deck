@@ -2092,6 +2092,14 @@ mark.hl {
   color: #8a8a8a;
   white-space: nowrap;
 }
+.res-row a {
+  color: #1c1c1b;
+  text-decoration: none;
+}
+.res-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .res-sec ul {
   margin: 0;
   padding-left: 18px;
