@@ -3,7 +3,7 @@
     <img src="public/favicon.svg" alt="Kaushal Maran Orbit Edition Favicon" width="82" height="82" />
   </a>
 
-  <h1>Kaushal Maran — Orbit Edition (<code>orbit</code> branch)</h1>
+  <h1>M Kaushal Maran — Orbit Edition (<code>orbit</code> branch)</h1>
 
   <p>
     <strong>3D WebGL Particle Morph &amp; Kinetic Showcase Portfolio for M Kaushal Maran</strong><br />
@@ -47,7 +47,7 @@ This repository maintains independent portfolio editions separated cleanly by br
   <tr>
     <td width="50%" align="center">
       <strong>3D Particle Portrait Hero</strong><br />
-      <img src="docs/readme/orbit-hero.png" alt="Kaushal Maran Orbit Hero 3D Particle Portrait" />
+      <img src="docs/readme/orbit-hero.png" alt="M Kaushal Maran Orbit Hero 3D Particle Portrait" />
     </td>
     <td width="50%" align="center">
       <strong>Spinning Fibonacci Globe &amp; Orbital Ring</strong><br />
@@ -71,7 +71,7 @@ This repository maintains independent portfolio editions separated cleanly by br
     </td>
     <td width="50%" align="center">
       <strong>Particle Outline Contact &amp; KM Monogram</strong><br />
-      <img src="docs/readme/orbit-contacts.png" alt="Kaushal Maran Contact Email Particle Outline" />
+      <img src="docs/readme/orbit-contacts.png" alt="M Kaushal Maran Contact Email Particle Outline" />
     </td>
   </tr>
 </table>

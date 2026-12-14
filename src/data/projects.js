@@ -1,5 +1,5 @@
 export const PROFILE = {
-  name: 'Kaushal Maran',
+  name: 'M Kaushal Maran',
   roleTitle: 'Mobile App & Creative Developer',
   statement:
     'I turn ambitious designs into fast, interactive mobile and web experiences. Native iOS, Android, motion and WebGL — building shipped products and custom software at Wildarion Technologies.',
@@ -12,7 +12,7 @@ export const PROFILE = {
   github: 'https://github.com/kaushalboii',
   wildarion: 'https://wildarion-technologies.github.io/wildarion/',
   wildarionV2: 'https://wildarion-technologies.github.io/wildarion/v2/',
-  copyright: 'Kaushal Maran - © 2026 - Wildarion Technologies',
+  copyright: 'M Kaushal Maran - © 2026 - Wildarion Technologies',
 };
 
 export const PROJECTS = [
