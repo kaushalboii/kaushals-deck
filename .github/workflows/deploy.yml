@@ -1,9 +1,11 @@
-name: Deploy Kaushal's Desk to GitHub Pages
+name: Deploy Kaushals Deck (Main + Studio + Voyage + Orbit) to GitHub Pages
 
 on:
   push:
     branches:
-      - main
+      - orbit
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,35 +21,87 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main branch (KM-61 edition)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-site
+
+      - name: Checkout studio branch (Studio edition)
+        uses: actions/checkout@v4
+        with:
+          ref: studio
+          path: studio-site
+
+      - name: Checkout voyage branch (Voyage edition)
+        uses: actions/checkout@v4
+        with:
+          ref: voyage
+          path: voyage-site
+
+      - name: Checkout orbit branch (Orbit edition)
+        uses: actions/checkout@v4
+        with:
+          ref: orbit
+          path: orbit-site
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: '20'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build main KM-61 edition to root
+        working-directory: main-site
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../_site
+          cp -r dist/. ../_site/
 
-      - name: Build production bundle
-        run: npm run build
+      - name: Sync live GitHub contributions & repos, then build studio edition
+        working-directory: studio-site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm ci
+          npm run sync:github
+          npm run build
+          mkdir -p ../_site/studio
+          cp -r dist/. ../_site/studio/
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Sync live GitHub stats & build voyage edition
+        working-directory: voyage-site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm ci
+          npm run sync:github
+          npm run build
+          mkdir -p ../_site/voyage
+          cp -r dist/. ../_site/voyage/
 
-      - name: Upload Pages artifact
+      - name: Build orbit edition
+        working-directory: orbit-site
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../_site/orbit
+          cp -r dist/. ../_site/orbit/
+
+      - name: Ensure .nojekyll at Pages root
+        run: touch _site/.nojekyll
+
+      - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
 
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
