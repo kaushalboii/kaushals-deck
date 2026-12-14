@@ -49,7 +49,7 @@ This repository maintains independent portfolio editions separated cleanly by br
 - **Kinetic Typography & Tactile Effects**:
   - `Inter Tight` responsive `vw`/`vh` type scale, word-reveal `.split` and character-blur `.blur-anim` intersection observers, canvas custom cursor ribbon (`CustomCursor.jsx`), animated film grain overlay, Lenis smooth scrolling (`src/utils/lenis.js`), and canvas particle-disintegration hover links (`ParticleDisintegrate.jsx`).
 - **WebGL-Distorted Selected Works & Case Studies (`src/components/Playground.jsx`, `src/components/ProjectPage.jsx`)**:
-  - Horizontal scroll-driven marquee with `32×18` subdivided WebGL planes reacting to scroll energy and pointer hover, leading into dedicated project detail views (`India News Radar`, `CodeShift`, `MyDiary`, `CleanYourMac Keyboard`) and `Cookie Policy`.
+  - Horizontal scroll-driven marquee with `32×18` subdivided WebGL planes reacting to scroll energy and pointer hover, leading into dedicated project detail views (`CleanYourMac Keyboard`, `MyDiary`, `ZenLife`, `Viana 360 & Viana Buy`, `Indian Law Suite`, `CodeShift`, `India News Radar`) and `Cookie Policy`.
 
 ---
 

@@ -7,7 +7,7 @@ export const PROFILE = {
   howIWork:
     'I don’t just execute what’s handed to me — I bring my own creative instinct into the mix, pushing interactions, animation and visual ideas wherever they’d genuinely elevate the work.',
   closingLine: 'And still working on plenty more.',
-  email: 'kaushalmaranm@gmail.com',
+  email: 'kaushalmaran@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kaushal-maran-m-9572622b1/',
   github: 'https://github.com/kaushalboii',
   wildarion: 'https://wildarion-technologies.github.io/wildarion/',
@@ -64,6 +64,84 @@ export const PROJECTS = [
       'LZW Compression',
       'Firebase Realtime DB',
       'Zero-Login Auth',
+    ],
+  },
+  {
+    slug: 'indian-law-suite',
+    title: 'Indian Law Suite',
+    year: '2025',
+    info: 'Google Play · 9 Apps',
+    image: './apps/lawsuite-showcase.jpg',
+    href: 'https://play.google.com/store/apps/dev?id=6402688056588359844',
+    tagline: 'Constitution, BNS & CPC 1908 searchable offline in 10ms',
+    partner: 'Google Play Console',
+    partnerUrl: 'https://play.google.com/store/apps/details?id=com.kaushal.constitutionindia&hl=en',
+    description: [
+      'A dedicated suite of offline Android reference apps covering the Constitution of India (395+ Articles, 106+ Amendments), BNS, BNSS, BSA 2023, CPC 1908, POSH Act, and Police Act across 11 Indian languages.\nAdvocates and civil-service aspirants needed instantaneous, ad-light statutory lookup even in offline courtrooms.',
+    ],
+    collaboration:
+      'Verified Google Play Developer and sole Android architect — normalized bidirectional IPC-to-BNS and CrPC-to-BNSS mapping tables and engineered sub-10ms prefix-indexed SQLite FTS5 search.',
+    stackNote:
+      'Built natively in Kotlin with Jetpack Compose, Material 3 reading modes, Room DB, and pre-indexed SQLite FTS5 virtual tables embedded inside lightweight single-purpose APKs.',
+    stack: [
+      'Kotlin',
+      'Jetpack Compose',
+      'SQLite FTS5',
+      'Room DB',
+      'Material 3',
+      '11 Languages',
+    ],
+  },
+  {
+    slug: 'viana-suite',
+    title: 'Viana 360 & Viana Buy',
+    year: '2025',
+    info: 'App Store · iOS',
+    image: './apps/viana-showcase.jpg',
+    href: 'https://apps.apple.com/in/app/viana-360/id6760163659',
+    tagline: 'Enterprise IoT telemetry & campus commerce on iOS',
+    partner: 'Wildarion Technologies',
+    partnerUrl: 'https://apps.apple.com/in/app/viana-buy/id6772468488',
+    description: [
+      'Viana 360 streams real-time facility telemetry and anomaly alerts on iOS, while Viana Buy & Viana Health power high-speed everyday commerce, orders, and clinical scheduling.\nBoth apps needed 60fps gesture responsiveness under bursty WebSocket streams and flaky mobile connectivity.',
+    ],
+    collaboration:
+      'iOS systems and mobile client architect — built backpressure-throttled Swift Combine socket pipelines alongside optimistic local cart state and PHP/MySQL REST reconciliation.',
+    stackNote:
+      'Engineered with Swift, SwiftUI, Combine WebSocket pipelines, Flutter/Dart cross-stack modules, and resilient REST APIs backed by PHP & MySQL.',
+    stack: [
+      'Swift',
+      'SwiftUI',
+      'Combine',
+      'WebSockets',
+      'Flutter & Dart',
+      'REST APIs',
+    ],
+  },
+  {
+    slug: 'zenlife',
+    title: 'ZenLife',
+    year: '2025',
+    info: 'App Store · iOS',
+    image: './apps/zenlife-showcase.jpg',
+    href: 'https://apps.apple.com/in/app/zenlife-stress-sound-relief/id6753105286',
+    tagline: 'Gapless 432 Hz Solfeggio soundscapes & mood logs',
+    partner: 'Apple App Store',
+    partnerUrl: 'https://github.com/kaushalboii/Zenlife-Stress-relief-app-using-sound-and-music',
+    description: [
+      'ZenLife delivers real-time 432 Hz Solfeggio acoustic synthesis and offline CoreData emotional reflection on the Apple App Store.\nRelaxation audio loses calm the moment an MP3 seam loops noticeably, so all harmonic crossfading happens natively on-device.',
+    ],
+    collaboration:
+      'Creator and iOS architect — designed the low-glare SwiftUI interface, single-tap breathing timers, and continuous AVAudioEngine DSP mixer graph.',
+    stackNote:
+      'Powered by native Swift, SwiftUI, CoreAudio / AVAudioEngine mixer nodes for zero-seam 432 Hz playback, and CoreData offline mood persistence.',
+    stack: [
+      'Swift',
+      'SwiftUI',
+      'AVAudioEngine',
+      'CoreAudio DSP',
+      'CoreData',
+      'iOS App Store',
     ],
   },
   {

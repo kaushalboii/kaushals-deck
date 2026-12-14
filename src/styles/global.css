@@ -912,7 +912,7 @@ p {
 
 @media (orientation: portrait) {
   .orbit-contacts__email {
-    font-size: 6.4vw;
+    font-size: 6.2vw;
     line-height: 1.5;
   }
 }
