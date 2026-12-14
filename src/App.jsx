@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Contacts from './components/Contacts.jsx';
 import CookiePolicyPage from './components/CookiePolicyPage.jsx';
 import CustomCursor from './components/CustomCursor.jsx';
@@ -71,12 +71,17 @@ function HomePage({ onNavigate }) {
 export function App() {
   const [path, setPath] = useState(() => getHashPath());
   const isPopRef = useRef(false);
+  const programmaticNavRef = useRef(false);
   const homeScrollRef = useRef(0);
   const prevPathRef = useRef(path);
 
   useEffect(() => {
     const onPop = () => {
-      isPopRef.current = true;
+      if (programmaticNavRef.current) {
+        programmaticNavRef.current = false;
+      } else {
+        isPopRef.current = true;
+      }
       setPath(getHashPath());
     };
     const onHash = () => {
@@ -90,29 +95,36 @@ export function App() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const prevPath = prevPathRef.current;
     prevPathRef.current = path;
+    programmaticNavRef.current = false;
+
+    const applyScroll = (y) => {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      window.__lenis?.resize();
+      window.__lenis?.scrollTo(y, { immediate: true, force: true });
+    };
 
     if (isPopRef.current) {
       isPopRef.current = false;
       const homeLeaving = window.__homeLinkLeaving ?? false;
       window.__homeLinkLeaving = false;
-      const targetY = homeLeaving ? 0 : path === '/' && prevPath !== '/' ? homeScrollRef.current : window.scrollY;
-      const raf = requestAnimationFrame(() => {
-        window.scrollTo(0, targetY);
-        window.__lenis?.scrollTo(targetY, { immediate: true });
-      });
+      const targetY = homeLeaving
+        ? 0
+        : path === '/' && prevPath !== '/'
+        ? homeScrollRef.current
+        : 0;
+      applyScroll(targetY);
+      const raf = requestAnimationFrame(() => applyScroll(targetY));
       return () => cancelAnimationFrame(raf);
     }
 
     const homeLeaving = window.__homeLinkLeaving ?? false;
     window.__homeLinkLeaving = false;
-    const raf = requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
-      window.__lenis?.scrollTo(0, { immediate: true });
-    });
     if (homeLeaving) homeScrollRef.current = 0;
+    applyScroll(0);
+    const raf = requestAnimationFrame(() => applyScroll(0));
     return () => cancelAnimationFrame(raf);
   }, [path]);
 
@@ -122,6 +134,7 @@ export function App() {
       if (path === '/' && clean !== '/') {
         homeScrollRef.current = window.scrollY;
       }
+      programmaticNavRef.current = true;
       window.location.hash = `#${clean}`;
       setPath(clean);
     },
@@ -134,9 +147,11 @@ export function App() {
       window.history.back();
     } else {
       isPopRef.current = true;
-      navigate('/');
+      programmaticNavRef.current = false;
+      window.location.hash = '#/';
+      setPath('/');
     }
-  }, [navigate]);
+  }, []);
 
   const matchedProject = path.startsWith('/projects/')
     ? PROJECTS.find((p) => p.slug === path.slice('/projects/'.length))

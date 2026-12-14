@@ -611,7 +611,7 @@ export class Lenis {
     if (typeof pos === 'number') {
       pos += offset;
       pos = clamp(0, pos, this.limit);
-      if (pos === this.targetScroll) {
+      if (pos === this.targetScroll && !force) {
         onStart?.(this);
         onComplete?.(this);
         return;

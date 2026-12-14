@@ -41,6 +41,43 @@ This repository maintains independent portfolio editions separated cleanly by br
 
 ---
 
+## Preview
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>3D Particle Portrait Hero</strong><br />
+      <img src="docs/readme/orbit-hero.png" alt="Kaushal Maran Orbit Hero 3D Particle Portrait" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Spinning Fibonacci Globe &amp; Orbital Ring</strong><br />
+      <img src="docs/readme/orbit-world.png" alt="Working Globally Particle Globe" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>India Particle Silhouette</strong><br />
+      <img src="docs/readme/orbit-india.png" alt="Based in India 3D Particle Map" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Selected Works WebGL Marquee &amp; Helix</strong><br />
+      <img src="docs/readme/orbit-works.png" alt="Selected Works Horizontal WebGL Showcase" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Project Case Study View</strong><br />
+      <img src="docs/readme/orbit-project.png" alt="CleanYourMac Keyboard Project Case Study" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Particle Outline Contact &amp; KM Monogram</strong><br />
+      <img src="docs/readme/orbit-contacts.png" alt="Kaushal Maran Contact Email Particle Outline" />
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Key Features & Architecture
 
 - **Custom 44,000-Point Three.js Morphing Scene (`src/components/ParticleScene.jsx`)**:
