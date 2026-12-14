@@ -1294,8 +1294,16 @@ p.orbit-cookie__paragraph code {
 }
 
 .orbit-project__heroWrap {
-  width: 100vw;
+  width: 90vw;
+  max-width: 67.7083vw;
+  margin: 0 auto;
   position: relative;
+}
+
+@media (orientation: portrait) {
+  .orbit-project__heroWrap {
+    max-width: 100%;
+  }
 }
 
 .orbit-project__hero {
