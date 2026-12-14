@@ -85,6 +85,8 @@ This repository maintains independent portfolio editions separated cleanly by br
   - Scroll-driven GLSL morphing through a Fibonacci globe (`Working globally · Available everywhere`), the India particle silhouette (`public/india.bin` · `Based in India`), a double-helix DNA waveform (`uTurbulence` reactive to scroll velocity), a receding 3D tunnel, and an exact screen-space rectangular particle outline around the contact email.
 - **Kinetic Typography & Tactile Effects**:
   - `Inter Tight` responsive `vw`/`vh` type scale, word-reveal `.split` and character-blur `.blur-anim` intersection observers, canvas custom cursor ribbon (`CustomCursor.jsx`), animated film grain overlay, Lenis smooth scrolling (`src/utils/lenis.js`), and canvas particle-disintegration hover links (`ParticleDisintegrate.jsx`).
+- **Social & Studio Links (`src/components/Contacts.jsx`)**:
+  - Interactive particle-disintegrate links for `kaushalmaran@gmail.com`, `LinkedIn`, `GitHub`, and `Wildarion`, enclosed dynamically by the 3D particle rectangle on scroll.
 - **WebGL-Distorted Selected Works & Case Studies (`src/components/Playground.jsx`, `src/components/ProjectPage.jsx`)**:
   - Horizontal scroll-driven marquee with `32×18` subdivided WebGL planes reacting to scroll energy and pointer hover, leading into dedicated project detail views (`CleanYourMac Keyboard`, `MyDiary`, `ZenLife`, `Viana 360 & Viana Buy`, `Indian Law Suite`, `CodeShift`, `India News Radar`) and `Cookie Policy`.
 

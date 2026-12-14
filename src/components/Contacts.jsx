@@ -7,6 +7,8 @@ export default function Contacts() {
   const emailRef = useRef(null);
   const emailDisintegrateRef = useRef(null);
   const linkedinDisintegrateRef = useRef(null);
+  const githubDisintegrateRef = useRef(null);
+  const wildarionDisintegrateRef = useRef(null);
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
@@ -93,6 +95,40 @@ export default function Contacts() {
               elClassName="orbit-contacts__linkedin"
             >
               LinkedIn
+            </ParticleDisintegrate>
+          </a>
+          {', '}
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noreferrer"
+            className="no-anim"
+            onMouseEnter={() => githubDisintegrateRef.current?.disintegrate()}
+          >
+            <ParticleDisintegrate
+              ref={githubDisintegrateRef}
+              direction="left"
+              className="orbit-contacts__linkedinParticles"
+              elClassName="orbit-contacts__linkedin"
+            >
+              GitHub
+            </ParticleDisintegrate>
+          </a>
+          {' or '}
+          <a
+            href={PROFILE.wildarionV2}
+            target="_blank"
+            rel="noreferrer"
+            className="no-anim"
+            onMouseEnter={() => wildarionDisintegrateRef.current?.disintegrate()}
+          >
+            <ParticleDisintegrate
+              ref={wildarionDisintegrateRef}
+              direction="left"
+              className="orbit-contacts__linkedinParticles"
+              elClassName="orbit-contacts__linkedin"
+            >
+              Wildarion
             </ParticleDisintegrate>
           </a>
         </Label>
