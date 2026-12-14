@@ -547,7 +547,7 @@ export class Lenis {
   };
 
   reset() {
-    this.isLocked = false;
+    this._isLocked = false;
     this.isScrolling = false;
     this.animatedScroll = this.targetScroll = this.actualScroll;
     this.lastVelocity = this.velocity = 0;
