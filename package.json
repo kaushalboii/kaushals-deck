@@ -1,19 +1,11 @@
 {
-  "name": "kaushals-deck",
+  "name": "kaushals-deck-folio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.172.0"
-  },
-  "devDependencies": {
-    "vite": "^6.1.0"
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs"
   }
 }
